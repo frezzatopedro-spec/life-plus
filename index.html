@@ -178,6 +178,7 @@ summary>.g{flex:1}
 .sp{padding:8px 0}
 .at .mt{margin-top:2px}
 .at>.g{flex:1;min-width:0}
+.aiprop{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--ac)}
 .wkn{display:flex;align-items:center;gap:6px;margin:2px 0 4px}.wkn>.g{flex:1;text-align:center;font-size:14px;color:var(--mut);font-weight:600}.wkn .ic2{min-height:36px;min-width:36px;height:36px;width:36px}
 /* chaves e segredos: escondidos como senha, mas sem o navegador oferecer "Salvar senha?" */
 input.sec{-webkit-text-security:disc;text-security:disc;font-family:inherit}
@@ -2931,7 +2932,9 @@ function aiPageK(){if(V.su||V.menu)return null;const p=V.pg;
 // no assistente de projetos vão junto o projeto aberto e os projetos citados pelo nome (até 2)
 const chProjCtx=()=>{const P=[];if(V.pg==='proj'&&V.pj!=null&&S.proj[V.pj])P.push(S.proj[V.pj]);const t=norm(chLoad().proj.filter(m=>m.r==='u').slice(-3).map(m=>m.t).concat(chDraft('proj')).join('\n'));S.proj.forEach(p=>{if(P.length<2&&!P.includes(p)&&!p.ar&&norm(p.n).length>2&&t.includes(norm(p.n)))P.push(p)});
  return P.map((p,i)=>`\n\n${i===0&&V.pj!=null?'Projeto aberto na tela agora:\n':''}${projTxt(p).slice(0,4000)}`).join('')};
-const AIOK={nutri:['comida','agua','peso','sono','treino','atividade','treino_feito'],treino:['treino','atividade','treino_feito','agua','peso','sono','comida'],fin:['lancamento','pagar','meta'],proj:['projeto','tarefas','concluir']};
+const AIOK={nutri:['comida','agua','peso','sono','treino','atividade','treino_feito','habito'],treino:['treino','atividade','treino_feito','agua','peso','sono','comida','habito'],fin:['lancamento','pagar','meta','habito'],proj:['projeto','tarefas','concluir','tarefa_editar','habito']};
+// mudanças de planejamento (treinos da semana, cardápio, tarefas, metas, hábitos) só valem depois que a pessoa confirma; registros do dia (comi, bebi, gastei) entram na hora, com desfazer
+const AICF=new Set(['treino','cardapio','cardapio_remover','projeto','tarefas','tarefa_editar','meta','habito']);
 const AIDOC={
  comida:'{"tipo":"comida","refeicao":"cafe|almoco|lanche|jantar|outro","dia":"AAAA-MM-DD (opcional; padrão hoje)","itens":[{"nome":"Arroz branco","porcao":"4 colheres de sopa (100 g)","kcal":128,"proteina":2.5,"carboidrato":28,"gordura":0.2}]} — registra o que a pessoa comeu; os números valem para a porção inteira.',
  agua:'{"tipo":"agua","copos":2} — soma copos de 250 ml na água de hoje (negativo tira).',
@@ -2939,7 +2942,9 @@ const AIDOC={
  sono:'{"tipo":"sono","horas":7.5} — horas dormidas na noite passada.',
  treino:'{"tipo":"treino","dia":"hoje|amanha|Seg|Ter|Qua|Qui|Sex|Sáb|Dom","exercicios":["Supino reto com barra 4x10","Prancha 3x30s"],"substituir":true} — põe exercícios no plano daquele dia da semana; substituir=true troca o treino do dia, false acrescenta. Use os nomes do catálogo do app sempre que existir.',
  atividade:'{"tipo":"atividade","atividade":"'+ACTS.map(a=>a[0]).join('|')+'","minutos":30} — atividade feita hoje (marca o dia como treino feito).',
- treino_feito:'{"tipo":"treino_feito"} — marca o treino de hoje como feito.',
+ treino_feito:'{"tipo":"treino_feito","dia":"AAAA-MM-DD (opcional; padrão hoje)","desmarcar":false} — marca (ou desmarca) um dia como treino feito no calendário de treinos.',
+ habito:'{"tipo":"habito","nome":"Beber água","vezes_por_dia":1,"dias":["Seg","Qua","Sex"],"por_semana":0,"remover":false} — cria ou muda um hábito. dias = só nesses dias da semana (vazio = todo dia); por_semana = N vezes em qualquer dia (1 a 6); vezes_por_dia de 1 a 12; remover=true apaga.',
+ tarefa_editar:'{"tipo":"tarefa_editar","tarefa":"texto atual","projeto":"(opcional)","novo_texto":"","data":"AAAA-MM-DD ou vazio para tirar","importante":true,"apagar":false} — muda o texto, a data ou a importância de uma tarefa, ou apaga.',
  lancamento:'{"tipo":"lancamento","descricao":"Mercado","valor":32.5,"entrada":false,"categoria":"mercado","data":"AAAA-MM-DD","pago":true,"todo_mes":false,"parcelas":0,"conta":""} — gasto, conta a pagar, salário ou outra entrada. Gasto já feito: pago=true. Conta a pagar no futuro: pago=false com a data de vencimento. todo_mes=true para o que repete todo mês. parcelas de 2 a 120 para compra parcelada (valor = cada parcela). "conta": só se a pessoa disser de qual conta saiu ou entrou; aí o saldo dela muda junto.',
  pagar:'{"tipo":"pagar","descricao":"Aluguel","conta":""} — marca como paga uma conta a pagar que já existe (veja "Contas a pagar" nos dados).',
  meta:'{"tipo":"meta","nome":"Viagem","valor":3000,"mes":"AAAA-MM","ja_tenho":0} — cria uma meta de economia.',
@@ -2955,7 +2960,8 @@ const chSys=k=>{const P=PERS[k],h=new Date(),hr=String(h.getHours()).padStart(2,
 Você está dentro do Life+, um app de organização pessoal. Como responder:
 - Português do Brasil, natural, informal e educado, tratando por "você". Sem enrolação, sem repetir a pergunta.
 - Seja objetivo: no máximo 6 linhas, a não ser que a pessoa peça um plano completo ou detalhes. Use listas curtas com "- " quando ajudar e **negrito** só no essencial.
-- Se o pedido for algo que o app consegue fazer (ações abaixo), FAÇA usando "acoes" e responda só com uma frase curta confirmando; o app mostra o que foi feito.
+- Se o pedido for algo que o app consegue fazer (ações abaixo), FAÇA usando "acoes" e responda só com uma frase curta; o app mostra o que muda. Mudanças de planejamento (treinos da semana, cardápio, tarefas, projetos, metas, hábitos) aparecem para a pessoa confirmar: diga algo como "Preparei, é só confirmar". Registros do dia (comida, água, peso, sono, gasto) entram na hora.
+- Se a conversa mostrar uma proposta esperando confirmação e a pessoa pedir ajuste, mande a proposta completa de novo já ajustada.
 - Se faltar um dado essencial para a ação (ex.: o valor de um gasto), pergunte em "resposta" e não crie a ação. Nunca invente números da pessoa.
 - Para perguntas, dúvidas e conselhos, responda sem ações.
 - Se a mensagem vier em áudio, responda ao que foi dito.
@@ -2971,7 +2977,7 @@ Hoje é ${longDate().toLowerCase()} (${today}), ${hr}.
 Dados da pessoa no app:
 - ${aiLines(P.ar).join('\n- ')}${k==='proj'?chProjCtx():''}${aiRecCtx(k)}`};
 // conversa recente (sem erros), com o que o app fez em cada resposta
-const chHist=L=>{const o=[];for(let i=0;i<L.length;i++){const m=L[i],n=L[i+1];if(m.r==='u'&&n&&n.r==='a'&&n.t){o.push({role:'user',content:m.t},{role:'assistant',content:n.t+(n.d&&n.d.length&&!n.x?`\n[o app fez: ${n.d.join('; ')}]`:'')});i++}}return o.slice(-12)};
+const chHist=L=>{const o=[];for(let i=0;i<L.length;i++){const m=L[i],n=L[i+1];if(m.r==='u'&&n&&n.r==='a'&&n.t){o.push({role:'user',content:m.t},{role:'assistant',content:n.t+(n.d&&n.d.length&&!n.x?`\n[o app fez: ${n.d.join('; ')}]`:'')+(n.pd?`\n[proposta esperando a pessoa confirmar: ${n.pd.join('; ')}]`:n.dis?'\n[a pessoa descartou a proposta]':'')});i++}}return o.slice(-12)};
 // texto da resposta → HTML simples (negrito, listas, quebras); tudo escapado antes
 const chMd=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n').map(l=>{const m=l.match(/^\s*(?:[-*•]|\d+[.)])\s+(?:\[[ xX]?\]\s+)?(.*)$/);if(m)return`<span style="display:flex;gap:8px"><span aria-hidden="true">•</span><span>${m[1]}</span></span>`;const h=l.match(/^#{1,4}\s+(.*)$/);if(h)return`<b>${h[1]}</b>`;return l?`<span style="display:block">${l}</span>`:'<span style="display:block;height:6px"></span>'}).join('');
 // lê o JSON da resposta; se vier texto solto, mostra o texto
@@ -2999,11 +3005,24 @@ const AIX={
  agua:a=>{const n=aiN(a.copos,-20,20);if(!n)return null;S.water[today]=Math.max(0,(S.water[today]||0)+Math.round(n));return`Água: ${n>0?'+':''}${Math.round(n)} ${Math.abs(n)===1?'copo':'copos'} (agora ${S.water[today]} de ${waterGoal()})`},
  peso:a=>{const v=aiN(a.kg,30,300);if(v===null)return null;S.wt[today]=Math.round(v*100)/100;wtSync();return`Peso de hoje: ${kg(v)}`},
  sono:a=>{const h=aiN(a.horas,0,16);if(h===null)return null;const q=Math.round(h*4)/4;if(q>0)S.sleep[today]=q;else delete S.sleep[today];return`Sono: ${num(q,2)} h na noite passada`},
- treino:a=>{const d=aiWd(a.dia);if(!d)return null;const L=(Array.isArray(a.exercicios)?a.exercicios:[]).slice(0,14).map(aiEx).filter(Boolean),seen=new Set(),U2=[];L.forEach(e=>{const n=exName(e);if(!seen.has(n)){seen.add(n);U2.push(e)}});if(!U2.length){if(a.substituir===true&&Array.isArray(a.exercicios)&&!a.exercicios.length&&S.week[d].length){S.week[d]=[];return`${DAYN[d]}: descanso`}return null}
+ treino:a=>{const d=aiWd(a.dia);if(!d)return null;const L=(Array.isArray(a.exercicios)?a.exercicios:[]).slice(0,14).map(aiEx).filter(Boolean),seen=new Set(),U2=[];L.forEach(e=>{const n=exName(e);if(!seen.has(n)){seen.add(n);U2.push(e)}});if(!U2.length){if(Array.isArray(a.exercicios)&&!a.exercicios.length&&a.substituir!==false){if(!S.week[d].length)return'';S.week[d]=[];return`${DAYN[d]}: descanso`}return null}
   if(a.substituir===false){const have=new Set(S.week[d].map(exName)),add=U2.filter(e=>!have.has(exName(e)));if(!add.length)return null;S.week[d].push(...add);return`${DAYN[d]}: + ${add.map(exLab2).join(', ')}`}
   S.week[d]=U2;return`Treino de ${d===hoje()?'hoje':DAYN[d].toLowerCase()}: ${U2.map(exLab2).join(', ')}`},
+ habito:a=>{const n=aiStr(a.nome,40);if(!n)return null;let h=S.hab.find(x=>norm(x)===norm(n))||S.hab.find(x=>norm(x).includes(norm(n))||norm(n).includes(norm(x)));
+  if(a.remover===true){if(!h)return'';S.hab=S.hab.filter(x=>x!==h);delete S.hn[h];delete S.hw[h];delete S.hs[h];return`Hábito “${h}” apagado`}
+  const nw=!h;if(nw){if(S.hab.length>=12)return null;h=cap1(n);S.hab.push(h)}
+  const vd=aiN(a.vezes_por_dia,1,12);if(vd!==null){if(vd>1)S.hn[h]=Math.round(vd);else delete S.hn[h]}
+  const pw=aiN(a.por_semana,0,6),DM={seg:1,ter:2,qua:3,qui:4,sex:5,sab:6,dom:0},ds=(Array.isArray(a.dias)?a.dias:[]).map(x=>DM[norm(x).slice(0,3)]).filter(x=>x!==undefined);
+  if(pw){S.hw[h]=Math.round(pw);delete S.hs[h]}else if(ds.length&&ds.length<7){S.hs[h]=[...new Set(ds)].sort();delete S.hw[h]}else if(Array.isArray(a.dias)||pw===0){delete S.hs[h];delete S.hw[h]}
+  return`Hábito “${h}” ${nw?'criado':'atualizado'}${habRule(h)?`: ${habRule(h)}`:': todo dia'}`},
+ tarefa_editar:a=>{const n=norm(a.tarefa),pn=norm(a.projeto);if(!n)return null;const T=allTasks().filter(x=>!pn||norm(x.p.n).includes(pn)||pn.includes(norm(x.p.n))),x=T.find(x=>norm(x.b.t)===n)||T.find(x=>norm(x.b.t).includes(n)||n.includes(norm(x.b.t)));if(!x)return null;
+  if(a.apagar===true){const i=x.p.b.indexOf(x.b);if(i>=0)x.p.b.splice(i,1);return`Tarefa “${x.b.t}” apagada`}
+  const L=[];const nt=aiStr(a.novo_texto,140);if(nt&&nt!==x.b.t){L.push(`agora “${nt}”`);x.b.t=nt}
+  if('data' in a){const d=String(a.data||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T12:00:00'))){x.b.dt=d;L.push('para '+dm(d))}else if(!d&&x.b.dt){delete x.b.dt;L.push('sem data')}}
+  if(a.importante===true&&!x.b.im){x.b.im=1;L.push('importante')}if(a.importante===false&&x.b.im){delete x.b.im;L.push('sem destaque')}
+  return L.length?`Tarefa “${x.b.t}”: ${L.join(', ')}`:''},
  atividade:a=>{const n=norm(a.atividade),t=(ACTS.find(x=>norm(x[0])===n)||ACTS.find(x=>n&&(norm(x[0]).includes(n)||n.includes(norm(x[0]))))||ACTS[ACTS.length-1])[0],min=aiN(a.minutos,1,600);if(!min)return null;const k=actK(t,Math.round(min));(S.act[today]=S.act[today]||[]).push({t,min:Math.round(min),k});S.done[today]=true;return`${t}: ${Math.round(min)} min (cerca de ${num(k,0)} kcal), dia marcado como treino feito`},
- treino_feito:()=>{if(S.done[today])return null;S.done[today]=true;return'Treino de hoje marcado como feito'},
+ treino_feito:a=>{let d=String((a&&a.dia)||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today||d<addDays(today,-400))d=today;const off=a&&a.desmarcar===true;if(!!S.done[d]===!off)return'';if(off)delete S.done[d];else S.done[d]=true;return`Treino de ${d===today?'hoje':dm(d)} ${off?'desmarcado':'marcado como feito'}`},
  lancamento:a=>{const v=aiN(a.valor,.01,1e7),t=aiStr(a.descricao,60);if(!v||!t)return null;const s=a.entrada===true?1:-1,ok=(s>0?CI:CO).map(c=>c[0]),c=ok.includes(a.categoria)?a.categoria:learnCat(t,s*v),d=aiDay(a.data,1),np=aiN(a.parcelas,2,120),r=a.todo_mes===true&&!np,
   e={d,t,v:Math.round(v*100)/100*s,r,c};if(np)e.n=Math.round(np);const pg=a.pago!==false&&!r&&!np&&d<=today;if(!r&&!np&&s<0&&!pg&&d>=today)e.due=1;S.ev.push(e);if(pg)S.paid[pk(e)+'|'+d.slice(0,7)]=true;
   const b=pg&&aiBank(a.conta);if(b){e.ac=b.n;b.v=Math.round(((+b.v||0)+(b.t==='d'?-s*v:s*v))*100)/100;S.pb=b.n}
@@ -3018,10 +3037,18 @@ const AIX={
 const exLab2=e=>{const p=exParse(e);return exName(e)+' '+p.n+'x'+String(e).match(/x(\d+s?)$/)[1]};
 let AIU=null,AIPJ=null;
 // executa as ações; um "Desfazer" volta tudo de uma vez
-function aiRun(k,A,m){const out=[],bad=[];if(!Array.isArray(A)||!A.length)return;const pu=U,px=UX;U=JSON.stringify(S);UX=null;AIPJ=null;
- A.slice(0,20).forEach(a=>{const t=a&&String(a.tipo||'');const f=AIOK[k].includes(t)&&AIX[t];if(!f){bad.push(t);return}try{const r=f(a);if(r)out.push(r);else bad.push(t)}catch(e){bad.push(t)}});
- if(out.length){save();AIU={id:m.id,U};m.d=out;if(AIPJ!=null&&k==='proj'&&V.pj==null)m.pj=AIPJ;}else{U=pu;UX=px}
- if(bad.length&&!out.length&&!m.t)m.t='Não consegui fazer isso no app. Pode explicar de outro jeito?';else if(bad.length)m.no=1}
+function aiRun(k,A0,m){if(!Array.isArray(A0)||!A0.length)return;const A=A0.slice(0,20).filter(a=>a&&typeof a==='object'),P=A.filter(a=>(AICF.has(String(a.tipo||''))||(a.tipo==='treino_feito'&&a.dia&&a.dia!==today))&&AIOK[k].includes(String(a.tipo)));
+ if(P.length){// prévia: roda num rascunho e volta tudo como estava
+  const snap=JSON.stringify(S),pj=AIPJ,d=[];let bad=0;P.forEach(a=>{try{const r=AIX[a.tipo](a);if(r)d.push(r);else if(r!=='')bad++}catch(e){bad++}});S=JSON.parse(snap);normalize();AIPJ=pj;
+  if(d.length){m.pa=JSON.parse(JSON.stringify(P));m.pd=d}else if(bad)m.no=1}
+ aiApply(k,A.filter(a=>!P.includes(a)),m)}
+// confirmar a proposta da IA (um "Desfazer" volta tudo)
+function aiConfirm(k,id){const m=chLoad()[k].find(x=>x.id===id);if(!m||!m.pa)return;const P=m.pa;delete m.pa;delete m.pd;m.ok=1;m.d=m.d||[];aiApply(k,P,m,1);chSave();render();toast(m.d.length?'Alteração feita.':'Nada mudou: já estava assim.',!!(m.d.length&&AIU&&AIU.id===m.id))}
+function aiDiscard(k,id){const m=chLoad()[k].find(x=>x.id===id);if(!m||!m.pa)return;delete m.pa;delete m.pd;m.dis=1;chSave();render()}
+function aiApply(k,A,m,keep){const out=[],bad=[];if(!A.length)return;const pu=U,px=UX;U=JSON.stringify(S);UX=null;AIPJ=null;
+ A.forEach(a=>{const t=a&&String(a.tipo||'');const f=AIOK[k].includes(t)&&AIX[t];if(!f){bad.push(t);return}try{const r=f(a);if(r)out.push(r);else if(r!=='')bad.push(t)}catch(e){bad.push(t)}});
+ if(out.length){save();AIU={id:m.id,U};m.d=(keep&&m.d||[]).concat(out);m.x=0;if(AIPJ!=null&&k==='proj'&&V.pj==null)m.pj=AIPJ;}else{U=pu;UX=px}
+ if(bad.length&&!out.length&&!m.t&&!m.pa)m.t='Não consegui fazer isso no app. Pode explicar de outro jeito?';else if(bad.length)m.no=1}
 // chamado pelo undo(): marca a resposta da IA cujas ações foram desfeitas
 function aiUndone(){if(!AIU||AIU.U!==U)return;chLoad();for(const k in CH){const m=CH[k].find(x=>x.id===AIU.id);if(m){m.x=1;chSave()}}AIU=null}
 
@@ -3082,7 +3109,7 @@ async function chSend(k,txt,o){o=o||{};txt=String(txt||'').trim();const A=(V.att
  try{const r=await aiCall(chSys(k),parts,{json:1,temp:.5,max:4096,signal:ctl.signal});if(!r)err='O Gemini não respondeu. Tente de novo.';else if(!r.ok)err=await aiErr(r);else{const j=await r.json();res=aiParse(j);if(!res)err=aiBlock(j)}}
  catch(e){err=e&&e.name==='AbortError'?(ctl.tmo?'A IA demorou demais para responder. Tente de novo; às vezes o Gemini fica lento.':''):navigator.onLine===false?'Sem internet agora. Quando voltar, toque em “Tentar de novo”.':window.claude?'Aqui dentro do claude.ai a internet do app é bloqueada. Use o Life+ publicado.':'Não consegui falar com o Gemini. Confira a internet e tente de novo.'}
  clearTimeout(to);CHS2.busy=null;CHS2.ctl=null;
- if(res){const m={r:'a',t:res.t,id:Date.now()+1};aiRun(k,res.a,m);if(!m.t)m.t=m.d?'Pronto!':'(sem resposta)';L.push(m);if(o.voice)aiSay(m.t)}
+ if(res){const m={r:'a',t:res.t,id:Date.now()+1};aiRun(k,res.a,m);if(!m.t)m.t=m.pa?'Preparei a alteração. Confira e confirme:':m.d?'Pronto!':'(sem resposta)';L.push(m);if(o.voice)aiSay(m.t)}
  else if(err)L.push({r:'e',t:err,id:Date.now()+1});
  else{L.pop();if(!chDraft(k)&&um.t[0]!=='(')chDraftSet(k,txt)} // parado pela pessoa: a pergunta volta para o campo
  chSave();aiSoft()}
@@ -3101,7 +3128,8 @@ function aiBar(k){const P=PERS[k],L=chLoad()[k],key=aiKey(),A=V.att[k]||[],bz=CH
   ans=`<div class="aians"${last.r==='e'?' role="alert"':''}><div class="aiwho">${ic(P.ic,'s')}<span class="g">${P.n}${q&&q.r==='u'?`<span class="aiq2">“${esc(q.t.length>70?q.t.slice(0,70)+'…':q.t)}”</span>`:''}</span>${last.r==='a'?`<button class="ic2 q sm" aria-label="${AISP?'Parar de ler':'Ouvir a resposta'}" onclick="aiSayLast('${k}')">${ic(AISP?'x':'sound','s')}</button><button class="ic2 q sm" aria-label="Copiar a resposta" onclick="chCopyMsg('${k}')">${ic('copy','s')}</button>`:''}<button class="ic2 q sm" aria-label="Fechar e começar outra conversa" onclick="chClear('${k}')">${ic('x','s')}</button></div>
   ${last.r==='e'?`<p class="dn" style="margin:0 0 6px">${esc(last.t)}</p><button class="chip" onclick="chRetry('${k}')">${ic('repeat','s')}Tentar de novo</button>`:`<div class="aitx">${chMd(last.t)}</div>`}
   ${last.d?`<ul class="aidone${last.x?' off':''}">${last.d.map(x=>`<li>${ic('check','s')}<span>${esc(x)}</span></li>`).join('')}</ul>${last.x?'<p class="mut" style="margin:4px 0 0">Desfeito.</p>':AIU&&AIU.id===last.id&&AIU.U===U?`<div class="row" style="gap:6px;margin-top:6px"><button class="chip" onclick="undo()">${ic('repeat','s')}Desfazer</button>${last.pj!=null&&S.proj[last.pj]?`<button class="chip" onclick="go({pj:${last.pj}})">${ic('folder','s')}Abrir o projeto</button>`:''}</div>`:''}`:''}
-  ${last.no&&last.d?'<p class="mut" style="margin:4px 0 0">Parte do pedido não deu para fazer no app.</p>':''}
+  ${last.pd?`<div class="aiprop"><p class="h3" style="margin:0 0 6px;font-size:15px">${ic('edit','s')} Vai mudar no app:</p><ul class="aidone">${last.pd.map(x=>`<li>${ic('right','s')}<span>${esc(x)}</span></li>`).join('')}</ul><div class="row nw2" style="gap:8px;margin-top:8px"><button class="p g" onclick="aiConfirm('${k}',${last.id})">${ic('check')}Confirmar</button><button onclick="aiDiscard('${k}',${last.id})">Descartar</button></div><p class="mut" style="margin:6px 0 0;font-size:13px">Quer mudar algo? Escreva acima antes de confirmar.</p></div>`:''}${last.dis?'<p class="mut" style="margin:4px 0 0">Alteração descartada.</p>':''}
+  ${last.no&&(last.d||last.pd)?'<p class="mut" style="margin:4px 0 0">Parte do pedido não deu para fazer no app.</p>':''}
   ${hist.length?`<details class="aihist"><summary class="mut">Conversa anterior (${hist.filter(m=>m.r==='u').length})</summary>${hist.map(m=>`<p class="${m.r==='u'?'aiu':''}">${m.r==='u'?esc(m.t):chMd(m.t)}</p>`).join('')}</details>`:''}</div>`}
  return`<section class="aib" aria-label="${P.n} (IA)">
  ${A.length?`<div class="aiatt">${A.map((a,i)=>`<span class="tag">${a.th?`<img src="${a.th}" alt="">`:ic(AIC[a.kind]||'page','s')}<span class="an">${esc(a.n)}</span><button class="q" aria-label="Tirar ${esc(a.n)}" onclick="aiDetach('${k}',${i})">${ic('x','s')}</button></span>`).join('')}</div>`:''}
@@ -3152,6 +3180,9 @@ function habStrip(){if(!S.hab.length)return'';return`<section class="strk"><div 
 /* ---- montar e planejar com a IA: cardápio, semana de treino, ideias, projetos ---- */
 AIOK.nutri.push('cardapio');
 AIDOC.cardapio='{"tipo":"cardapio","dia":"AAAA-MM-DD (de hoje até 13 dias à frente)","refeicao":"cafe|almoco|lanche|jantar","receita":"nome exato de uma receita do app"} — põe uma receita do app no cardápio da semana (uma ação por receita).';
+AIOK.nutri.push('cardapio_remover');
+AIDOC.cardapio_remover='{"tipo":"cardapio_remover","dia":"AAAA-MM-DD","refeicao":"cafe|almoco|lanche|jantar (opcional)","receita":"(opcional; vazio tira tudo do dia/refeição)"} — tira receitas do cardápio planejado.';
+AIX.cardapio_remover=a=>{const d=String(a.dia||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!S.mp[d])return'';const n=norm(a.receita),m=MEALS[a.refeicao]?a.refeicao:'',L=S.mp[d],keep=L.filter(x=>!((!m||x[1]===m)&&(!n||norm(x[0]).includes(n)||n.includes(norm(x[0]))))),k=L.length-keep.length;if(!k)return'';if(keep.length)S.mp[d]=keep;else delete S.mp[d];return`Cardápio ${dayLbl(d).toLowerCase()}: ${k} ${k===1?'receita tirada':'receitas tiradas'}`};
 AIX.cardapio=a=>{let d=String(a.dia||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<today||d>addDays(today,13))return null;const n=norm(a.receita);if(!n)return null;const r=RECS.find(x=>norm(x.n)===n)||RECS.find(x=>norm(x.n).includes(n)||n.includes(norm(x.n)));if(!r)return null;const m=MEALS[a.refeicao]&&a.refeicao!=='outro'?a.refeicao:'almoco',L=S.mp[d]=S.mp[d]||[];if(L.some(x=>x[0]===r.n&&x[1]===m))return null;L.push([r.n,m]);return`Cardápio ${d===today?'de hoje':dayLbl(d).toLowerCase()}, ${MEALS[m].toLowerCase()}: ${r.n} (${r.k} kcal)`};
 // receitas do app só vão nas instruções quando o pedido fala de cardápio ou receita (deixa as outras perguntas rápidas)
 const aiRecCtx=k=>{if(k!=='nutri')return'';const t=norm(chLoad().nutri.filter(m=>m.r==='u').slice(-2).map(m=>m.t).concat(chDraft('nutri'),V.aiNext||'').join(' '));if(!/cardapio|receita|planej|semana|marmita|cozinh|jantar|almoco|cafe da manha/.test(t))return'';
@@ -3279,7 +3310,7 @@ function accCard(){if(window.claude)return'';if(!FBC)return`<h2 style="margin:8p
 if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slow')),50)}
 
 /* ---- ajustes: IA e atualização ---- */
-const APPV='2026.12.05-11';
+const APPV='2026.12.05-12';
 function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Inteligência artificial</h2>${key?`<div class="pn"><p style="margin:0 0 6px">${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).</p><p class="mut" style="margin:0 0 8px">Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.</p>${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}`}
 const updCard=()=>`<h2 style="margin:26px 0 10px">Atualizar o app</h2><div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}try{const K=await caches.keys();await Promise.all(K.filter(k=>k.startsWith('lifeplus-')).map(k=>caches.delete(k)))}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3486,4 +3517,5 @@ CONCLUÍDO 161) Revisão geral: Água sem texto repetido; Treino conta igual na 
 CONCLUÍDO 162) Chave do Gemini: aceita o formato novo 'AQ.Ab…' (o AI Studio só cria esse desde 28/05/2026; antes o app recusava o ponto); limpa espaços/aspas; avisa quando colam a versão escondida (… ou •); testa a chave no Google antes de guardar (erro na própria tela); botão 'Testar a chave'. Modelos: lista atual dos grátis (3.8 Flash, 3.6 Flash, 3 Flash Preview, flash-latest, Flash-Lite…; nunca Pro/Argon), descoberta pela ListModels da própria chave (guardada 7 dias em 'life-gmm') e renovada sozinha se todos derem 404. 429 com 'limit: 0' tem mensagem própria. APPV 2026.12.05-9.
 CONCLUÍDO 163) Open Finance: conta pessoal do Meu Pluggy não lista conexões (GET /items dava 405; /v2/items dá 403 LIST_ITEMS_FEATURE_NOT_ENABLED). Agora a pessoa cola o id de cada conexão (Demo › Connected Items; aceita colar texto/endereço com o id); GET /items/{id} por conexão; id não achado e autorização vencida viram aviso; nome do banco vem da conta quando o conector é MeuPluggy; quem já estava conectado vê o campo dos ids. Campos de chave/segredo sem type=password (sem 'Salvar senha?'). Valores digitados não somem quando falta algo. APPV 2026.12.05-10.
 CONCLUÍDO 164) Dinheiro com Open Finance: pagamento de fatura, Pix para si e guardar/resgatar investimento viram 'movimentação entre contas' (e.x: fat/own/inv; categoria da Pluggy ou palavras) e saem das somas de entradas/saídas (evOn; evOn(ym,1) para listas e lembretes); fatura prevista (categoria cartão) sai da soma no mês em que as compras do cartão vêm do banco e é marcada paga quando a fatura é paga (±12 dias, qualquer valor); dá para marcar/desmarcar à mão ao editar. Sinal do cartão com fallback pelo valor; amountInAccountCurrency. Investimentos (GET /investments) viram conta 'Banco (investimentos)' com cada aplicação. Gráfico: refaz o saldo dos últimos 90 dias a partir do saldo de hoje e dos lançamentos (1ª busca após a atualização). Setas de semana em todas as faixas e de mês em todos os 'Ver mês' e no calendário de treinos. APPV 2026.12.05-11.
+CONCLUÍDO 165) IA propõe e a pessoa confirma: ações de planejamento (treino da semana, cardápio e tirar do cardápio, projeto, tarefas, editar/apagar tarefa, meta, hábito, marcar treino em outro dia) viram prévia ('Vai mudar no app' + Confirmar/Descartar; m.pa/m.pd), rodadas num rascunho; registros do dia entram na hora com desfazer. Novas ações: habito (criar/mudar/apagar, vezes por dia, dias, por semana), tarefa_editar, cardapio_remover, treino_feito com dia/desmarcar. Dia de descanso que já está vazio não conta como 'não deu'. APPV 2026.12.05-12.
 -->
