@@ -1,5 +1,5 @@
-// Life+ service worker (versão 66daf39d86): o app abre sem internet; a IA e a conta continuam precisando de rede.
-const V='lifeplus-66daf39d86',APP=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+// Life+ service worker (versão c55a6a834c): o app abre sem internet; a IA e a conta continuam precisando de rede.
+const V='lifeplus-c55a6a834c',APP=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(APP)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('lifeplus-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
