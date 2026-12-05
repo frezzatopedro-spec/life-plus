@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>teste</title><pre id="o">testando…</pre><script>
-const o=document.getElementById('o');const L=[];const log=s=>{L.push(s);o.textContent=L.join('\n')};
-fetch('https://api.pluggy.ai/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:'x',clientSecret:'y'})}).then(async r=>log('AUTH status '+r.status+' '+(await r.text()).slice(0,150))).catch(e=>log('AUTH erro '+e));
-fetch('https://api.pluggy.ai/accounts?itemId=x',{headers:{'X-API-KEY':'abc'}}).then(async r=>log('ACC status '+r.status+' '+(await r.text()).slice(0,150))).catch(e=>log('ACC erro '+e));
-</script>
