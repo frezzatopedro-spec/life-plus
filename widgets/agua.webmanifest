@@ -1,0 +1,33 @@
+{
+ "name": "Água · Life+",
+ "short_name": "Água",
+ "description": "Widget do Life+: Água",
+ "lang": "pt-BR",
+ "id": "../?w=agua",
+ "start_url": "../?w=agua",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "agua-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "agua-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "agua-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

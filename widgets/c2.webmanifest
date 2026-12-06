@@ -1,0 +1,33 @@
+{
+ "name": "Meu widget 2 · Life+",
+ "short_name": "Widget",
+ "description": "Widget do Life+: Meu widget 2",
+ "lang": "pt-BR",
+ "id": "../?w=c2",
+ "start_url": "../?w=c2",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "c2-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "c2-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "c2-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

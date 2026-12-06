@@ -1,0 +1,33 @@
+{
+ "name": "Treino · Life+",
+ "short_name": "Treino",
+ "description": "Widget do Life+: Treino",
+ "lang": "pt-BR",
+ "id": "../?w=treino",
+ "start_url": "../?w=treino",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "treino-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "treino-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "treino-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

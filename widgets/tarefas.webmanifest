@@ -1,0 +1,33 @@
+{
+ "name": "Tarefas · Life+",
+ "short_name": "Tarefas",
+ "description": "Widget do Life+: Tarefas",
+ "lang": "pt-BR",
+ "id": "../?w=tarefas",
+ "start_url": "../?w=tarefas",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "tarefas-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "tarefas-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "tarefas-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

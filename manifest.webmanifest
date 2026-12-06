@@ -35,5 +35,59 @@
    "type": "image/svg+xml",
    "purpose": "any"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Gasto rápido",
+   "short_name": "Gasto rápido",
+   "description": "Anotar um gasto",
+   "url": "./?w=gasto",
+   "icons": [
+    {
+     "src": "widgets/gasto-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "+100 ml de água",
+   "short_name": "+100 ml de água",
+   "description": "Somar 100 ml de água",
+   "url": "./?w=agua&add=1",
+   "icons": [
+    {
+     "src": "widgets/agua-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Tarefas de hoje",
+   "short_name": "Tarefas de hoje",
+   "description": "Marcar tarefas de hoje",
+   "url": "./?w=tarefas",
+   "icons": [
+    {
+     "src": "widgets/tarefas-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Resumo do dia",
+   "short_name": "Resumo do dia",
+   "description": "Comida, água, treino e gasto",
+   "url": "./?w=dia",
+   "icons": [
+    {
+     "src": "widgets/dia-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
  ]
 }
