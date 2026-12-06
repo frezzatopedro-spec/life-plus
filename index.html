@@ -204,21 +204,20 @@ select.mini{min-height:32px;padding:2px 26px 2px 8px;font-size:14px;border-radiu
 textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--panel)}
 a.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;overflow-wrap:anywhere}
 a.lnk span{text-decoration:underline;text-underline-offset:3px}
-.crz{position:relative;width:min(100%,340px);aspect-ratio:1;margin:6px auto 4px;filter:drop-shadow(0 8px 18px rgba(16,32,26,.16))}
+.crz{position:relative;width:min(80%,272px);aspect-ratio:1;margin:10px auto 6px;filter:drop-shadow(0 4px 10px rgba(16,32,26,.10))}
 .crz>i{position:absolute;display:block}
-.crz .cv{left:33%;width:34%;top:0;bottom:0;border-radius:999px;background:var(--sa)}
-.crz .chz{top:33%;height:34%;left:0;right:0;border-radius:999px;background:var(--fi)}
-.crz .cc{left:33%;top:33%;width:34%;height:34%;border-radius:22%;background:var(--pr)}
-.crz button{position:absolute;border:0;border-radius:24px;background:transparent;padding:0;min-height:0;font-size:clamp(13px,4.1vw,16px);font-weight:800;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.crz .cv{left:33%;width:34%;top:0;bottom:0;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,#fff 10%,var(--sa)),var(--sa) 40%,var(--sa) 60%,color-mix(in srgb,#000 6%,var(--sa)))}
+.crz .chz{top:33%;height:34%;left:0;right:0;border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,#fff 12%,var(--fi)),var(--fi) 55%,color-mix(in srgb,#000 5%,var(--fi)))}
+.crz .cc{left:33%;top:33%;width:34%;height:34%;border-radius:24%;background:linear-gradient(180deg,color-mix(in srgb,#fff 10%,var(--pr)),var(--pr) 55%,color-mix(in srgb,#000 6%,var(--pr)));box-shadow:0 2px 8px rgba(16,32,26,.16)}
+.crz button{position:absolute;border:0;border-radius:22px;background:transparent;padding:0;min-height:0;font-size:clamp(11px,3.25vw,13px);font-weight:700;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
 .crz button:hover{background:transparent}.crz button:active{transform:none}
-.crz button>span{display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .12s}
-.crz button:hover>span{transform:scale(1.06)}.crz button:active>span{transform:scale(.9)}
-.crz button .i{stroke-width:2.4}
-.crz button:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.crz button>span{display:block;transition:transform .12s,opacity .12s}
+.crz button:hover>span{transform:scale(1.05)}.crz button:active>span{transform:scale(.92);opacity:.8}
+.crz button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
 .crz [data-a=t],.crz [data-a=b]{left:33%;width:34%;height:33%;color:var(--sa-on)}
-.crz [data-a=t]{top:0;padding-top:4%}.crz [data-a=b]{bottom:0;padding-bottom:4%}
+.crz [data-a=t]{top:0;padding-top:6%}.crz [data-a=b]{bottom:0;padding-bottom:6%}
 .crz [data-a=l],.crz [data-a=r]{top:33%;height:34%;width:33%;color:var(--fi-on)}
-.crz [data-a=l]{left:0;padding-left:4%}.crz [data-a=r]{right:0;padding-right:4%}
+.crz [data-a=l]{left:0;padding-left:6%}.crz [data-a=r]{right:0;padding-right:6%}
 .crz [data-a=c]{left:33%;top:33%;width:34%;height:34%;color:var(--pr-on)}
 .dsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dsc{position:relative;--surf:var(--ac-t);background:var(--ac-t);border-radius:16px}
@@ -2768,7 +2767,7 @@ function finLim(){const ym=today.slice(0,7),cur=evOn(ym),inn=cur.filter(x=>x.e.v
 const spendDay=d=>-S.ev.filter(e=>e.v<0&&!e.x&&!e.r&&!e.n&&!e.due&&!e.sk&&e.d===d).reduce((s,e)=>s+e.v,0);
 // início: a cruz com as cores do ícone; cada braço abre uma página
 function homeCross(){const A=[['t','food','Alimentação',"go({pg:'saude',tab:0})",'Saúde'],['l','wallet','Overview',"go({pg:'fin',tab:0})",'Dinheiro'],['c','folder','Projetos',"go({pg:'proj'})",''],['r','cal','Planejar',"go({pg:'fin',tab:1})",'Dinheiro'],['b','gym','Treino',"go({pg:'saude',tab:1})",'Saúde']];
- return`<div class="crz" role="navigation" aria-label="Páginas do app"><i class="cv" aria-hidden="true"></i><i class="chz" aria-hidden="true"></i><i class="cc" aria-hidden="true"></i>${A.map(([a,i,n,js,ar])=>`<button data-a="${a}"${ar?` aria-label="${n} (${ar})"`:''} onclick="${js}"><span>${ic(i,'l')}${n}</span></button>`).join('')}</div>`}
+ return`<div class="crz" role="navigation" aria-label="Páginas do app"><i class="cv" aria-hidden="true"></i><i class="chz" aria-hidden="true"></i><i class="cc" aria-hidden="true"></i>${A.map(([a,i,n,js,ar])=>`<button data-a="${a}"${ar?` aria-label="${n} (${ar})"`:''} onclick="${js}"><span>${n}</span></button>`).join('')}</div>`}
 // início: tarefas com data até hoje e hábitos do dia, marcados com um toque
 function homeTask(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(!b||b.x)return;let r=false;act(()=>{tkMark(false,true);b.x=true;delete b.st;if(!b.rp)delete b.im;r=rpDone(b)},'');toast(r?`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`:'Tarefa concluída.',true)}
 function todoCard(){const H=S.hab.map((h,i)=>({h,i})).filter(o=>habDue(o.h)||habOn(o.h)).sort((a,b)=>habOn(a.h)-habOn(b.h)),T=allTasks().filter(x=>!x.b.x&&x.b.dt&&x.b.dt<=today).sort((a,b)=>a.b.dt<b.b.dt?-1:a.b.dt>b.b.dt?1:(b.b.im?1:0)-(a.b.im?1:0)),TS=T.slice(0,8),hd=H.filter(o=>habOn(o.h)).length,dT=S.tk[today]||0,n=H.length+T.length+dT,d=hd+dT;
@@ -3424,7 +3423,7 @@ function accCard(){if(window.claude)return'';if(!FBC)return`<h2 style="margin:8p
 if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slow')),50)}
 
 /* ---- ajustes: IA e atualização ---- */
-const APPV='2026.12.06-1';
+const APPV='2026.12.06-2';
 function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Inteligência artificial</h2>${key?`<div class="pn"><p style="margin:0 0 6px">${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).</p><p class="mut" style="margin:0 0 8px">Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.</p>${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}`}
 const updCard=()=>`<h2 style="margin:26px 0 10px">Atualizar o app</h2><div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}try{const K=await caches.keys();await Promise.all(K.filter(k=>k.startsWith('lifeplus-')).map(k=>caches.delete(k)))}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -3641,4 +3640,5 @@ CONCLUÍDO 169) Alimentação: a lista 'Hoje' (dayList) foi para logo abaixo da 
 CONCLUÍDO 170) Dinheiro › 'Overview' (antes 'Quanto tenho'), como o Meu Pluggy: barra da IA, calendário do mês aberto (sem a faixa da semana nesta aba), cartões Contas bancárias (total e % de cada conta), Cartões de crédito (total, % do limite usado; limite vem do Open Finance creditData ou à mão), Investimentos (total, classes pelo tipo da Pluggy, aplicações), Evolução do saldo (total ou uma conta, período); depois Conta/Extratos/Open Finance e transferir. APPV 2026.12.05-17.
 CONCLUÍDO 171) Dinheiro com 4 abas (Overview 0, Fluxo 2, Ativos 3, Planejar 1; nav aceita índice próprio). Fluxo: mês com setas, resultado, entradas/saídas, movimentação entre contas à parte, barras dos últimos 6 meses, para onde foi/de onde veio por categoria. Ativos (como o Meu Pluggy): Carteira (N ativos) com total, grupos por classe, cada aplicação com banco · subtipo (CDB), valor, % da carteira e rendimento; depois patrimônio líquido. Open Finance: investimentos sem pageSize (e /v2 se der 400), status INACTIVE fora, valor por balance/amount/amountOriginal, aviso visível quando a Pluggy recusa investimentos. APPV 2026.12.05-18.
 CONCLUÍDO 172) Início novo (pedido do Pedro), de cima para baixo: cruz grande com as cores do ícone (verde/ouro/rosa), uma palavra por braço: cima Alimentação, baixo Treino, esquerda Overview, direita Planejar, centro Projetos (homeCross); 'Para fazer hoje' com hábitos do dia e tarefas com data até hoje, marcados com um toque (habTog/homeTask com desfazer; tarefa que repete volta na próxima data; + Tarefa, Hábitos, Todas as tarefas); 'Resumo do dia' em 4 cartões (comida, água com +, treino, gasto de hoje com + e limite do dia: finLim/spendDay) e avisos (conta, limite, cardápio, peso, instalar, cópia/conta); 'Resumo da semana' com 4 números (wkT/wkCh, os mesmos da tela completa) e botão 'Próximos 7 dias'. Menu ☰ abre com Ajustes no topo (Conta, IA, Cópia, Atualizar, cada um rola até a parte certa: V.anc) e depois 'Todas as funções' (sem abrir o teclado). Saíram: + do dia (plusGlyph), faixa de hábitos, 4 botões Gasto/Tarefa/Nota/Comida (os formulários continuam pelo menu e pelos +), cartões Áreas e a lista do fim. APPV 2026.12.06-1.
+CONCLUÍDO 173) Cruz do início 20% menor (até 272 px, 80% da largura) e mais limpa: só a palavra em cada braço (sem ícones), texto 13 px que cabe com folga, degradê leve em cada cor, centro rosa com sombra suave, sombra geral mais leve. APPV 2026.12.06-2.
 -->
