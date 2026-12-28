@@ -6,8 +6,8 @@ Os dados e a chave da IA ficam só no aparelho de quem usa; nada disso fica nest
 
 ## Créditos e licenças
 
-- Animações 3D dos exercícios: [ExerciseDB](https://oss.exercisedb.dev/docs) V1 grátis, da [AscendAPI](https://ascendapi.com) (uso pessoal e não comercial, com crédito). Os gifs são carregados do servidor deles na hora; nenhum gif fica neste repositório.
-- Fotos de parte dos exercícios (pasta `ex/`, só os que ainda não têm animação 3D): [Free Exercise DB](https://github.com/yuhonas/free-exercise-db), domínio público ([Unlicense](https://unlicense.org/)). Imagens reduzidas e juntadas em 2 quadros (início e fim) por arquivo. Nomes e instruções em português escritos para o Life+.
+- Vídeos 3D dos 183 exercícios mais usados (pasta `mov/`): [free-exercise-3d](https://github.com/webmatehq/free-exercise-3d), da webmatehq, domínio público ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Vídeos de 540 px e imagens reduzidas para 320 px.
+- Animações dos outros exercícios: [ExerciseDB](https://oss.exercisedb.dev/docs) V1 grátis, da [AscendAPI](https://ascendapi.com) (uso pessoal e não comercial, com crédito). Os gifs são carregados do servidor deles na hora; nenhum gif fica neste repositório. Nomes e instruções em português escritos para o Life+.
 - Tabela de alimentos: TACO (NEPA-Unicamp) e Open Food Facts (ODbL), consultado pela internet.
 - Firebase JS SDK (pasta `fb/`): Apache-2.0. pdf.js (pasta `pdf/`): Apache-2.0.
 
