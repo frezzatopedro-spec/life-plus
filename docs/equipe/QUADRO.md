@@ -10,9 +10,13 @@ Três lotes prontos no ramo (registro 201 a 204 do `index.html`): conta e perda 
 
 | Prioridade | Defeito |
 |---|---|
+| P2, primeiro da fila | Quem reabriu a versão antiga recupera registros, mas saldo, valor guardado em meta, água do dia, limite e peso do perfil ficam no valor velho. Mostrar "aqui R$ X, na cópia R$ Y" com botão para usar o da cópia, em Ajustes. A cópia continua no aparelho |
+| P2 | `troca()`: duas abas trocando de pessoa ao mesmo tempo, com sessão vencida, podem misturar o que não subiu. Travar com `navigator.locks` e reconferir `velha()` |
+| P2 | Sair na versão nova com aba da versão antiga aberta, e outra pessoa entrando: a aba antiga envia dados da primeira |
 | P2 | Dois aparelhos sem internet: renomear a conta num e gastar no outro duplica a conta; "Guardei" nos dois soma só um; pagar num e mudar o valor no outro perde a marca de pago. Caminho: id fixo por conta, meta e lançamento, e somar diferenças de saldo |
 | P2 | Mudar a data de uma compra depois de digitar o saldo pode descontar de novo |
 | P2 | Cardápio vegano com pouca proteína: faltam receitas |
+| P3 | O cartão de recuperar diz "podem ser de outra pessoa" mesmo quando são da própria, se a sessão tinha vencido |
 | P3 | Compra levada a mais de 70 dias sai da dívida do cartão sem explicação |
 | P3 | Meta perto de 5.000 kcal não fecha com o cardápio |
 | P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
