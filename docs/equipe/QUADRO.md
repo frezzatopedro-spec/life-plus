@@ -2,15 +2,20 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 2 (começou em 29/12/2026)
+## Ciclo 3 (começou em 29/12/2026)
 
-**Primeira entrega (registro 205 e 206):** Open Finance e saldo; valores que voltaram ao antigo; troca de pessoa com duas abas; gravação sem parar das chaves. Falta no ciclo: a fila de defeitos abaixo e o plano do dia (regras em `pesquisa/2026-12-29-habitos.md`).
+- **Lote A:** importar arquivos (CSV, OFX, PDF) e IA que diz ter feito o que não fez.
+- **Lote B:** receitas de vídeos e aviso de alérgeno na hora de decidir.
+- **Lote C, a novidade:** plano do dia (regras em `pesquisa/2026-12-29-habitos.md`), com o conserto de adiar tarefa que repete. Começa quando o lote B terminar.
+- Sem auditoria nem pesquisa nova: a fila já tem defeitos graves suficientes para o ciclo.
+
+## Ciclo 2 (29/12/2026): publicado na versão 2026.12.29-3
+
+Registro 205 e 206: Open Finance e saldo; valores que voltaram ao antigo; troca de pessoa com duas abas; gravação sem parar das chaves.
 
 **Limites que ficaram:** com PARTIAL_SUCCESS permanente e lista de investimentos vazia, o valor antigo continua no total (aviso só em Conferir; dá para zerar se `statusDetail.investments.isUpdated`); aparelho na versão anterior buscando no banco cria repetidos; apagado antes desta versão volta uma vez; desfazer junção automática vale só naquele aparelho; saldo à mão mudado em dois aparelhos sem internet vale um dos dois.
 
-**Mudança de plano (relato do dono):** Open Finance e saldo errados passam à frente do plano do dia. Causas provadas: conta sem movimento recente não atualiza o saldo; duas contas do mesmo banco viram uma; resgate conta duas vezes; ausência de mais de 10 dias perde lançamentos; lançamento editado volta duplicado; dois aparelhos duplicam conta renomeada; um banco com erro derruba todos.
-
-**Achados da auditoria de IA, importação e receitas (fila):**
+**Fila da auditoria de IA, importação e receitas:**
 
 | Prioridade | Defeito |
 |---|---|
