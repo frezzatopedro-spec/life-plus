@@ -462,6 +462,19 @@ T('modo escuro em Ajustes: ligar, desligar e voltar ao automático',{},()=>{cons
  b('Desligado').click();ok(fundo()===claro&&localStorage.getItem('life-tema')==='light'&&cor()==='#ffffff,#ffffff','desligar: '+[fundo(),cor()]);
  b('Automático').click();ok(fundo()===claro&&localStorage.getItem('life-tema')===null&&!document.documentElement.dataset.theme&&cor()==='#ffffff,#07130e','automático: '+cor());
  ok(JSON.stringify(S)===dados,'a escolha é do aparelho e não pode mexer nos dados');go({menu:true});V.mq='modo escuro';ok(/Ajustes/.test(menuRes()),'a busca do menu não acha')});
+T('voltar sobe para a página de cima, no app e no celular, e não para a última visitada',{},async()=>{const dorme=ms=>new Promise(r=>setTimeout(r,ms)),nome=()=>pgName(snap()),bt=()=>document.querySelector('.bk'),lp=()=>(history.state&&history.state.lp)||0;await dorme(50);
+ // passeia por outras páginas antes: o caminho visitado não importa
+ for(const o of [{pg:'fin',tab:1,sub:'metas'},{pg:'proj'},{pg:'fin',tab:2}])go(o);go({pg:'saude',tab:0,sub:'agua'});await dorme(80);
+ ok(bt().innerText.trim()==='Alimentação','botão diz '+bt().innerText);bt().click();ok(nome()==='Alimentação'&&!V.sub,'botão foi para '+nome());await dorme(80);ok(lp()===1,'histórico com '+lp());
+ history.back();await dorme(120);ok(nome()==='Início'&&lp()===0,'celular foi para '+nome()+' '+lp());
+ const sobe=async(o,esp)=>{for(const por of ['app','celular']){go({pg:'fin',tab:3});go(Object.assign({menu:false},o));await dorme(80);const R=[];for(let i=0;i<8&&pai(snap());i++){if(por==='app')goBack();else history.back();await dorme(80);R.push(nome())}ok(R.join(' > ')===esp,por+' '+JSON.stringify(o)+': '+R.join(' > '));ok(lp()===0,'sobrou histórico: '+lp())}};
+ const d=Object.keys(S.week).find(k=>S.week[k].length),ex=exName(S.week[d][0]);
+ await sobe({pg:'saude',tab:0,sub:'rec',rid:3,rst:0},RECS[3].n+' > Receitas > Alimentação > Início');
+ await sobe({pg:'saude',tab:0,sub:'mp',rid:3},'Cardápio da semana > Alimentação > Início');
+ await sobe({pg:'saude',tab:1,day:d,exn:ex},DAYN[d]+' > Treino > Início');
+ await sobe({pg:'saude',tab:1,day:d,xp:d,sub:'lib',lg:'todos',exn:ex},GR.todos?'':[LGN.todos,'Exercícios',DAYN[d],'Treino','Início'].join(' > '));
+ await sobe({pg:'fin',tab:1,sub:'metas'},'Planejar > Início');await sobe({pg:'proj',pj:0},'Projetos > Início');await sobe({pg:'home',sub:'dados'},'Início');
+ go({pg:'saude',tab:0,sub:'agua'});go({menu:true});goBack();ok(V.sub==='agua'&&!V.menu,'fechar o menu saiu da página')});
 T('caixa de cada tarefa do projeto diz qual é a tarefa',{dados:'vazio'},()=>{S.proj=[{n:'p',b:[{k:'c',t:'Ler <b>"x"</b>',x:false},{k:'c',t:'Pagar',x:false},{k:'c',t:'',x:false}]}];go({pg:'proj',pj:0});const L=[...document.querySelectorAll('input.ck')].map(e=>e.getAttribute('aria-label'));ok(L[0]==='Ler <b>"x"</b>: tarefa feita'&&L[1]==='Pagar: tarefa feita'&&L[2]==='Tarefa sem nome: tarefa feita',L.join('|'));S.proj[0].v='b';render();const M=[...document.querySelectorAll('.card button[aria-label^=Mover]')].map(e=>e.getAttribute('aria-label'));ok(new Set(M).size===3,M.join('|'))});
 T('não marca treino em dia que ainda não chegou',{dados:'vazio',quando:'2026-12-29T10:00:00-03:00'},()=>{toggleDone('2026-12-31');ok(!Object.keys(S.done).length,'marcou o futuro');toggleDone('2026-12-28');ok(S.done['2026-12-28'],'não marcou o passado');go({pg:'saude',tab:1,sub:'cal'});const b=n=>[...document.querySelectorAll('.cal button')].find(x=>x.innerText.trim()===n);ok(b('31').disabled&&!b('29').disabled,'botão do futuro ligado');
  // marca antiga no futuro ainda pode ser tirada

@@ -38,7 +38,7 @@ function exame(){const r=[],de=document.documentElement;
  const CEN=rapido?[['demo',390,'light']]:[['demo',320,'light'],['demo',390,'dark'],['vazio',360,'light'],['pesado',320,'light'],['pesado',430,'dark']];
  for(const [dados,largura,tema] of CEN){const a=await abrir(nav,sv.url,{dados:dados==='pesado'?'demo':dados,largura,tema});if(dados==='pesado')await a.page.evaluate(pesado);
   for(const [nome,rota,faz] of TELAS){if(so&&!nome.includes(so))continue;n++;a.erros.length=0;let R;
-   try{await a.page.evaluate(r=>{NS=[];V.su=0;go(Object.assign({menu:false},r))},rota);if(faz)await a.page.evaluate(faz);await a.page.waitForTimeout(30);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
+   try{await a.page.evaluate(r=>{V.su=0;go(Object.assign({menu:false},r))},rota);if(faz)await a.page.evaluate(faz);await a.page.waitForTimeout(30);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
    R.push(...a.erros);if(R.length){mal++;console.log(`✗ ${nome} [${dados} ${largura} ${tema}]\n   - `+R.join('\n   - '))}
    if(fotos)await a.page.screenshot({path:path.join(fotos,`${nome}-${dados}-${largura}-${tema}.png`),fullPage:true}).catch(()=>{})}
   await a.ctx.close()}

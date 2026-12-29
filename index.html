@@ -523,7 +523,7 @@ let SB=null,SBK=false;
 const sec=(i,t,x,b,id)=>{if(SB!==null){const s=[SBK&&t!==SB?t:'',x].filter(Boolean).join(' · ');SB=null;return`<section class="sec sb"${id?` id="${id}"`:''}>${s?`<p class="mut" style="margin:0 0 10px">${s}</p>`:''}${b}</section>`}
  return`<section class="sec"${id?` id="${id}"`:''}><div class="sh"><h2>${i?ic(i):''}${t}</h2>${x?`<span class="mut nw">${x}</span>`:''}</div>${b}</section>`};
 const subPg=(back,t,desc,fn,keepT)=>{const h=subTop(back,"go({sub:null})",t,desc);SB=t;SBK=!!keepT;let b;try{b=fn()}finally{SB=null}return h+(b||'')};
-const backBtn=(lab,js)=>{const L=NS.length?pgName(NS[NS.length-1]):lab;return`<div class="row" style="margin:2px 0 8px"><button class="q bk" style="padding-left:4px" onclick="goBack(()=>{${js}})">${ic('left')}<span class="bl">${esc(L)}</span></button></div>`};
+const backBtn=(lab,js)=>{const a=pai(snap()),L=a?pgName(a):lab;return`<div class="row" style="margin:2px 0 8px"><button class="q bk" style="padding-left:4px" onclick="goBack(()=>{${js}})">${ic('left')}<span class="bl">${esc(L)}</span></button></div>`};
 
 const FOODS=[
 ['Arroz branco cozido','4 colheres de sopa (100 g)',128,3,28,0],['Arroz integral cozido','4 colheres de sopa (100 g)',124,3,26,1],
@@ -5220,7 +5220,7 @@ const xpP=()=>{if(!V.xp)return null;const[d,i]=String(V.xp).split('#');return S.
 const xHas=(d,n)=>S.week[d].findIndex(e=>exName(e)===n);
 const xSer=(n,s)=>{s=s||V.xs||'3x10';const st=!!(EX[n]&&EX[n].st),x=/s$/.test(s);return st===x?s:st?'3x30s':'3x10'};
 const xpOpen=(d,i)=>go({xp:i===undefined?d:d+'#'+i,sub:'lib',exn:null,lg:i===undefined?null:'todos',xm:i===undefined?null:(EX[exName(S.week[d][i])]||{m:[null]}).m[0],lq:'',lk:null,xn:XPG});
-function xpDone(){const P=xpP(),d=P?P.d:V.day;while(NS.length&&(NS[NS.length-1].xp||NS[NS.length-1].exn))NS.pop();if(NS.length&&NS[NS.length-1].day)navRestore(NS.pop());else go({xp:null,sub:null,lg:null,xm:null,exn:null,day:d})}
+function xpDone(){const s=snap(),P=xpP();voltaPara(Object.assign(s,{xp:null,sub:null,lg:null,xm:null,exn:null,day:P?P.d:V.day}))}
 function xPick(k){const n=EXL[k],P=xpP();if(!n||!P)return;const dn=DAYN[P.d].toLowerCase(),j=xHas(P.d,n);
  if(P.i!==null){const o=S.week[P.d][P.i];if(o===undefined){xpDone();return}if(j>=0){toast(`${n} já está no treino de ${dn}.`);return}xpDone();act(()=>{const s=exParse(o);S.week[P.d][P.i]=n+' '+xSer(n,s.n+'x'+s.r+(s.s?'s':''))},`${exName(o)} trocado por ${n}`);return}
  xDay(P.d,k)}
@@ -6130,7 +6130,7 @@ const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,
 function go(o){const prev=snap();V.cf=null;V.pp=null;V.rv=null;if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,sv:null,tdd:null,ee:null,ba:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false});
  if('tab' in o&&!('sub' in o))Object.assign(V,{sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,day:null,exn:null,tw:false,edit:false,fsel:null,wedit:false,ab:0,fo:0,nc:false});
  if(!('menu' in o))V.menu=false;if('pj' in o||'pg' in o){V.org=false;V.dtb=null;V.lke=null}Object.assign(V,o);
- if(!NPOP&&NK.some(k=>prev[k]!==V[k]))navPush(prev);V._nav=NK.some(k=>prev[k]!==V[k])?1:0;$('toast').style.display='none';render();window.scrollTo(0,0);if(V.anc){const e=$(V.anc);V.anc=null;if(e)e.scrollIntoView({block:'start'})}}
+ if(NK.some(k=>prev[k]!==V[k]))navMudou(prev);V._nav=NK.some(k=>prev[k]!==V[k])?1:0;$('toast').style.display='none';render();window.scrollTo(0,0);if(V.anc){const e=$(V.anc);V.anc=null;if(e)e.scrollIntoView({block:'start'})}}
 const AREAS={saude:['sa','heart','Saúde',[['food','Alimentação'],['gym','Treino']]],fin:['fi','wallet','Dinheiro',[['wallet','Overview',0],['repeat','Fluxo',2],['trend','Ativos',3],['cal','Planejar',1]]],proj:['pr','folder','Projetos',null]};
 // tela acesa durante o cronômetro (descanso, foco) e no passo a passo da receita; se o navegador não deixar, nada muda
 let WLK=null;const wakeWant=()=>!!V.timer||(V.rid!=null&&V.rst!=null);
@@ -7008,16 +7008,32 @@ function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Intelig�
 const updCard=()=>`<h2 style="margin:26px 0 10px">Atualizar o app</h2><div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}try{const K=await caches.keys();await Promise.all(K.filter(k=>k.startsWith('lifeplus-')).map(k=>caches.delete(k)))}catch(e){}setTimeout(()=>location.reload(),400)}
 /* ================= navegação: histórico, subpáginas, menu e busca geral ================= */
-// Cada mudança de tela guarda a tela anterior. O botão "voltar" do app e o do celular voltam para ela.
+// O "voltar" do app e o do celular sobem para a página de cima (pai), não para a última tela visitada: Água → Alimentação → Início.
 const NK=['pg','tab','sub','lg','xm','xp','exn','day','tw','edit','pj','novo','rid','rst','menu'];
-let NS=[],HOK=false,NPOP=false,PW=0;
-const snap=()=>{const o={y:window.scrollY||0};NK.forEach(k=>{o[k]=V[k]});return o};
-function navPush(prev){NS.push(prev);if(NS.length>60)NS.shift();try{history.pushState({lp:NS.length},'');HOK=true}catch(e){HOK=false}}
-function navRestore(s){const y=s.y||0,o=Object.assign({},s);delete o.y;NPOP=true;go(o);NPOP=false;window.scrollTo(0,y)}
-function goBack(fb){if(NS.length){if(HOK){clearTimeout(PW);PW=setTimeout(()=>{PW=0;if(NS.length)navRestore(NS.pop())},450);try{history.back();return}catch(e){clearTimeout(PW);PW=0}}navRestore(NS.pop());return}
- if(fb)fb();else go({pg:'home'})}
+const snap=()=>{const o={y:window.scrollY||0};NK.forEach(k=>{o[k]=V[k]});return o},NV0=snap();
+// página de cima de uma tela, na mesma ordem em que as telas são desenhadas; null no Início
+function pai(s){const m=x=>Object.assign({},s,x);
+ if(s.menu)return m({menu:false});
+ if(!AREAS[s.pg])return s.sub?m({sub:null}):null;
+ if(s.pg==='saude'&&s.tab){const xd=s.xp&&String(s.xp).split('#')[0];
+  if(s.exn)return m({exn:null});if(s.tw)return m({tw:false});
+  if(xd&&S.week[xd])return s.lg&&!String(s.xp).includes('#')?m({lg:null,xm:null,lq:''}):m({xp:null,sub:null,lg:null,xm:null,day:xd});
+  if(s.day)return m({day:null});if(s.sub==='lib')return s.lg?m({lg:null,xm:null,lq:''}):m({sub:null,lq:'',lk:null})}
+ else if(s.pg==='saude'){if(s.edit)return m({edit:false});if(s.rid!=null&&RECS[s.rid])return s.rst!=null?m({rst:null}):m({rid:null,sub:s.sub||'rec'});if(s.sub==='ur'||s.sub==='vr')return m({sub:'rec',uri:null})}
+ else if(s.pg==='proj'){if(s.pj!=null)return m({pj:null});if(s.novo)return m({novo:false})}
+ return s.sub?m({sub:null}):Object.assign({},NV0,{pg:'home'})}
+const linhagem=s=>{const L=[];for(let p=pai(s);p&&L.length<12;p=pai(p))L.push(p);return L},navK=s=>NK.map(k=>s[k]||(s[k]===0&&k!=='tab'?'0':'')).join('|');
+// altura em que cada tela estava, para subir ao mesmo ponto; chegar por outro caminho esquece
+let NY={},NUP=false;
+function navMudou(prev){if(!NUP){const K=new Set([prev,...linhagem(prev)].map(navK));NY[navK(prev)]=prev.y;linhagem(snap()).forEach(p=>{const k=navK(p);if(!K.has(k))delete NY[k]})}navSync()}
+function voltaPara(o){const p=Object.assign({},o);delete p.y;NUP=true;try{go(p)}finally{NUP=false}window.scrollTo(0,NY[navK(snap())]||0)}
+function goBack(fb){const p=pai(snap());if(p)voltaPara(p);else if(fb)fb();return!!p}
+// o histórico do navegador tem uma entrada por nível acima da tela: assim o voltar do celular sobe um nível e, no Início, sai do app
+let HL=0,HS=0;const hLp=()=>{try{return+(history.state&&history.state.lp)||0}catch(e){return 0}};
+function navSync(){if(HS||WID)return;const d=linhagem(snap()).length;try{if(d<HL){const n=HL-d;HL=d;HS=setTimeout(()=>{HS=0;HL=hLp()},600);history.go(-n)}else while(HL<d){history.pushState({lp:HL+1},'');HL++}}catch(e){clearTimeout(HS);HS=0;HL=d}}
+window.addEventListener('popstate',()=>{const lp=hLp(),meu=!!HS;clearTimeout(HS);HS=0;const sobe=!meu&&lp<HL;HL=lp;if(!sobe||!goBack())navSync()});
+try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{const on=scrollY>4;if(document.body.classList.contains('scr')!==on)document.body.classList.toggle('scr',on)},{passive:true});
-window.addEventListener('popstate',()=>{clearTimeout(PW);PW=0;if(NS.length)navRestore(NS.pop())});
 // nome de cada tela (usado no botão voltar)
 const SUBN={saude0:{sono:'Sono',agua:'Água',peso:'Peso',semana:'Últimos 7 dias',ideias:'Ideias para hoje',rec:'Receitas',myf:'Meus alimentos',mp:'Cardápio da semana',chat:'Nutricionista'},saude1:{lib:'Exercícios',ativ:'Outras atividades',cal:'Calendário de treinos',rec:'Recordes de carga',dicas:'Dicas de treino',chat:'Treinador'},fin0:{},fin2:{ext:'Extrato'},fin1:{cal:'Calendário do mês',metas:'Metas de economia',gastos:'Gastos do mês',proj:'Se continuar assim',dicas:'Dicas de dinheiro',chat:'Contador'},proj0:{tarefas:'Todas as tarefas',chat:'Assistente de projetos'},home0:{dados:'Ajustes',agenda:'Próximos 7 dias',ia:'Perguntar à IA',hab:'Hábitos do dia',sem:'Resumo da semana'}};
 function pgName(s){if(s.menu)return'Menu';const p=AREAS[s.pg]?s.pg:'home',t=s.tab||0;
@@ -7374,7 +7390,7 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();render();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
+if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();render();HL=hLp();navSync();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
  try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
