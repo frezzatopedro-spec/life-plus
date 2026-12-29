@@ -2,9 +2,15 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 1 (29/12/2026): feito, espera publicação
+## Ciclo 2 (começou em 29/12/2026)
 
-Três lotes prontos no ramo (registro 201 a 204 do `index.html`): conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
+- **Programador, primeiro:** valores que voltaram ao antigo (saldo, meta, limite) à vista, com um toque para usar o da cópia; troca de pessoa com duas abas; texto do cartão de recuperar.
+- **Revisor:** áreas nunca auditadas: IA, importar extratos e Open Finance, receitas de vídeos.
+- **Pesquisador:** hábitos e produtividade, para o plano do dia (a novidade do ciclo).
+
+## Ciclo 1 (29/12/2026): publicado na versão 2026.12.29-2
+
+Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
 
 ### Defeitos conhecidos que ficaram
 
@@ -50,7 +56,7 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 
 ## Decisões do dono
 
-1. **Publicar** cada lote (levar para a `main`). Recomendação: os três lotes juntos, com cópia de segurança em cada aparelho antes.
+1. **Publicar** cada ciclo (levar para a `main`). O ciclo 1 foi autorizado e publicado em 29/12/2026.
 2. **Perguntar sobre gravidez, rim, diabetes ou transtorno alimentar** para ajustar a meta. É dado sensível, que iria para a conta. Recomendação: por enquanto só um aviso fixo, sem guardar nada.
 
 ## Pendências da pesquisa
