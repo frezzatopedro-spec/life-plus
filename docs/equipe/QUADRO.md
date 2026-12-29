@@ -2,13 +2,23 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 1 (29/12/2026)
+## Ciclo 1 (29/12/2026): feito, espera publicação
 
-**Lote 1, perda de dados (P0).** Conta que não salva listas aninhadas; edição sem internet perdida; dois aparelhos se apagando; Desfazer que apaga o que chegou de outro; histórico cortado em 120; limite de tamanho; cópia de antes do login; categoria própria sem `esc()`.
+Três lotes prontos no ramo (registro 200 a 203 do `index.html`): conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
 
-**Lote 2, contas e segurança (P1).** Trava da meta de calorias, proteína, água e peso; sugestão de carga; compra no cartão contada duas vezes; valor novo de conta fixa que reescreve o passado; "por dia" que esquece o guardado e os atrasos; duas contas iguais pagas juntas; projeção que repete mês incompleto; treino pronto sem costas, ombros ou posteriores e com equipamento que a pessoa não tem; "Começar com meus dados" que apaga registros reais.
+### Defeitos conhecidos que ficaram
 
-**Lote 3, uso e aparência (P2 e P3).** Contraste da cruz; cortes em 320 px; rótulos dos blocos do projeto; marcar treino no futuro; exercício com mais de 8 séries; botão nas prévias de widget; cardápio automático sem IA de volta à tela.
+| Prioridade | Defeito |
+|---|---|
+| P2 | Dois aparelhos sem internet: renomear a conta num e gastar no outro duplica a conta; "Guardei" nos dois soma só um; pagar num e mudar o valor no outro perde a marca de pago. Caminho: id fixo por conta, meta e lançamento, e somar diferenças de saldo |
+| P2 | Mudar a data de uma compra depois de digitar o saldo pode descontar de novo |
+| P2 | Cardápio vegano com pouca proteína: faltam receitas |
+| P3 | Compra levada a mais de 70 dias sai da dívida do cartão sem explicação |
+| P3 | Meta perto de 5.000 kcal não fecha com o cardápio |
+| P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
+| P3 | Depois de Sair e entrar numa aba, a outra mostra "só neste aparelho" até reabrir |
+
+Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de tela, resposta real da IA, Open Finance e Open Food Facts de verdade.
 
 ## Próximos ciclos, em ordem
 
@@ -36,7 +46,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 
 ## Decisões do dono
 
-1. **Publicar** cada lote (levar para a `main`). Recomendação: o lote 1 o quanto antes.
+1. **Publicar** cada lote (levar para a `main`). Recomendação: os três lotes juntos, com cópia de segurança em cada aparelho antes.
 2. **Perguntar sobre gravidez, rim, diabetes ou transtorno alimentar** para ajustar a meta. É dado sensível, que iria para a conta. Recomendação: por enquanto só um aviso fixo, sem guardar nada.
 
 ## Pendências da pesquisa

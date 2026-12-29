@@ -10,7 +10,7 @@ function falso(tx){
   // igual ao Firestore: lista dentro de lista e undefined são recusados na hora, e o documento tem limite de 1 MiB
   const ruim=o=>o===undefined||(Array.isArray(o)?o.some(x=>Array.isArray(x)||ruim(x)):!!o&&typeof o==='object'&&Object.values(o).some(ruim));
   const vale=v=>{if(ruim(v))throw cod('invalid-argument','Nested arrays are not supported');if(new TextEncoder().encode(JSON.stringify(v)).length>1048576)throw cod('invalid-argument','documento grande demais')};
-  const E=window.falsoE={cb:null,auth:[],u:null,n:0,espera:{},recusa:null};
+  const E=window.falsoE={cb:null,auth:[],u:null,n:Math.floor(Math.random()*1e9)*1e3,espera:{},recusa:null};
   const pede=async(tipo,x)=>{const r=JSON.parse(await window.srvPede(tipo,JSON.stringify(x),E.dono));if(r.erro)throw cod(r.erro);return r.v};
   // sem transação, uma gravação offline fica na fila e só responde quando a internet volta
   const grava=(id,v,op)=>{if(v)vale(v);const n=++E.n;return new Promise((ok,no)=>{E.espera[n]=e=>e?no(cod(e)):ok();window.srvPede('grava',JSON.stringify({n,id,v:v||null,merge:!!(op&&op.merge)}),E.dono)})};
@@ -41,7 +41,7 @@ function conta(nav,url,{docs={},tx=true}={}){
     await a.ctx.exposeFunction('srvPede',async(t,j,dono)=>{const D=()=>C.de(dono),x=JSON.parse(j),R=v=>JSON.stringify({v}),N=e=>JSON.stringify({erro:e});
       if(t==='quem')return R(a.u);if(t==='usuario'){a.u=x;setTimeout(()=>paginas(a,u=>window.falsoE&&falsoE.vira&&falsoE.vira(u),x),5);return R(1)}
       if(t==='assina'){setTimeout(()=>a.on?avisa(a):a.page.evaluate(d=>falsoSnap(d,{fromCache:true,hasPendingWrites:false}),a.cache||{}).catch(()=>{}),20);return R(1)}
-      if(t==='grava'){const vai=async()=>{if(C.recusa){a.page.evaluate(([n,e])=>falsoE.espera[n]&&falsoE.espera[n](e),[x.n,C.recusa]).catch(()=>{});return}poe(x.id,x.v,x.merge,dono);await a.page.evaluate(n=>falsoE.espera[n]&&falsoE.espera[n](),x.n).catch(()=>{});await todos()};if(a.on)setTimeout(vai,5);else a.fila.push(vai);return R(1)}
+      if(t==='grava'){const vai=async()=>{if(C.recusa){paginas(a,([n,e])=>window.falsoE&&falsoE.espera[n]&&falsoE.espera[n](e),[x.n,C.recusa]);return}poe(x.id,x.v,x.merge,dono);await paginas(a,n=>window.falsoE&&falsoE.espera[n]&&falsoE.espera[n](),x.n);await todos()};if(a.on)setTimeout(vai,5);else a.fila.push(vai);return R(1)}
       if(!a.on&&t==='le'){for(let i=0;i<40&&!a.on&&!a.fechado;i++)await espera(100)}if(!a.on)return N('unavailable');if(C.recusa)return N(C.recusa);
       if(t==='le')return R(x.map(id=>D()[id]||null));
       if(t==='fecha'){for(const id in x.lidos)if(JSON.stringify(D()[id]||null)!==JSON.stringify(x.lidos[id]))return R('mudou');const velha=JSON.parse(JSON.stringify(D()));x.G.forEach(([id,v])=>poe(id,v,0,dono));/* cópia atrasada: o Firestore pode entregar o estado de antes logo depois de confirmar */setTimeout(()=>paginas(a,([d,u])=>falsoSnap(d,{fromCache:false,hasPendingWrites:false},u),[velha,dono]),3);setTimeout(todos,15);if(a.semResposta){a.on=false;return N('unavailable')}return R('ok')}});
