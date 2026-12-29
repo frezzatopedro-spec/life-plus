@@ -4,7 +4,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 
 ## Ciclo 1 (29/12/2026): feito, espera publicação
 
-Três lotes prontos no ramo (registro 200 a 203 do `index.html`): conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
+Três lotes prontos no ramo (registro 201 a 204 do `index.html`): conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
 
 ### Defeitos conhecidos que ficaram
 

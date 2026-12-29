@@ -14,7 +14,9 @@ try:
   except Exception: print('ERRO',er);sys.exit(1)
   G=pg.evaluate("import('/src/gen.js').then(m=>[Object.entries(m.GEN).map(([k,v])=>[k,v.pt,!!v.alt||!!v.s?.alt]),[...m.missing]])")
   L=[x for x in G[0] if not pat or any(q in x[0] or q==x[1] for q in pat)]
-  if pat and pat[0].startswith('@'):
+  if pat and pat[0]=='@orig':
+   E=json.load(open('/home/claude/w/v3.json'));G2=dict(pg.evaluate("import('/src/all.js').then(m=>Object.entries(m.EX).filter(([k,e])=>!e.s).map(([k,e])=>[e.name,k]))"));L=[[G2[v],k,False] for k,v in E.items() if v in G2];print(len(L),'faltam',[v for v in E.values() if v not in G2][:5])
+  elif pat and pat[0].startswith('@'):
    import re as _r;t=open('/home/claude/gen/src/'+pat[0][1:]+'.js').read();L=[x for x in G[0] if "'"+x[1]+"'" in t];print(len(L),'faltam',len(G[1]))
   W=5;C=184;im=[];mid=out.endswith('M')
   per=40
@@ -24,8 +26,8 @@ try:
     X=i%W*(C*2+4);Y=i//W*(C+14)
     try:
      t=pg.evaluate("k=>{load(k);const q=plan().t;return[q[0],q[plan().seq?Math.min(q.length-1,K.cur().s?.alt?q.length>>1:K.cur().s?.loop?q.length>>1:q.length-1):0]]}",kk)
-     if not pg.evaluate('!!K.cur().s'): t=[0,1.5]
-     if mid: t=pg.evaluate("()=>{const q=plan().t,n=K.cur().s?.alt?q.length>>1:q.length;return[q[Math.floor(n*.38)],q[Math.floor(n*.62)]]}")
+     if not pg.evaluate('!!K.cur().s'): t=pg.evaluate('()=>[0,K.cur().duration*.46]')
+     if mid: t=pg.evaluate("()=>{const q=plan().t;if(!K.cur().s)return[q[Math.floor(q.length*.2)],q[Math.floor(q.length*.75)]];const n=K.cur().s?.alt?q.length>>1:q.length;return[q[Math.floor(n*.38)],q[Math.floor(n*.62)]]}")
      nf=[]
      for j,x in enumerate(t):
       r=pg.evaluate("t=>{const i=draw(t);return[Object.fromEntries(Object.entries(i).filter(([k,v])=>(k.startsWith('ar')||k.startsWith('lg'))&&v>.012)),document.querySelector('canvas').toDataURL('image/jpeg',.9)]}",x)

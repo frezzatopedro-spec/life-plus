@@ -11,4 +11,4 @@ for k,n,q,pt,pk in L:
   if (pt and n in M) or (not pt and n in ids):
     assert n not in se,n;se.add(n);J.append([k,n,pk,bool(pt)])
 print(len(J),'faltam',(ids|set(M))-se,'quadros',sum(q for k,n,q,pt,pk in L if n in se))
-J=[j for j in J if j[3]];json.dump(J,open('/home/claude/w/jobs.json','w'))
+json.dump(J,open('/home/claude/w/jobs.json','w'))
