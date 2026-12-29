@@ -67,7 +67,7 @@ html{scroll-padding-top:84px}
 button{font:inherit;font-weight:600;color:inherit;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
 button:hover{background:var(--panel)}
 button:active{transform:translateY(1px)}
-h1[tabindex="-1"]:focus{outline:none}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ch:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 button.p{background:var(--ac-btn);border-color:var(--ac-btn);color:var(--ac-on)}
 button.p:hover{filter:brightness(1.06)}
@@ -252,6 +252,9 @@ button.dsp{position:absolute;top:6px;right:6px;width:40px;min-height:40px;paddin
 .tdo:active .tck{transform:scale(.85)}
 .tdo.on .tck{background:var(--ac-btn);box-shadow:none;color:var(--ac-on)}
 .tdo.on .t{text-decoration:line-through;color:var(--mut)}
+.plr{border-top:1px solid var(--line)}.plr:first-child{border-top:0}.plh{display:flex;align-items:center;gap:4px}.plh>.tdo{flex:1;min-width:0;border:0}.plh .plb{font-size:22px;font-weight:800;line-height:1;color:var(--mut);padding-bottom:10px}.plh .ico{width:30px;height:30px;border-radius:9px}.plh .ico .i{width:18px;height:18px}
+.plr .w{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}.plr .w .i{vertical-align:-2px;margin-right:2px}.plj:before{content:"· "}.plr.ag .w{font-size:15px;color:var(--ink)}.plr.ag .tag{margin-bottom:2px}.pla{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px 44px}.pla .chip{background:var(--bg)}
+.pln{border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 6px}.pln p{margin:0 0 8px}.pld{border-top:1px solid var(--line);margin-top:10px}
 #aj-conta,#aj-ia,#aj-tema,#aj-bk,#aj-upd{scroll-margin-top:12px}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .qa button{flex-direction:column;gap:4px;min-height:64px;border-radius:14px;border:0;font-size:14px;background:var(--ac-t);color:var(--ac-ink)}
@@ -1655,7 +1658,7 @@ X('Alongamento de panturrilha','along',0,['corpo'],['pant'],[],P('s',[{hip:[130,
 X('Alongamento de tríceps','along',0,['corpo'],['tri'],['dors'],P('s',[{...STD,ua:-6,fa:-176},{...STD}],{st:1}),['Leve um braço para cima e dobre o cotovelo atrás da cabeça.','Com a outra mão, empurre o cotovelo devagar.','Segure 20 a 30 segundos e troque.']);
 X('Postura da cobra','along',0,['corpo'],['abd'],['lomb'],P('s',[{hip:[92,202],to:90,a1:[6,204],o1:[0,210],kb:1,h1:[146,206],eb:1},{to:56}],{T:3000}),['Deite de barriga para baixo com as mãos ao lado do peito.','Estique os braços devagar, levantando o peito e deixando o quadril no chão.','Segure alguns segundos e desça.']);
 
-function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{}}}
+function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{},pln:{},plc:{}}}
 // td: dia em que o exemplo foi criado (para depois saber o que é exemplo e o que é da pessoa)
 function demo(td){td=td||today;const D=blank(),ym=td.slice(0,7);D.demo=true;
  for(let i=12;i>=1;i--)D.hist[addDays(td,-30*i)]=Math.round(7800+(10250-7800)*(12-i)/12+140*Math.sin(i*1.7));
@@ -1692,6 +1695,10 @@ function normBancos(){const nm={},P={};
  // duas contas do app com o mesmo id no banco são uma só: fica o nome que a pessoa deu e o saldo mais novo
  const V1=new Map(),tr={};S.banks=S.banks.filter(b=>{const p=b.of&&V1.get(b.of);if(!p||p.t!==b.t){if(b.of&&!p)V1.set(b.of,b);return true}const n=p.n===p.on&&b.n!==b.on?b.n:p.n;if((b.ou||'')>(p.ou||''))Object.assign(p,{v:b.v,a:b.a,ou:b.ou});tr[p.n===n?b.n:p.n]=n;p.n=n;return false});
  if(Object.keys(tr).length)nomeia(S,tr)}
+// plano do dia: o que a pessoa decidiu em cada dia e os ajustes. Lixo sai, decisão boa fica
+function normPlano(){const kOk=k=>typeof k==='string'&&/^[a-z][\w:~]{0,19}$/.test(k);
+ for(const d of Object.keys(S.pln)){const x=S.pln[d],o={};if(diaOk(d)&&ehO(x))for(const l in x)if(/^[ntfp]$/.test(l)){const L=Array.isArray(x[l])?[...new Set(x[l].filter(kOk))]:[];if(L.length)o[l]=L}else if(/^[lad]$/.test(l)&&x[l]===1)o[l]=1;if(Object.keys(o).length)S.pln[d]=o;else delete S.pln[d]}
+ const c=S.plc,v={m:x=>Number.isInteger(x)&&x>=3&&x<=7&&x!==5?x:0,s:x=>x===1?1:0,off:x=>{const A=Array.isArray(x)?[...new Set(x)].filter(a=>PLA.some(p=>p[0]===a)):[];return A.length?A:0},c:x=>{const o={};if(ehO(x))for(const k in x)if(kOk(k)&&diaOk(x[k])&&x[k]>=addDays(today,-31))o[k]=x[k];return Object.keys(o).length?o:0}};S.plc={};for(const k in c){const x=v[k]?v[k](c[k]):0;if(x)S.plc[k]=x}}
 const diaOk=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x));
 function normalize(){const D=blank();
  for(const k in D)if(S[k]===undefined||S[k]===null||typeof S[k]!==typeof D[k]||Array.isArray(S[k])!==Array.isArray(D[k]))S[k]=D[k];
@@ -1712,7 +1719,7 @@ function normalize(){const D=blank();
  normBancos();for(const d in S.od){const L=diaOk(d)&&Array.isArray(S.od[d])?S.od[d].filter(x=>typeof x==='string'&&/^\w{0,24}\|-?\d+\|\w{1,14}$/.test(x)).slice(-200):[];if(L.length)S.od[d]=L;else delete S.od[d]}
  S.goals=S.goals.filter(g=>g&&g.n&&+g.v>0&&/^\d{4}-\d{2}$/.test(g.d)).map(g=>{const o={n:String(g.n),v:+g.v,s:+g.s||0,d:g.d};if(typeof g.acc==='string'&&g.acc)o.acc=g.acc;const h=Array.isArray(g.h)?g.h.filter(x=>Array.isArray(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&+x[1]).map(x=>[x[0],+x[1]]):[];if(h.length)o.h=h;return o});if(![60,90,120].includes(S.rest))S.rest=90;
  const nb=b=>{if(b.k==='t')return{k:'tb',rows:toRows(b.t)};if(b.k==='tb')return{k:'tb',rows:rect(Array.isArray(b.rows)&&b.rows.length?b.rows.map(r=>Array.isArray(r)?r:['']):[['']])};
-  const o={k:BK[b.k]?b.k:'p',t:String(b.t||''),x:!!b.x};if(o.k==='c'){if(/^\d{4}-\d{2}-\d{2}$/.test(b.dt))o.dt=b.dt;if(b.st===1&&!o.x)o.st=1;if(b.rp==='w'||b.rp==='m')o.rp=b.rp;if(b.im&&!o.x)o.im=1;const q=b.mp;if(q&&typeof q==='object'&&typeof q.k==='string'&&typeof q.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.a))o.mp={k:q.k.slice(0,120),g:Math.max(0,+q.g||0),t:q.t.slice(0,2000),a:q.a}}if(o.k==='tg')o.tx=String(b.tx||'');if(['c','l','n'].includes(o.k)&&b.lv===1)o.lv=1;if(o.k==='lk')o.u=/^https:\/\//i.test(b.u)?String(b.u):'';return o};
+  const o={k:BK[b.k]?b.k:'p',t:String(b.t||''),x:!!b.x};if(o.k==='c'){if(/^\d{4}-\d{2}-\d{2}$/.test(b.dt))o.dt=b.dt;if(b.st===1&&!o.x)o.st=1;if(b.rp==='w'||b.rp==='m')o.rp=b.rp;if(b.im&&!o.x)o.im=1;if(o.dt&&o.rp){if(diaOk(b.sd)&&b.sd<o.dt)o.sd=b.sd;if(o.rp==='m'&&Number.isInteger(b.dd)&&b.dd<=31&&b.dd>+(o.sd||o.dt).slice(8,10))o.dd=b.dd}if(!o.rp&&!o.x&&+b.ad>=1)o.ad=Math.min(99,Math.round(+b.ad));const q=b.mp;if(q&&typeof q==='object'&&typeof q.k==='string'&&typeof q.t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.a))o.mp={k:q.k.slice(0,120),g:Math.max(0,+q.g||0),t:q.t.slice(0,2000),a:q.a}}if(o.k==='tg')o.tx=String(b.tx||'');if(['c','l','n'].includes(o.k)&&b.lv===1)o.lv=1;if(o.k==='lk')o.u=/^https:\/\//i.test(b.u)?String(b.u):'';return o};
  S.proj=S.proj.filter(p=>p&&typeof p==='object').map(p=>{const o={n:String(p.n||'Projeto'),b:(Array.isArray(p.b)?p.b:[]).filter(b=>b&&typeof b==='object').map(nb)};if(p.v==='b'||p.v==='c')o.v=p.v;if(p.ar)o.ar=1;if(/^\d{4}-\d{2}-\d{2}$/.test(p.dl))o.dl=p.dl;return o});
  for(const d in S.food)if(!Array.isArray(S.food[d]))delete S.food[d];
  S.myf=S.myf.filter(f=>Array.isArray(f)&&f[0]&&+f[2]>0).map(f=>[String(f[0]),String(f[1]||'1 porção'),+f[2]||0,+f[3]||0,+f[4]||0,+f[5]||0].concat(typeof f[6]==='string'&&f[6].trim()?[f[6].slice(0,120)]:[]));
@@ -1728,6 +1735,7 @@ function normalize(){const D=blank();
  {Object.keys(S.rps).forEach(d=>{const o=S.rps[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!o||typeof o!=='object'||Array.isArray(o)){delete S.rps[d];return}for(const k in o)if(typeof o[k]!=='string'||!o[k].trim())delete o[k];else o[k]=o[k].trim().slice(0,40);if(!Object.keys(o).length)delete S.rps[d]})}
  for(const d in S.mp){const L=S.mp[d];if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Array.isArray(L)){delete S.mp[d];continue}S.mp[d]=L.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[0]).map(x=>{const y=[x[0].slice(0,80),MEALS[x[1]]?x[1]:'outro'];const q=typeof x[3]==='number'&&x[3]>0?Math.max(.5,Math.min(2.5,Math.round(x[3]*2)/2)):1;if(x[2]===1||q!==1)y.push(x[2]===1?1:0);if(q!==1)y.push(q);return y});if(!S.mp[d].length)delete S.mp[d]}
  {Object.keys(S.tk).forEach(d=>{const n=Math.round(+S.tk[d]);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!(n>0))delete S.tk[d];else S.tk[d]=Math.min(n,999)})}
+ normPlano();
  S.xfav=[...new Set(S.xfav.map(x=>EXMIG[x]||x).filter(x=>EX[x]))];
  S.rfav=[...new Set(S.rfav.filter(x=>typeof x==='string'&&x))];
  {const o={};let n=0;for(const k in S.nc){const v=S.nc[k];if(ncGr(k)){if(v)o[k]=1;continue}if(typeof v!=='string'||n>=200)continue;n++;if(v[0]==='='){const w=v.slice(1).trim().slice(0,29),c=ncK(w);if(c)o[c]='='+w}else ncGuarda(o,ncVarre(v.slice(0,2000)))}S.nc=o}
@@ -1743,7 +1751,7 @@ function normalize(){const D=blank();
 
 /* ================= conta: juntar, dividir em partes e sincronizar =================
    S é dividido em partes (bodies): core, proj, rec, reg-AAAA-MM (histórico por mês), food-AAAA-MM e ev-AAAA-MM. Na conta, cada parte é o documento
-   'v4-<parte>' = {v:4,n:nº da versão,i:id da gravação,h:ids das anteriores,j:'<texto JSON>'}. O texto evita a recusa do Firestore a lista dentro de lista.
+   'v4-<parte>' = {v:4,p:1 (quem gravou conhece o plano do dia),n:nº da versão,i:id da gravação,h:ids das anteriores,j:'<texto JSON>'}. O texto evita a recusa do Firestore a lista dentro de lista.
    Os documentos antigos ('core', 'proj', 'ev-...') só são lidos na primeira vez e ficam na conta sem ser tocados: um aparelho com o app antigo ainda aberto não atrapalha.
    CL.b (guardado em 'life-base') é a última versão de cada parte que a conta confirmou (c) e as enviadas ainda sem resposta (e).
    O que chega é sempre JUNTADO: base + aparelho + conta (junta3). Nada é substituído. */
@@ -1791,7 +1799,7 @@ function juntaS(b,m,t){const o={};for(const k of new Set([...Object.keys(m),...O
 const normal=o=>{const s=S;S=o;try{normalize();return S}finally{S=s;catsUpd()}};
 
 // histórico por dia: vai para a parte do mês (reg-AAAA-MM), para a parte 'core' não crescer com o tempo. lh é por exercício e por dia.
-const REG=['done','hist','water','wt','act','sleep','tlog','hd','med','foc','tk','rps','mp','od'],FORA=new Set([...REG,'lh','food','ev','proj','ur','myf','combo']);
+const REG=['done','hist','water','wt','act','sleep','tlog','hd','med','foc','tk','rps','mp','od','pln'],FORA=new Set([...REG,'lh','food','ev','proj','ur','myf','combo']);
 function bodies(o){o=o||S;const P={core:{}},mes=d=>/^\d{4}-\d{2}/.test(d)?d.slice(0,7):'0000-00',p=(k,v)=>P[k]=P[k]||v;
  // tudo o que não tem parte própria vai em 'core', inclusive campo criado por uma versão mais nova do app
  Object.keys(o).sort().forEach(k=>{if(!FORA.has(k)&&o[k]!==undefined)P.core[k]=o[k]});
@@ -1879,7 +1887,7 @@ async function flush(){clearTimeout(CL.tmr);CL.tmr=0;if(velha()||!CL.col||CL.ro|
  // primeiro a cópia dos documentos antigos: é a base dos aparelhos que ainda não atualizaram
  if(CL.vA){const w=CL.wr={};salvando();const er=await gravaCopia(CL.vA);if(CL.wr!==w)return;CL.wr=null;if(!er||er.code==='mudou'){CL.vA=null;delete CL.b.mg;baseG()}if(er){fail(er);return}}
  clearTimeout(CL.rtm);CL.mais=0;const L=[],G=[];
- for(const [k,j,v] of difs()){const d={v:4,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
+ for(const [k,j,v] of difs()){const d={v:4,p:1,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
  if(G.length&&G.join()!==CL.gr.join())avisa('Uma parte dos dados ficou grande demais para a conta e está só neste aparelho. Baixe uma cópia no menu ☰ > Cópia de segurança.');CL.gr=G;
  if(!L.length){estado();return}
  // 'core' por último: ela diz que a conta já está completa no formato novo
@@ -1917,9 +1925,12 @@ window.addEventListener('online',()=>tenta());document.addEventListener('visibil
 // o texto da conta como este app o escreveria (X): comparar com ele evita regravar só por causa da forma. Se a divisão em partes mudou, fica o texto cru e a próxima gravação refaz o grupo
 function forma(P,T,X){const quais=(O,g)=>Object.keys(O).filter(k=>k.startsWith(g)&&O[k]!==VAZIO(k)).sort().join();
  for(const k in P){const v=VC(P[k]);if(v&&T[k]!==undefined&&v.j===T[k]&&!(/^(proj|rec)/.test(k)&&quais(X,k.slice(0,3))!==quais(T,k.slice(0,3))))v.j=X[k]||VAZIO(k)}}
+// parte gravada por uma versão do app que não conhece o plano do dia (sem p): o que ela não sabe guardar não foi apagado nem mudado pela pessoa. b: o texto da base
+function deVelha(k,j,b){if(!b||!/^(reg-|proj)/.test(k)||!/"(pln|sd|dd|ad)":/.test(b))return j;const o=JSON.parse(j),B=JSON.parse(b);if(k[0]==='r'){if(o.pln||!B.pln)return j;o.pln=B.pln;return JSON.stringify(o)}
+ const nu=x=>{const y=Object.assign({},x);delete y.sd;delete y.dd;delete y.ad;return canon(y)};(o.proj||[]).forEach(p=>{const q=(B.proj||[]).find(q=>q.n===p.n),M=new Map();if(!q)return;q.b.forEach(x=>{if(x.sd||x.dd||x.ad)M.set(nu(x),(M.get(nu(x))||[]).concat(x))});if(M.size)p.b=p.b.map(x=>(M.get(nu(x))||[]).shift()||x)});return JSON.stringify(o)}
 // o que a conta tem (docs = {id do documento: conteúdo}) → aparelho. Devolve se mudou alguma coisa em S
 function apply(docs){const N={},A={};let fut=0;
- for(const id in docs){const d=docs[id];if(/^m4/.test(id))continue;if(!id.startsWith('v4-')){A[id]=d;continue}if(!d||typeof d.j!=='string'||d.v!==4){if(d&&d.v>4)fut=1;continue}N[id.slice(3)]={n:+d.n||0,i:String(d.i),h:String(d.h||''),j:d.j}}
+ for(const id in docs){const d=docs[id];if(/^m4/.test(id))continue;if(!id.startsWith('v4-')){A[id]=d;continue}if(!d||typeof d.j!=='string'||d.v!==4){if(d&&d.v>4)fut=1;continue}N[id.slice(3)]={n:+d.n||0,i:String(d.i),h:String(d.h||''),j:d.j,p:d.p}}
  // conta gravada por uma versão mais nova do app: não mexe
  if(fut){CL.ro=true;setSt('local');avisa('Sua conta foi atualizada por uma versão mais nova do Life+. Feche e abra o app para atualizar.');return false}
  baseZ();if(!CL.b)CL.b={uid:'',p:{},m:'reab'};const antes=JSON.stringify(S);if(!CL.b.m)traz();/* outra aba pode ter acabado de gravar */const P=CL.b.p;
@@ -1962,7 +1973,7 @@ function apply(docs){const N={},A={};let fut=0;
    const E=(r&&r.e)||[],H=' '+t.h+' ',viu=i=>t.i===i||H.includes(' '+i+' '),q=E.map(x=>viu(x.i)).lastIndexOf(true);
    if(q<0&&v&&(' '+v.h+' ').includes(' '+t.i+' ')&&!(r.c&&t.i===r.c.i&&v!==r.c&&!CL.tx)){B[k]=T[k]=v.j;continue}/* chegou atrasada: já passei por ela */
    const b=q>=0?E[q]:r&&r.c&&(CL.tx&&t.n>r.c.n||viu(r.c.i))?r.c:null;if(q>=0&&t.i===E[q].i){/* é o que eu mesmo mandei */if(CL.tx){r.c=E[q];r.e=E.slice(q+1)}else{E[q].ok=1;r.e=E.slice(q)}B[k]=T[k]=E[q].j;continue}
-   if(b)B[k]=b.j;else if(!v&&!VC(P.core)&&docs.m4){/* dois aparelhos mudando a conta de formato ao mesmo tempo: este ainda não tinha visto a conta nova (pode até ter tentado enviar) */if(!bv){const W=leCopia(docs);bv=W?textos(normal(lido(W.A))):{}}if(bv[k])B[k]=bv[k]}T[k]=t.j;mu=true;nv[k]={c:{n:Math.max(t.n,v?v.n:0),i:t.i,h:ids(CL.tx?12:60,t.h,...(r?[r.c,...E].filter(Boolean).flatMap(x=>[x.i,x.h]):[])),j:t.j},e:E.slice(q+1).filter(x=>!x.ok)}}
+   if(b)B[k]=b.j;else if(!v&&!VC(P.core)&&docs.m4){/* dois aparelhos mudando a conta de formato ao mesmo tempo: este ainda não tinha visto a conta nova (pode até ter tentado enviar) */if(!bv){const W=leCopia(docs);bv=W?textos(normal(lido(W.A))):{}}if(bv[k])B[k]=bv[k]}T[k]=t.p?t.j:deVelha(k,t.j,B[k]);mu=true;nv[k]={c:{n:Math.max(t.n,v?v.n:0),i:t.i,h:ids(CL.tx?12:60,t.h,...(r?[r.c,...E].filter(Boolean).flatMap(x=>[x.i,x.h]):[])),j:t.j},e:E.slice(q+1).filter(x=>!x.ok)}}
   // a gravação em andamento já apareceu na conta: não precisa esperar a resposta
   if(CL.wr&&Object.values(P).every(r=>!(r.e||[]).some(x=>!x.ok)))CL.wr=null;
   if(mu){marcaU();normalize();const b=normal(lido(B)),t=normal(lido(T));S=juntaS(b,S,t);normalize();
@@ -2032,7 +2043,7 @@ function juntaVelho(s,a,de){const F=[...REG,'food'],core=k=>!['food','ev','proj'
 function juntaTarde(v,n,l){const c=(b,x)=>ehO(b)&&ehO(x)?Object.keys(b).reduce((r,k)=>(x[k]!==undefined&&(r[k]=c(b[k],x[k])),r),{}):b,b=Object.assign({},v);[...REG,'lh'].forEach(k=>{b[k]=c(v[k],l[k])});return juntaS(b,n,l)}
 // tira os dados de exemplo e deixa só o que a pessoa anotou por cima deles
 function semExemplo(o){if(!o.demo)return o;const e=normal(demo(diaDemo(o)));
- const n=normal(copia(o)),r=juntaS(e,n,normal(blank())),de=(k,x)=>e[k].some(y=>y.n===x.n);r.demo=false;r.hist={};r.water=copia(n.water);tiraAgua(r,e);['banks','goals'].forEach(k=>{r[k]=r[k].filter(x=>!de(k,x))});
+ const n=normal(copia(o)),r=juntaS(e,n,normal(blank())),de=(k,x)=>e[k].some(y=>y.n===x.n);r.demo=false;r.hist={};r.pln={};r.water=copia(n.water);tiraAgua(r,e);['banks','goals'].forEach(k=>{r[k]=r[k].filter(x=>!de(k,x))});
  r.proj=r.proj.map(p=>{const q=e.proj.find(y=>y.n===p.n);return q?Object.assign({},p,{b:juntaL(q.b,p.b,[])}):p}).filter(p=>p.b.length||!de('proj',p));r.ev.forEach(x=>{if(x.ac&&e.banks.some(b=>b.n===x.ac))delete x.ac});return normal(r)}
 // s, mais os registros de o que faltam nele. Nada de s é trocado
 function completa(s,o){const r=copia(s),L=(k,id)=>{const N=new Set((r[k]||[]).map(id));(o[k]||[]).forEach(x=>{if(!N.has(id(x))){N.add(id(x));r[k].push(x)}})},nm=k=>x=>Array.isArray(x)?x[0]:ehO(x)?x[(JK[k]||{n:'n'}).n]:x;
@@ -2055,7 +2066,7 @@ const CONTA=[['treino','treinos',o=>new Set([...Object.keys(o.tlog),...Object.ke
 const aMais=(a,b)=>CONTA.map(([s,p,f])=>[f(b)-f(a),s,p]).filter(x=>x[0]>0).map(([n,s,p])=>`${n} ${n===1?s:p}`);
 const emFrase=L=>{const M=L.length>4?[...L.slice(0,3),'outros registros']:L;return M.length>1?M.slice(0,-1).join(', ')+' e '+M[M.length-1]:M.join('')};
 // só configurações vazias ou de exemplo? (nada que a pessoa tenha anotado)
-const vazio=o=>{const b=normal(blank());return Object.keys(o).every(k=>['demo','setup','xm','hist'].includes(k)||igual(o[k],b[k]))};
+const vazio=o=>{const b=normal(blank());return Object.keys(o).every(k=>['demo','setup','xm','hist','pln','plc'].includes(k)||igual(o[k],b[k]))};
 // guarda à parte o que estava no aparelho, sem o exemplo. Se já há uma cópia, junta as duas
 function guarda(o){o=normal(copia(semExemplo(o)));if(vazio(o))return true;const a=lsJ('life-antes-conta');let n=o,ant=[];
  // já havia uma cópia: os registros se somam, e os valores dela ficam anotados à parte (_ant)
@@ -5360,7 +5371,7 @@ function payGo(i,bi,di,pv){const p=pending()[i];if(!p)return;if(numBad($('pyv'))
  const D=dv&&dv.t==='d'?dv:null,cob=fatCob(p,v,cardDe(p.e,D)),d0=D?+D.v||0:0;act(()=>pagaConta(p,v,b,D),'');
  toast((b?`Paga. ${brl(v)} descontado de ${b.n}.`:`Marcada como paga${Math.abs(v-v0)>=.005?` (${brl(v)})`:''}.`)+(D&&d0-D.v>=.005?` ${brl(d0-D.v)} abatidos da dívida de ${D.n}.`:'')+(cob?` ${brl(cob)} eram compras já anotadas e não contam de novo.`:''),true)}
 // marca p = {e, d} como paga com o valor v, tira de b (conta) e abate de D (dívida)
-function pagaConta(p,v,b,D){const U0=fatDeve(),card=cardDe(p.e,D),n=pagaEv(p,v,card,b&&b.t==='d'?b.n:'');if(n){if(p.d===today)delete n.ad;else n.ad=today}if(b){b.v=r2((+b.v||0)+(b.t==='d'?v:-v));S.pb=b.n;if(n&&b.t==='c')n.ac=b.n}if(D){const a=abate(D,U0,fatDeve(p),1);if(n&&a>0)n.ab=a/100}}
+function pagaConta(p,v,b,D){if(p.d<=today&&!S.plc.s&&planoDia().L.some(x=>x.k==='conta'))plPoe('f','conta');const U0=fatDeve(),card=cardDe(p.e,D),n=pagaEv(p,v,card,b&&b.t==='d'?b.n:'');if(n){if(p.d===today)delete n.ad;else n.ad=today}if(b){b.v=r2((+b.v||0)+(b.t==='d'?v:-v));S.pb=b.n;if(n&&b.t==='c')n.ac=b.n}if(D){const a=abate(D,U0,fatDeve(p),1);if(n&&a>0)n.ab=a/100}}
 // devolve o lançamento avulso do pagamento (nada, se só marcou a repetição do mês). ac: cartão em que esta conta foi paga
 function pagaEv(p,v,card,ac){const e=p.e,ym=p.d.slice(0,7),igual=Math.abs(v+e.v)<.005,fc=card&&cardDe(e)!==card&&(e.c==='cartao'||S.ev.some(x=>x.ac===card&&isCart(x)))?card:'';
  if(e.r){const key=pk(e)+'|'+ym;if(igual&&!fc&&!ac){S.paid[key]=true;return null}
@@ -5943,7 +5954,8 @@ const habOn=(h,d)=>habC(h,d)>=habN(h);
 const habWk=(h,d)=>{const x=d||today,mon=addDays(x,-((new Date(x+'T12:00:00').getDay()+6)%7));let n=0;for(let i=0;i<7;i++){const y=addDays(mon,i);if(y<x&&habOn(h,y))n++}return n};
 const habRule=h=>[S.hn[h]?`${S.hn[h]}x por dia`:'',S.hw[h]?`${S.hw[h]}x por semana`:S.hs[h]?habDays(h):''].filter(Boolean).join(' · ');
 const habU=(h,n)=>S.hw[h]?(n===1?'semana':'semanas seguidas'):(n===1?'dia':'dias seguidos');
-function habTog(i,d){const h=S.hab[i];if(!h)return;d=d||today;if(d>today)return;const o=S.hd[d]=S.hd[d]||{},c=habC(h,d),n=habN(h),x=c>=n?0:c+1;if(x)o[h]=x;else delete o[h];if(!Object.keys(o).length)delete S.hd[d];save();render();if(d===today&&S.hab.filter(x=>habDue(x)).every(x=>habOn(x)))toast('Todos os hábitos de hoje feitos!',false)}
+function habSoma(h,d){const o=S.hd[d]=S.hd[d]||{},c=habC(h,d),n=habN(h),x=c>=n?0:c+1;if(x)o[h]=x;else delete o[h];if(!Object.keys(o).length)delete S.hd[d]}
+function habTog(i,d){const h=S.hab[i];if(!h)return;d=d||today;if(d>today)return;habSoma(h,d);save();render();if(d===today&&S.hab.filter(x=>habDue(x)).every(x=>habOn(x)))toast('Todos os hábitos de hoje feitos!',false)}
 // histórico de um hábito: 5 semanas (seg a dom) até hoje; tocar num dia marca ou desmarca (dias esquecidos)
 function habHist(i){const h=S.hab[i],wd=(new Date(today+'T12:00:00').getDay()+6)%7,st=addDays(today,-wd-28),D=[...Array(35)].map((_,k)=>addDays(st,k)),L30=[...Array(30)].map((_,k)=>addDays(today,-k)),due30=L30.filter(d=>habDue(h,d)).length,n30=L30.filter(d=>habOn(h,d)).length;
  let best=0,run=0;if(!S.hw[h])for(let k=119;k>=0;k--){const d=addDays(today,-k);if(habOn(h,d)){run++;if(run>best)best=run}else if(habDue(h,d))run=0}
@@ -5994,16 +6006,173 @@ const spendDay=d=>-S.ev.filter(e=>e.d===d&&e.v<0&&!e.x&&!e.r&&!e.n&&!e.due&&!e.s
 function homeCross(){const A=[['t','food','Alimentação',"go({pg:'saude',tab:0})",'Saúde'],['l','wallet','Overview',"go({pg:'fin',tab:0})",'Dinheiro'],['c','folder','Projetos',"go({pg:'proj'})",''],['r','cal','Planejar',"go({pg:'fin',tab:1})",'Dinheiro'],['b','gym','Treino',"go({pg:'saude',tab:1})",'Saúde']];
  return`<div class="crz" role="navigation" aria-label="Páginas do app"><i class="cv" aria-hidden="true"></i><i class="chz" aria-hidden="true"></i><i class="cc" aria-hidden="true"></i>${A.map(([a,i,n,js,ar])=>`<button data-a="${a}"${ar?` aria-label="${n} (${ar})"`:''} onclick="${js}"><span>${n}</span></button>`).join('')}</div>${recCard()}`}
 // início: tarefas com data até hoje e hábitos do dia, marcados com um toque
-function homeTask(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(!b||b.x)return;let r=false;act(()=>{tkMark(false,true);b.x=true;delete b.st;if(!b.rp)delete b.im;r=rpDone(b)},'');toast(r?`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`:'Tarefa concluída.',true)}
-function todoCard(){const H=S.hab.map((h,i)=>({h,i})).filter(o=>habDue(o.h)||habOn(o.h)).sort((a,b)=>habOn(a.h)-habOn(b.h)||((habNext(a.h)||'99')<(habNext(b.h)||'99')?-1:(habNext(a.h)||'99')>(habNext(b.h)||'99')?1:0)),T=allTasks().filter(x=>!x.b.x&&x.b.dt&&x.b.dt<=today).sort((a,b)=>a.b.dt<b.b.dt?-1:a.b.dt>b.b.dt?1:(b.b.im?1:0)-(a.b.im?1:0)),TS=T.slice(0,8),hd=H.filter(o=>habOn(o.h)).length,dT=S.tk[today]||0,n=H.length+T.length+dT,d=hd+dT;
+function homeTask(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(!b||b.x)return;let r=false;act(()=>{plFeito(S.proj[pi],b);tkMark(false,true);b.x=true;delete b.st;delete b.ad;if(!b.rp)delete b.im;r=rpDone(b)},'');toast(r?`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`:'Tarefa concluída.',true)}
+// lista simples (a de antes do plano do dia): a pessoa pode voltar a ela em Ajustar
+function listaCard(){const H=S.hab.map((h,i)=>({h,i})).filter(o=>habDue(o.h)||habOn(o.h)).sort((a,b)=>habOn(a.h)-habOn(b.h)||((habNext(a.h)||'99')<(habNext(b.h)||'99')?-1:(habNext(a.h)||'99')>(habNext(b.h)||'99')?1:0)),T=allTasks().filter(x=>!x.b.x&&x.b.dt&&x.b.dt<=today).sort((a,b)=>a.b.dt<b.b.dt?-1:a.b.dt>b.b.dt?1:(b.b.im?1:0)-(a.b.im?1:0)),TS=T.slice(0,8),hd=H.filter(o=>habOn(o.h)).length,dT=S.tk[today]||0,n=H.length+T.length+dT,d=hd+dT;
  const hr=({h,i})=>{const on=habOn(h),N=habN(h),c=habC(h),st=habStreak(h);return`<button class="tdo sa${on?' on':''}" aria-pressed="${on}" aria-label="${esc(h)}: ${N>1?`${c} de ${N} hoje. Toque para somar uma vez`:on?'feito hoje. Toque para desmarcar':'toque para marcar como feito'}" onclick="habTog(${i})"><span class="tck">${on?ic('check','s'):N>1&&c?`${c}/${N}`:''}</span><span class="g"><span class="t">${esc(h)}</span><span class="s">Hábito${habT(h).length?' · '+habTTxt(h):''}${N>1?` · ${c} de ${N} hoje`:''}${S.hw[h]?` · ${habWk(h)+(on?1:0)} de ${S.hw[h]} na semana`:''}${st>1||(st&&S.hw[h])?` · ${ic('fire','s')}${st} ${habU(h,st)}`:''}</span></span></button>`};
  const tr=({p,pi,b,bi})=>`<button class="tdo pr" aria-label="${esc(b.t||'Tarefa')}: toque para concluir" onclick="homeTask(${pi},${bi})"><span class="tck"></span><span class="g"><span class="t">${esc(b.t||'Tarefa')}</span><span class="s">${b.im?ic('star','s'):''}${esc(p.n)} · <span class="${b.dt<today?'dn':''}">${dueTxt(b.dt)}</span>${b.rp?' · '+RPT[b.rp]:''}</span></span></button>`;
  return`<section class="sec" style="margin-top:22px"><div class="sh"><h2>Para fazer hoje</h2>${n?`<span class="tag${d>=n?' ok':''}">${d} de ${n} feitos</span>`:''}</div><div class="pn">${n?meter(d,n,{ok:1,th:1}):''}
  ${H.length||TS.length?`<div style="margin-top:${n?6:0}px">${H.map(hr).join('')}${TS.map(tr).join('')}</div>`:`<p class="mut" style="margin:0">${dT?`${ic('check','s')} Tudo feito por hoje: ${dT} ${dT===1?'tarefa concluída':'tarefas concluídas'}.`:'Nada marcado para hoje. Crie um hábito ou uma tarefa com data.'}</p>`}
  ${T.length>TS.length?`<button class="q" style="padding-left:0" onclick="go({pg:'proj',sub:'tarefas'})">E mais ${T.length-TS.length} ${T.length-TS.length===1?'tarefa':'tarefas'}${ic('right','s')}</button>`:''}${n&&d>=n&&(H.length||TS.length)?`<p class="up" style="margin:8px 0 0;font-weight:600">${ic('check','s')} Tudo feito por hoje!</p>`:''}
- <div class="row" style="gap:6px;margin-top:10px"><button class="chip pr${V.qa==='t'?' on':''}" aria-expanded="${V.qa==='t'}" onclick="V.qa=V.qa==='t'?null:'t';V.focus='qtt';render()">${ic('plus','s')}Tarefa</button><button class="chip" onclick="go({sub:'hab'})">${ic(S.hab.length?'edit':'plus','s')}${S.hab.length?'Hábitos':'Criar hábito'}</button><button class="chip" onclick="go({pg:'proj',sub:'tarefas'})">${ic('list','s')}Todas as tarefas</button></div>${V.qa==='t'?qaForm():''}</div></section>`}
+ ${plPe()}</div></section>`}
+/* ================= plano do dia =================
+   Regra inteira em docs/equipe/pesquisa/2026-12-29-habitos.md (seções 2 e 3). planoDia() é conta pura: mesmos dados e mesma hora, mesmo plano. Desenhar nunca grava.
+   S.pln[dia] = {n:[hoje não], t:[trocados], f:[feitos pelo plano], p:[fixados], l:1 dia livre, a:1 abriu de madrugada, d:1 com dor}  (parte 'reg' do mês)
+   S.plc = {m: itens (3 a 7), off:[áreas desligadas], c:{chave: calado até o dia}, s:1 lista simples}
+   Chaves: conta, treino, peso, sono, agua, r:almoco, h+resumo do hábito, t+resumo da tarefa. Nunca o texto da pessoa. */
+const PLA=[['treino','Treino'],['tarefa','Tarefas'],['habito','Hábitos'],['comida','Refeições'],['peso','Peso'],['sono','Sono'],['agua','Água']],PLR=[['cafe',5,10,'o café da manhã','Café da manhã'],['almoco',11,14.5,'o almoço','Almoço'],['jantar',18,22,'o jantar','Jantar']];
+const plH=t=>{let x=5381;for(const c of String(t))x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
+// uma chave por item: nomes iguais ganham ~2, ~3…
+const plKs=(L,f)=>{const N={};return L.map(x=>{const k=f(x),q=N[k]=(N[k]||0)+1;return q>1?k+'~'+q:k})};
+const plKH=()=>plKs(S.hab,h=>'h'+plH(norm(h))),plKT=T=>plKs(T,x=>'t'+plH(x.p.n+'|'+x.b.t));
+const plDia=d=>(S.pln&&S.pln[d||today])||{},plL=(x,d)=>plDia(d)[x]||[],plOff=a=>(S.plc.off||[]).includes(a);
+const plCala=k=>((S.plc.c||{})[k]||'')>=today,plMenor=()=>!!S.goal.mnr||+S.goal.idade<18;
+// põe e tira de uma lista de hoje (sem deixar dia vazio)
+function plPoe(x,k){const D=S.pln[today]=S.pln[today]||{};if(!(D[x]||[]).includes(k))D[x]=(D[x]||[]).concat(k)}
+function plTira(x,k){const D=S.pln[today];if(!D||!D[x])return;D[x]=D[x].filter(y=>y!==k);if(!D[x].length)delete D[x];if(!Object.keys(D).length)delete S.pln[today]}
+const plMin=t=>+t.slice(0,2)*60+ +t.slice(3),plDias=d=>Math.round((Date.parse(today+'T12:00:00')-Date.parse(d+'T12:00:00'))/864e5);
+// hábito que já foi feito antes de hoje, mas em nenhum dos últimos 7 dias em que era devido: há quantos dias (0 = em dia ou novo)
+function plParado(h){let n=0;for(let i=1;i<60&&n<7;i++){const d=addDays(today,-i);if(habOn(h,d))return 0;if(S.hw[h]||habDue(h,d))n++}let u='';for(const d in S.hd)if(d<today&&d>u&&S.hd[d][h])u=d;return u?plDias(u):0}
+// tudo o que é de hoje, com os pontos (2.1)
+function plItens(){const R=[],hj=hoje(),w=S.week[hj]||[],f=plL('f'),P=pending().filter(p=>p.d<=today),add=o=>{o.i=R.length;R.push(o)};
+ if(P.length||f.includes('conta'))add({k:'conta',tp:'conta',P,pt:P.some(p=>p.d<today)?100:95,dt:P.length?P[0].d:today,on:!P.length});
+ if(w.length)add({k:'treino',tp:'treino',ar:'treino',pt:90,dt:today,on:!!S.done[today],q:w.length});
+ const KH=plKH();S.hab.forEach((h,j)=>{if(!habDue(h)&&!habOn(h))return;const on=habOn(h),hr=habNext(h)||habT(h)[0]||'',fa=S.hw[h]?S.hw[h]-habWk(h):0,re=7-(new Date(today+'T12:00:00').getDay()+6)%7,pa=on?0:plParado(h);
+  add({k:KH[j],tp:'habito',ar:'habito',h,j,on,hr,fa,re,pa,dt:today,pt:(hr?70:S.hw[h]?fa>=re?55:35:40)-(pa?15:0)})});
+ const T=allTasks(),KT=plKT(T);T.forEach((x,j)=>{const b=x.b,k=KT[j],on=f.includes(k)&&(b.x||!!b.rp&&b.dt>today);if(!on&&(b.x||!b.dt||b.dt>today))return;const a=on?0:plDias(b.dt);
+  add({k,tp:'tarefa',ar:'tarefa',x,on,a,dt:on?today:b.dt,pt:on?0:(b.im?a?85:80:!a?60:a<8?65:a<31?50:20)+(x.p.dl===today?10:0)})});
+ return R}
+// cuidados que valem agora (2.2, itens 2 a 5), na ordem
+function plCuida(H){const R=[],men=plMenor(),at=(a,b)=>H>=a&&H<b,ult=(o,n,f)=>{let c=0;for(let i=1;i<=n;i++){const v=(o||{})[addDays(today,-i)];if(f?f(v):v)c++}return c},add=(k,ar,o)=>{if(!plOff(ar)&&!plCala(k))R.push(Object.assign({k,tp:ar,ar,mo:1,pt:0,dt:today,on:false},o))};
+ const lw=lastWt(),dw=lw?plDias(lw[0]):0;if(at(5,12)&&!men&&dw>=7&&dw<=28&&![1,2,3,4,5,6].some(i=>plL('n',addDays(today,-i)).includes('peso')))add('peso','peso',{q:dw});
+ PLR.forEach(([m,a,b])=>{if(!at(a,b)||(S.food[today]||[]).some(y=>y.m===m))return;const j=(S.mp[today]||[]).findIndex(x=>x[1]===m&&x[2]!==1&&recByName(x[0])>=0);if(j>=0||ult(S.food,7,l=>Array.isArray(l)&&l.some(y=>!y.ex))>=3)add('r:'+m,'comida',{m,q:j})});
+ if(at(5,12)&&!S.sleep[today]&&ult(S.sleep,14)>=3)add('sono','sono');
+ const c=S.water[today]||0,id=Math.floor(waterGoal()*Math.min(1,Math.max(0,(H-7)/15))/100)*100;if(at(10,20)&&!men&&!metaEx()&&c<=id-500&&(c||ult(S.water,7)>=3)&&!plL('f').includes('agua'))add('agua','agua',{q:c,id});
+ return R}
+// L: o plano, em ordem · dep: Depois · nao: Hoje não · n e d: compromissos do plano e quantos estão feitos · mad: o que ficou aberto ontem (0h às 5h)
+function planoDia(){const C=S.plc,D=plDia(),nw=new Date(),H=nw.getHours()+nw.getMinutes()/60,m0=Math.floor(H*60+.001),I=plItens(),K=new Set(I.map(x=>x.k)),p=plL('p'),t=new Set(plL('t')),nn=new Set(plL('n').filter(k=>!p.includes(k)&&!I.some(x=>x.on&&x.k===k))),f=plL('f'),pk=new Set(),fora=x=>x.ar&&plOff(x.ar)||plCala(x.k);
+ const cmp=(a,b)=>b.pt-a.pt||(a.dt<b.dt?-1:a.dt>b.dt?1:0)||((a.hr||'99')<(b.hr||'99')?-1:(a.hr||'99')>(b.hr||'99')?1:0)||a.i-b.i,O=I.slice().sort(cmp),N=(C.m||5)-(['peso','comida','sono','agua'].every(plOff)?0:1);
+ // fix: entram antes de todos. Tarefa feita pelo plano ocupa a vaga, e a passada para outro dia deixa a vaga vazia; "Hoje não" também, se o item caberia
+ const esc1=(pk,fix)=>{let v=N;const poe=x=>{if(!pk.has(x.k)){pk.add(x.k);v--}};fix.forEach(poe);I.forEach(x=>{if(x.tp==='tarefa'&&x.on)poe(x)});nn.forEach(k=>{if(k[0]==='t'&&k!=='treino'&&!K.has(k)&&!f.includes(k))v--});
+  O.forEach(x=>{if(pk.has(x.k)||v<=0)return;if(nn.has(x.k)){if(!t.has(x.k)&&!(x.ar&&plOff(x.ar)))v--}else if(!t.has(x.k)&&!fora(x))poe(x)});return pk};
+ // hábito e treino feitos não perdem a vaga para o que foi fixado depois ("Mais uma")
+ const fx=I.filter(x=>p.includes(x.k));if(D.l)fx.forEach(x=>pk.add(x.k));else{const b=esc1(new Set(),[]);esc1(pk,fx.concat(I.filter(x=>x.on&&b.has(x.k)&&!fx.includes(x))))}
+ I.forEach(x=>{if(x.k==='conta'&&!nn.has(x.k))pk.add(x.k)});
+ const naH=x=>x.tp==='habito'&&!x.on&&x.hr&&plMin(x.hr)-60<=m0&&m0<=plMin(x.hr)+180,CU=plCuida(H),livre=x=>!nn.has(x.k)&&!t.has(x.k);let mo=null;
+ if(!D.l){mo=CU.filter(x=>p.includes(x.k)).pop()||O.filter(x=>naH(x)&&!pk.has(x.k)&&livre(x)&&!fora(x)).sort((a,b)=>a.hr<b.hr?-1:a.hr>b.hr?1:a.i-b.i)[0]||CU.find(livre)||null;if(mo)mo.mo=1}
+ const L=I.filter(x=>pk.has(x.k));if(mo)L.push(mo);
+ const g=x=>x.on?7:p.includes(x.k)?0:x.tp==='conta'&&H>=17?1:naH(x)?2:x.mo?3:x.tp==='habito'&&x.hr&&plMin(x.hr)-60>m0?5:x.tp==='treino'&&H>=21.5?6:4;
+ L.sort((a,b)=>g(a)-g(b)||(g(a)===0?p.indexOf(b.k)-p.indexOf(a.k):0)||(g(a)===2?plMin(a.hr)-plMin(b.hr):0)||cmp(a,b));
+ const dep=O.filter(x=>!pk.has(x.k)&&!nn.has(x.k)&&x!==mo).concat(CU.filter(x=>x!==mo&&t.has(x.k)&&!nn.has(x.k))).sort((a,b)=>a.on-b.on),nao=O.filter(x=>nn.has(x.k)).concat(plL('n').filter(k=>nn.has(k)&&/^(peso|sono|agua|r:)/.test(k)).map(k=>({k,tp:k[0]==='r'?'comida':k,m:k.slice(2),q:-1,mo:1})));
+ const B=L.filter(x=>!x.mo),ab=I.filter(x=>!x.on&&!nn.has(x.k)),tk=ab.filter(x=>x.tp==='tarefa'),ont=addDays(today,-1);let mad=null;
+ if(H<5&&!D.a&&!plOff('habito')){const o=S.hab.map((h,j)=>({h,j})).filter(({h})=>!S.hw[h]&&habDue(h,ont)&&!habOn(h,ont)).slice(0,3),c=I.filter(x=>x.tp==='habito'&&!x.on&&x.hr&&x.hr<='05:00');if(o.length||c.length)mad={o,c,ont}}
+ return{L,dep,nao,n:B.length,d:B.filter(x=>x.on).length,ab:ab.length,cheio:!D.l&&(tk.length>5||ab.length>8),mad,I,H,all:[...I,...CU]}}
+// a tarefa ou a conta estava no plano quando foi feita: continua ocupando a vaga
+function plFeito(p,b){if(S.plc.s||!b.dt||b.x)return;const x=planoDia().L.find(x=>x.tp==='tarefa'&&x.x.b===b);if(x&&!x.on)plPoe('f',x.k)}
+const plAcha=k=>{const P=planoDia();return P.all.find(x=>x.k===k)||P.nao.find(x=>x.k===k)};
+// quantos dias com "Hoje não" nos últimos 30, sem ter feito depois disso (ignorar não conta)
+function plRec(x){const de=(S.plc.c||{})[x.k]||'',fez=d=>x.tp==='treino'?S.done[d]:x.tp==='habito'?habOn(x.h,d):x.tp==='peso'?S.wt[d]:x.tp==='sono'?S.sleep[d]:x.tp==='agua'?S.water[d]:(S.food[d]||[]).some(y=>y.m===x.m);let n=0;for(let i=0;i<30;i++){const d=addDays(today,-i);if(d<=de||fez(d))break;if(plL('n',d).includes(x.k)&&!(x.k==='treino'&&plDia(d).d))n++}return n}
+/* ---- ações: todas com Desfazer ---- */
+function plPrim(k){V.plm=null;act(()=>{['n','t','p'].forEach(l=>plTira(l,k));plPoe('p',k)},'Primeiro da lista até meia-noite')}
+function plTroca(k){const d0=S.pln[today]&&copia(S.pln[today]),ant=new Set(planoDia().L.map(x=>x.k)),f=()=>{plTira('p',k);plPoe('t',k)};f();const vem=planoDia().L.find(x=>!ant.has(x.k));if(d0)S.pln[today]=d0;else delete S.pln[today];
+ if(!vem){toast('Não há outra para pôr no lugar.',false);return}V.plm=null;act(f,'Trocada. A outra foi para Depois.')}
+function plNao(k,dor){const x=plAcha(k);if(!x)return;V.plm=V.plq=null;let m=k==='conta'?'Fora do plano de hoje. A conta continua no resumo do dia.':'Fora do plano de hoje. Amanhã volta.';
+ const f=()=>{plTira('p',k);plPoe('n',k);if(dor){S.pln[today].d=1;return}if(['conta','tarefa'].includes(x.tp)||plRec(x)<3)return;
+  if(x.tp==='treino'||x.tp==='habito'&&habT(x.h).length){V.plq=k;UX=()=>{V.plq=null}}else{(S.plc.c=S.plc.c||{})[k]=addDays(today,30);m=`Não vou sugerir até ${dm(addDays(today,30))}.`}};
+ U=JSON.stringify(S);UX=null;f();save();render();toast(dor?DORTX:m,true)}
+const DORTX='Descanse. Dor forte, ou que não passa em uma semana: procure um profissional.';
+function plVolta(k){act(()=>{plTira('n',k);if(k==='treino'&&S.pln[today])delete S.pln[today].d;if(S.pln[today]&&!Object.keys(S.pln[today]).length)delete S.pln[today]},'De volta para hoje')}
+function plCalar(k){V.plq=null;act(()=>{(S.plc.c=S.plc.c||{})[k]=addDays(today,30)},`Não vou sugerir até ${dm(addDays(today,30))}.`)}
+// voltar a sugerir: a marca fica com a data de ontem, para as recusas antigas não contarem de novo
+function plFala(k){act(()=>{(S.plc.c=S.plc.c||{})[k]=addDays(today,-1);plTira('n',k)},'Volta a ser sugerido')}
+// passa a tarefa para outro dia; a que repete guarda em sd o dia da série
+function adia(b,d){if(b.rp){if(!b.sd&&b.dt)b.sd=b.dt}else b.ad=Math.min(99,(b.ad||0)+1);b.dt=d}
+function plAdia(L,d){const no=new Set(planoDia().L.map(x=>x.k));L.forEach(x=>{if(!S.plc.s&&no.has(x.k)){plTira('p',x.k);plPoe('n',x.k)}adia(x.x.b,d)})}
+function plOutro(k,d){const x=plAcha(k);if(!x||x.tp!=='tarefa')return;if(!diaOk(d)||d<=today){toast('Escolha um dia depois de hoje.',false);return}V.plm=null;act(()=>plAdia([x],d),`“${x.x.b.t||'Tarefa'}” passou para ${d===addDays(today,1)?'amanhã':dm(d)}`)}
+function plSemData(k){const x=plAcha(k);if(!x||x.tp!=='tarefa')return;V.plm=null;act(()=>{const b=x.x.b;delete b.dt;delete b.ad},'Sem data. Ela continua em Todas as tarefas.')}
+function plMais(){const x=planoDia().dep.find(x=>!x.on);if(x)act(()=>{plTira('t',x.k);plPoe('p',x.k)},'Mais uma no plano')}
+function plLivre(){const l=!plDia().l;V.pla=false;act(()=>{if(l){(S.pln[today]=S.pln[today]||{}).l=1;delete S.pln[today].p}else{delete S.pln[today].l;if(!Object.keys(S.pln[today]).length)delete S.pln[today]}},l?'Dia livre. Tudo continua em Depois.':'Plano de volta')}
+function plCfg(f,m){act(()=>{f(S.plc)},m)}
+function plArea(a){const on=plOff(a),n=PLA.find(x=>x[0]===a)[1];plCfg(c=>{c.off=(c.off||[]).filter(x=>x!==a);if(!on)c.off.push(a);if(!c.off.length)delete c.off},on?`${n} no plano`:`${n} fora do plano`)}
+function plTam(d){const n=Math.max(3,Math.min(7,(S.plc.m||5)+d));plCfg(c=>{if(n===5)delete c.m;else c.m=n},`Plano com ${n} itens`)}
+function plSimples(on){V.plm=null;plCfg(c=>{if(on)c.s=1;else delete c.s},on?'Lista simples':'Plano do dia ligado')}
+// tocar no círculo: tarefa, hábito
+function plFaz(k){const x=plAcha(k);if(!x)return;V.plm=null;if(x.tp==='habito')habTog(x.j);else if(x.tp==='tarefa'){if(!x.on)homeTask(x.x.pi,x.x.bi);else if(!x.x.b.rp)act(()=>{tkMark(true,false);x.x.b.x=false;plTira('f',k)},'Tarefa aberta de novo')}}
+function plOntem(j,d){const h=S.hab[j];if(h)act(()=>habSoma(h,d),`${h}: marcado em ontem`)}
+function plCopo(){act(()=>{S.water[today]=(S.water[today]||0)+200;plPoe('f','agua')},'Mais 200 ml de água')}
+// avisos dispensados hoje e "Depois" recolhido: só neste aparelho
+const plMudo=x=>{const o=lsJ('life-plx');return!!o&&o.d===today&&!!o[x]};
+function plCaleAviso(x){let o=lsJ('life-plx');if(!o||o.d!==today)o={d:today};o[x]=1;lsS('life-plx',JSON.stringify(o));V.plp=null;render()}
+const plDep=on=>{if(on!==(lsG('life-pld')!=='0'))lsS('life-pld',on?null:'0')};
+// tarefas que podem ir para amanhã: não repetem e o projeto não vence antes. De dia, só as de menos pontos que estão fora do plano
+function plPassam(P){const T=P.I.filter(x=>x.tp==='tarefa'&&!x.on&&!x.x.b.rp&&x.x.p.dl!==today).sort((a,b)=>a.pt-b.pt);if(P.H>=20)return T;const D=new Set(P.dep.map(x=>x.k)),F=T.filter(x=>D.has(x.k)&&!x.x.b.im);return F.slice(0,Math.max(1,P.I.filter(x=>x.tp==='tarefa'&&!x.on).length-5))}
+function plPassa(){const L=plPassam(planoDia()).filter(x=>!(V.plu||{})[x.k]);if(!L.length){toast('Marque pelo menos uma tarefa.',false);return}V.plp=V.plu=null;act(()=>plAdia(L,addDays(today,1)),`${L.length} ${L.length===1?'tarefa passou':'tarefas passaram'} para amanhã`)}
+// dia vazio: uma sugestão, sem insistir
+function plIdeia(){const T=allTasks().filter(x=>!x.b.x&&!x.b.rp);return T.find(x=>x.b.im&&!x.b.dt)||T.filter(x=>x.b.dt>today&&x.b.dt<=addDays(today,3)).sort((a,b)=>a.b.dt<b.b.dt?-1:a.b.dt>b.b.dt?1:0)[0]}
+function plHoje(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(b&&b.k==='c')act(()=>{b.dt=today},'No plano de hoje')}
+/* ---- textos ---- */
+const plS=(n,a,b)=>`${n} ${n===1?a:b}`,plDt=d=>{const n=plDias(d);return n===1?'ontem':n<7?DAYN[WD[new Date(d+'T12:00:00').getDay()]].toLowerCase():dm(d)};
+function plHab(x){const h=x.h;if(x.on)return'Feito hoje.';if(x.hr)return x.hr>=hmNow()?`É às ${x.hr}.`:`Era às ${x.hr}, ainda dá.`;if(S.hw[h])return`${x.fa===1?'Falta 1 vez':`Faltam ${x.fa} vezes`} e ${x.re===1?'resta 1 dia':`restam ${x.re} dias`}.`;
+ if(x.pa)return`Faz ${x.pa} dias que não marca. Quer mudar?`;const st=habStreak(h);if(st>1)return`${ic('fire','s')}${st} dias seguidos.`;let n=0,q=0;for(let i=1;i<=30&&q<7;i++){const d=addDays(today,-i);if(!habDue(h,d))continue;q++;if(habOn(h,d))n++}return n?`Você fez ${n} dos últimos ${q} dias.`:'Hábito de hoje.'}
+// t: título, w: o porquê (os dois já em HTML)
+function plTxt(x){const T=(t,w)=>({t,w});
+ if(x.tp==='conta'){const P=x.P||[],s=-P.reduce((a,p)=>a+p.e.v,0),a=P.filter(p=>p.d<today).length,h=P.length-a;if(!P.length)return T('Contas de hoje','Pagas.');if(P.length===1)return T(`Pagar ${esc(P[0].e.t)} · ${brl(s)}`,a?`<span class="dn">Venceu ${P[0].d.slice(0,7)===today.slice(0,7)?'dia '+ +P[0].d.slice(8):'em '+dm(P[0].d)}: quanto antes, menos juros.</span>`:'Vence hoje.');return T(`Pagar ${P.length} contas · ${brl(s)}`,a?`<span class="dn">${plS(a,'está atrasada','estão atrasadas')}${h?` e ${plS(h,'vence','vencem')} hoje`:''}.</span>`:'Vencem hoje.')}
+ if(x.tp==='treino')return T(`Treino de hoje · ${plS(x.q,'exercício','exercícios')}`,x.on?'Feito.':S.sleep[today]<5?'Noite curta: pode ir mais leve.':`É o treino de ${DAYN[hoje()].toLowerCase()}.`);
+ if(x.tp==='habito'){const N=habN(x.h);return T(esc(x.h),plHab(x)+(N>1&&!x.on?` ${habC(x.h)} de ${N} hoje.`:''))}
+ if(x.tp==='tarefa'){const b=x.x.b,pr=x.x.p,q=!x.on&&pr.dl===today?' O prazo do projeto é hoje.':'';return T(esc(b.t||'Tarefa'),(x.on?b.rp?`Feita. Volta em ${dm(b.dt)}.`:'Feita.':b.ad>=3?`Adiada ${b.ad} vezes. Ainda vale?`:x.a>30?`Está parada há ${x.a} dias. Ainda vale?`:(b.im?'Você marcou como importante'+(x.a?'. ':' e é para hoje.'):'')+(x.a?`<span class="dn">Era para ${plDt(b.dt)}.</span>`:b.im?'':'Você marcou para hoje.'))+q+` <span class="plj">${esc(pr.n)}</span>`)}
+ if(x.tp==='comida'){const R=PLR.find(r=>r[0]===x.m),y=x.q>=0&&S.mp[today]&&S.mp[today][x.q];return y?T(`${R[4]}: ${esc(y[0])}${mpX(y)}`,'Está no seu cardápio.'):T(`Anotar ${R[3]}`,'Ainda não foi anotado.')}
+ if(x.tp==='peso')return T('Pesar-se',x.q>0?`Faz ${x.q} dias. Uma vez por semana basta.`:'Uma vez por semana basta.');
+ if(x.tp==='sono')return T('Anotar o sono','Falta a noite passada.');
+ return T('Beber um copo de água',x.id?`Você tomou ${num(x.q,0)} ml; o ritmo pede ${num(x.id,0)}.`:'200 ml.')}
+const plNome=x=>plTxt(x).t.replace(/<[^>]*>/g,'');
+/* ---- desenho ---- */
+// onde: p = plano, d = Depois, n = Hoje não
+function plRow(x,onde,ag){const k=x.k,X=plTxt(x),cl=plCala(k)?`Sem sugestão até ${dm(S.plc.c[k])}.`:'',nm=plNome(x),cls=x.tp==='conta'?'fi':x.tp==='tarefa'?'pr':'sa',ck=!x.mo&&x.tp==='tarefa'&&!(x.on&&x.x.b.rp)||x.tp==='habito',ch=(n,t,js,i,c)=>`<button class="chip${c||''}" id="plo-${k}-${n}" onclick="${js}">${i?ic(i,'s'):''}${t}</button>`;
+ const g=`<span class="g">${ag?'<span class="tag ok">Agora</span>':''}<span class="t">${X.t}</span><span class="w">${!x.on&&cl||X.w}</span></span>`,N=x.tp==='habito'?habN(x.h):1,c=x.tp==='habito'?habC(x.h):0;
+ const corpo=onde!=='n'&&ck?`<button class="tdo ${cls}${x.on?' on':''}" id="plc-${k}" aria-pressed="${!!x.on}" aria-label="${nm}: ${N>1?`${c} de ${N} hoje. Toque para somar uma vez`:x.on?'feito. Toque para desmarcar':'toque para concluir'}" onclick="plFaz('${k}')"><span class="tck">${x.on?ic('check','s'):c?`${c}/${N}`:''}</span>${g}</button>`
+  :`<div class="tdo ${cls}${x.on?' on':''}"><span class="${x.on?'tck':'ico'}">${ic(x.on?'check':{conta:'receipt',treino:'gym',comida:'food',peso:'scale',sono:'moon',agua:'drop',tarefa:'sq',habito:'check'}[x.tp],x.on?'s':'')}</span>${g}</div>`;
+ if(onde==='n')return`<div class="plr ${cls}"><div class="plh">${corpo}<button class="chip" id="plm-${k}" aria-label="Voltar para hoje: ${nm}" onclick="${plCala(k)?'plFala':'plVolta'}('${k}')">Voltar</button></div>${k==='treino'&&plDia().d?`<p class="mut" style="margin:0 0 10px;font-size:14px">${DORTX}</p>`:''}</div>`;
+ const op=V.plm===k,A=[];
+ if(!x.on){if(x.tp==='conta')A.push(x.P.length>1?ch('a','Ver contas',"go({pg:'fin',tab:1})",'receipt'):`<button class="chip" id="plo-${k}-a" aria-expanded="${V.pp===0}" onclick="pay(0)">${ic('check','s')}Paguei</button>`);
+  if(x.tp==='treino')A.push(ch('a','Começar',`go({pg:'saude',tab:1,day:'${hoje()}'})`,'play'));
+  if(x.tp==='comida')A.push(...x.q>=0?[ch('a','Comi',`planEat(today,${x.q})`,'check'),ch('b','Outra coisa',"go({pg:'saude',tab:0,anc:'reg'})")]:[ch('a','Anotar',"go({pg:'saude',tab:0,anc:'reg'})",'edit')]);
+  if(x.tp==='peso')A.push(ch('a','Anotar',"go({pg:'saude',sub:'peso',wedit:true,focus:'wtv'})",'edit'));if(x.tp==='sono')A.push(ch('a','Anotar',"go({pg:'saude',tab:0,sub:'sono'})",'edit'));if(x.tp==='agua')A.push(ch('a','Bebi um copo','plCopo()','check'))}
+ const M=[];if(op&&!x.on){const T=x.tp==='tarefa',b=T&&x.x.b;if(!ag)M.push(ch('1','Fazer primeiro',`plPrim('${k}')`,'up'));if(onde==='p'&&k!=='conta')M.push(ch('2','Trocar',`plTroca('${k}')`,'repeat'));if(plCala(k))M.push(ch('8','Voltar a sugerir',`plFala('${k}')`));M.push(ch('3','Hoje não',`plNao('${k}')`,'x'));
+  if(x.tp==='treino')M.push(ch('4','Estou com dor ou doente',`plNao('${k}',1)`));
+  if(T&&!b.rp)M.push(ch('5','Amanhã',`plOutro('${k}','${addDays(today,1)}')`,'cal'),`<button class="chip${V.pld?' on':''}" id="plo-${k}-6" aria-expanded="${!!V.pld}" onclick="V.pld=!V.pld;render()">Outro dia</button>`);
+  if(T&&b.ad>=3)M.push(ch('7','Dividir',`go({pg:'proj',pj:${x.x.pi}})`),b.rp?'':ch('8','Tirar a data',`plSemData('${k}')`));if(x.tp==='habito')M.push(ch('9','Mudar o hábito',`go({sub:'hab',hx:${x.j}})`,'edit'))}
+ return`<div class="plr ${cls}${ag?' ag':''}"><div class="plh">${corpo}${x.on?'':`<button class="ic2 q plb" id="plm-${k}" aria-expanded="${op}" aria-label="Mudar: ${nm}" onclick="V.plm=V.plm==='${k}'?null:'${k}';V.pld=false;render()">…</button>`}</div>${A.length?`<div class="pla">${A.join('')}</div>`:''}${k==='conta'&&V.pp===0&&x.P.length===1?payBox(0,x.P[0]):''}
+ ${M.length?`<div class="pla" role="group" aria-label="Mudar: ${nm}">${M.join('')}</div>${V.pld&&x.tp==='tarefa'?`<div class="pla"><input type="date" id="pldt" class="g" aria-label="Novo dia" min="${addDays(today,1)}" value="${plVago()}"><button class="p" onclick="plOutro('${k}',$('pldt').value)">Passar</button></div>`:''}`:''}</div>`}
+// Outro dia já vem com o dia de menos tarefas entre depois de amanhã e daqui a uma semana
+function plVago(){const N={};allTasks().forEach(x=>{if(!x.b.x&&x.b.dt)N[x.b.dt]=(N[x.b.dt]||0)+1});return[2,3,4,5,6,7].map(i=>addDays(today,i)).sort((a,b)=>(N[a]||0)-(N[b]||0)||(a<b?-1:1))[0]}
+function plAjuste(){if(S.plc.s)return`<div class="pn" id="pla" style="background:var(--bg);margin-top:10px"><p style="margin:0 0 10px">O plano do dia escolhe por onde começar e diz o porquê. Nada se perde.</p><button class="p w" onclick="plSimples(0)">Usar o plano do dia</button></div>`;
+ const n=S.plc.m||5,C=Object.keys(S.plc.c||{}).filter(plCala),KH=plKH(),nm=k=>k==='treino'?'Treino':k[0]==='h'?(KH.includes(k)?esc(S.hab[KH.indexOf(k)]):''):k[0]==='r'?(PLR.find(r=>'r:'+r[0]===k)||[])[4]||'':(PLA.find(a=>a[0]===k)||[])[1]||'';
+ return`<div class="pn" id="pla" style="background:var(--bg);margin-top:10px"><h3 style="margin:0 0 8px">Ajustar o plano</h3><div class="row nw2" style="gap:8px"><span class="g">Itens no plano</span><button class="ic2" aria-label="Menos itens" onclick="plTam(-1)"${n<=3?' disabled':''}>${ic('minus')}</button><b class="num" style="min-width:1.6em;text-align:center" aria-live="polite">${n}</b><button class="ic2" aria-label="Mais itens" onclick="plTam(1)"${n>=7?' disabled':''}>${ic('plus')}</button></div>
+ <p style="margin:12px 0 6px">O que entra</p><div class="row" style="gap:6px" role="group" aria-label="O que entra no plano">${PLA.map(([a,t])=>`<button class="chip${plOff(a)?'':' on'}" aria-pressed="${!plOff(a)}" onclick="plArea('${a}')">${plOff(a)?'':ic('check','s')}${t}</button>`).join('')}</div>
+ <p class="mut" style="margin:8px 0 0;font-size:14px">Conta que vence sempre aparece. Se seu médico limitou líquidos, desligue a água.</p>
+ ${C.length?`<p style="margin:12px 0 0">Sem sugestão por enquanto</p>${C.map(k=>nm(k)?`<div class="li"><span class="g"><span class="t">${nm(k)}</span><span class="s">até ${dm(S.plc.c[k])}</span></span><button class="chip" aria-label="Voltar a sugerir: ${nm(k)}" onclick="plFala('${k}')">Voltar a sugerir</button></div>`:'').join('')}`:''}
+ <div class="row" style="gap:8px;margin-top:14px">${plDia().l?'':`<button class="g" onclick="plLivre()">Dia livre hoje</button>`}<button class="g" onclick="plSimples(1)">Lista simples</button></div></div>`}
+// muita coisa para hoje, ou fim do dia com tarefa aberta: só pergunta
+function plNota(P){const x=P.H>=20?'n':P.cheio?'c':'';if(!x||plMudo(x))return'';const T=plPassam(P);if(!T.length)return'';const s=P.L.filter(y=>!y.on&&!y.mo).length,tx=x==='n'?`${T.length===1?'Sobrou 1 tarefa':`Sobraram ${T.length} tarefas`}.`:`Tem ${P.ab} coisas para hoje. Separei ${s===1?'a que mais pesa':`as ${s} que mais pesam`}.`;
+ if(V.plp!==x)return`<div class="pln"><p>${tx}</p><div class="row" style="gap:6px"><button class="chip" id="pl-pas" onclick="V.plp='${x}';V.plu={};render()">Passar ${x==='c'?T.length+' ':''}para amanhã</button><button class="chip" aria-label="Deixar como está" onclick="plCaleAviso('${x}')">Deixar</button></div></div>`;
+ const n=T.filter(y=>!(V.plu||{})[y.k]).length;return`<div class="pln"><p><b>Passar para amanhã?</b></p>${T.map((y,i)=>`<label class="li"><input type="checkbox" class="ck" id="plp${i}"${(V.plu||{})[y.k]?'':' checked'} onchange="(V.plu=V.plu||{})['${y.k}']=!this.checked;render()"><span class="g"><span class="t">${esc(y.x.b.t||'Tarefa')}</span></span></label>`).join('')}<div class="row" style="gap:6px;margin-top:8px"><button class="p" onclick="plPassa()"${n?'':' disabled'}>Passar ${n}</button><button onclick="plCaleAviso('${x}')">Deixar</button></div></div>`}
+function plPerg(){const x=V.plq&&plAcha(V.plq);if(!x)return'';const t=x.tp==='treino';return`<div class="pln" role="status"><p>${plNome(x).replace(/ · .*/,'')}: 3 dias com “Hoje não”. Mudar ${t?'o dia':'o horário'}?</p><div class="row" style="gap:6px"><button class="chip" onclick="V.plq=null;${t?"go({pg:'saude',tab:1})":`go({sub:'hab',hx:${x.j}})`}">Mudar ${t?'o dia':'o horário'}</button><button class="chip" onclick="plCalar('${x.k}')">Não sugerir por 30 dias</button><button class="chip" onclick="V.plq=null;render()">Deixar assim</button></div></div>`}
+// de 0h às 5h: primeiro o que ficou aberto ontem
+const plMad=M=>`${M.o.length?`<p class="mut" style="margin:0 0 2px">Ontem ficou aberto</p>${M.o.map(({h,j})=>{const N=habN(h),c=habC(h,M.ont);return`<div class="plr sa"><button class="tdo sa" id="plc-o${j}" aria-label="${esc(h)}: marcar como feito ontem" onclick="plOntem(${j},'${M.ont}')"><span class="tck">${c?`${c}/${N}`:''}</span><span class="g"><span class="t">${esc(h)}</span></span></button></div>`}).join('')}`:''}${M.c.length?`<p class="mut" style="margin:10px 0 2px">Nesta madrugada</p>${M.c.map(x=>plRow(x,'p')).join('')}`:''}<button class="w" style="margin-top:10px" onclick="act(()=>{(S.pln[today]=S.pln[today]||{}).a=1},'Plano de hoje aberto')">Ver o plano de hoje</button>`;
+function planoCard(P){const dT=S.tk[today]||0,ag=P.L.find(x=>!x.on),da=P.dep.filter(x=>!x.on).length,lv=!!plDia().l,vz=!P.L.length&&!P.dep.length&&!P.nao.length,nada=vz&&!S.hab.length&&!allTasks().length&&!WK.some(d=>S.week[d].length)&&!dT,md=P.mad,lim=V.plt?1e9:12;let h='';
+ if(md)h=plMad(md);
+ else if(nada)h=`<p class="mut" style="margin:0 0 4px">Comece por uma destas:</p>${lrow('gym','Montar meus treinos','O app sugere os dias e os exercícios',"go({pg:'saude',tab:1,tw:true})",'','sa')}${lrow('check','Criar um hábito','Pequeno e fácil de repetir',"go({sub:'hab'})",'','sa')}${lrow('sq','Pôr uma tarefa','Com data, ela entra no plano do dia',"V.qa=V.qa==='t'?null:'t';V.focus='qtt';render()",'','pr')}`;
+ else{h=plNota(P)+plPerg()+(lv?`<div class="pln"><p>Dia livre. O resto está em Depois.</p><button class="chip" onclick="plLivre()">Voltar ao plano</button></div>`:'')+`<div>${P.L.map(x=>plRow(x,'p',x===ag)).join('')}</div>`;
+  if(vz){const q=plMudo('i')?null:plIdeia();h+=dT?`<p class="mut" style="margin:0">${ic('check','s')} Tudo feito por hoje: ${plS(dT,'tarefa concluída','tarefas concluídas')}.</p>`:'<p class="mut" style="margin:0">Nada marcado para hoje. Aproveite.</p>';if(q)h+=`<div class="pln" style="margin:10px 0 0"><p>Quer adiantar “${esc(q.b.t||'Tarefa')}”?</p><div class="row" style="gap:6px"><button class="chip" onclick="plHoje(${q.pi},${q.bi})">Pôr no plano</button><button class="chip" onclick="plCaleAviso('i')">Agora não</button></div></div>`}
+  else if(P.d>=P.n&&!lv)h+=`<div class="row" style="gap:8px;margin-top:8px"><span class="g ${P.n?'up':'mut'}" style="font-weight:600">${P.n?ic('check','s')+' '+(da?'Plano feito!':'Tudo feito por hoje!'):'Nada mais no plano de hoje.'}</span>${da?`<button class="chip" onclick="plMais()">${ic('plus','s')}Mais uma</button>`:''}</div>`;
+  if(!(S.week[hoje()]||[]).length&&!S.done[today]&&!plOff('treino')&&WK.some(d=>S.week[d].length))h+=`<p class="mut" style="margin:10px 0 0;font-size:14px">Hoje é descanso do treino.</p>`;
+  if(P.dep.length||P.nao.length)h+=`<details class="pld"${lsG('life-pld')==='0'?'':' open'} ontoggle="plDep(this.open)"><summary>${P.dep.length?`Depois${da?` (${da})`:''}`:`Hoje não (${P.nao.length})`}</summary>${P.dep.slice(0,lim).map(x=>plRow(x,'d')).join('')}${P.dep.length>lim?`<button class="q w" onclick="V.plt=1;render()">Mostrar mais ${P.dep.length-lim}</button>`:''}${P.nao.length?`${P.dep.length?'<h3 style="margin:12px 0 0">Hoje não</h3>':''}${P.nao.map(x=>plRow(x,'n')).join('')}`:''}</details>`}
+ return`<section class="sec" id="plano" style="margin-top:22px"><div class="sh"><h2 id="pl-h" tabindex="-1">Plano do dia</h2>${P.n&&!md?`<span class="tag${P.d>=P.n?' ok':''}">${P.d} de ${P.n} ${P.n===1?'feita':'feitas'}</span>`:''}</div><div class="pn">${P.n&&!md?`${meter(P.d,P.n,{ok:1,th:1})}<div style="height:6px"></div>`:''}${h}${nada?V.qa==='t'?qaForm():'':plPe()}</div></section>`}
+// pé do cartão, igual no plano e na lista simples
+const plPe=()=>`<div class="row" style="gap:6px;margin-top:10px"><button class="chip pr${V.qa==='t'?' on':''}" aria-expanded="${V.qa==='t'}" onclick="V.qa=V.qa==='t'?null:'t';V.focus='qtt';render()">${ic('plus','s')}Tarefa</button><button class="chip" onclick="go({sub:'hab'})">${ic(S.hab.length?'edit':'plus','s')}${S.hab.length?'Hábitos':'Criar hábito'}</button><button class="chip" onclick="go({pg:'proj',sub:'tarefas'})">${ic('list','s')}Todas as tarefas</button><button class="chip${V.pla?' on':''}" id="pl-aj" aria-expanded="${!!V.pla}" onclick="V.pla=!V.pla;render()">${ic('gear','s')}Ajustar</button></div>${V.qa==='t'?qaForm():''}${V.pla?plAjuste():''}`;
+const todoCard=P=>P?planoCard(P):listaCard();
 // início: resumo do dia em quatro cartões (comida, água, treino, dinheiro) e os avisos do dia
-function daySum(){const l=S.food[today]||[],m=meta(),k=sum(l).k,ML=[['cafe','café'],['almoco','almoço'],['jantar','jantar']],miss=ML.filter(x=>!l.some(y=>y.m===x[0])).map(x=>x[1]),hj=hoje(),w=S.week[hj],AC=S.act[today]||[],c=S.water[today]||0,G=waterGoal(),tot=w.reduce((s,e)=>s+exParse(e).n,0),dn=w.reduce((s,e,i)=>s+Math.min(exParse(e).n,doneAt(hj,i)),0),lim=finLim(),sp=spendDay(today),bill=pending().find(p=>p.d<=addDays(today,3)),lw=lastWt(),PL0=(S.mp[today]||[]).filter(x=>!x[2]);
+function daySum(P){const PL=P&&!P.mad?P.L:[],noP=k=>PL.some(x=>x.k===k&&!x.on),l=S.food[today]||[],m=meta(),k=sum(l).k,ML=[['cafe','café'],['almoco','almoço'],['jantar','jantar']],miss=ML.filter(x=>!l.some(y=>y.m===x[0])).map(x=>x[1]),hj=hoje(),w=S.week[hj],AC=S.act[today]||[],c=S.water[today]||0,G=waterGoal(),tot=w.reduce((s,e)=>s+exParse(e).n,0),dn=w.reduce((s,e,i)=>s+Math.min(exParse(e).n,doneAt(hj,i)),0),lim=finLim(),sp=spendDay(today),bill=pending().find(p=>p.d<=addDays(today,3)&&!(noP('conta')&&p.d<=today)),lw=lastWt(),PL0=(S.mp[today]||[]).filter((x,i)=>!x[2]&&!PL.some(y=>y.tp==='comida'&&y.q===i));
  const nw=new Date(),hh=nw.getHours()+nw.getMinutes()/60,ideal=Math.floor(G*Math.min(1,Math.max(0,(hh-7)/15))/100)*100,acT=AC.map(a=>`${esc(a.t)} ${a.min} min`).join(' · ');
  const TR=S.done[today]||(AC.length&&!w.length)?['Feito',w.length?`${w.length} ${w.length===1?'exercício':'exercícios'}${acT?' · '+acT:''}`:acT||'Treino extra',1,1]:w.length?[`${dn}<small>/${tot}</small>`,`séries · ${esc(w.map(exName).slice(0,2).join(', '))}${w.length>2?'…':''}`,dn,tot||1]:['Descanso','Hoje não tem treino',0,0];
  const tile=(cls,i,lab,val,sub,mt,js,plus)=>`<div class="dsc ${cls}${plus?' hp':''}"><button class="dsb" onclick="${js}"><span class="dsl">${ic(i,'s')}${lab}</span><b class="dsv">${val}</b><span class="dss">${sub}</span>${mt}</button>${plus||''}</div>`;
@@ -6012,7 +6181,7 @@ function daySum(){const l=S.food[today]||[],m=meta(),k=sum(l).k,ML=[['cafe','caf
  {const by={};evOn(today.slice(0,7)).filter(x=>x.e.v<0).forEach(x=>{by[x.e.c]=(by[x.e.c]||0)-x.e.v});const OV=Object.entries(S.bud).filter(([c,v])=>(by[c]||0)>v).map(([c,v])=>[c,by[c]-v]).sort((a,b)=>b[1]-a[1]);
   if(OV.length)R.push(lrow('cart','<span class="dn">Passou do limite</span>',OV.slice(0,2).map(([c,d])=>`${esc(CATN[c]||'Outros')} +${brl(d)}`).join(' · ')+(OV.length>2?` e mais ${OV.length-2}`:''),"go({pg:'fin',tab:1,sub:'gastos',gm:0})",'','fi'))}
  if(PL0.length)R.push(lrow('book','No cardápio de hoje',esc(PL0.map(x=>x[0]+mpX(x).replace(', ',' · ')).slice(0,3).join(', '))+(PL0.length>3?'…':''),"go({pg:'saude',tab:0,sub:'mp'})",'','sa'));
- if(!lw||lw[0]<addDays(today,-7))R.push(lrow('scale','Peso da semana',lw?`Último: ${kg(lw[1])} em ${dm(lw[0])}`:'Ainda não registrado',"go({pg:'saude',sub:'peso',wedit:true,focus:'wtv'})",'','sa'));
+ if((!lw||lw[0]<addDays(today,-7))&&!(P&&(noP('peso')||plOff('peso')||plCala('peso')||plMenor()||[0,1,2,3,4,5,6].some(i=>plL('n',addDays(today,-i)).includes('peso')))))R.push(lrow('scale','Peso da semana',lw?`Último: ${kg(lw[1])} em ${dm(lw[0])}`:'Ainda não registrado',"go({pg:'saude',sub:'peso',wedit:true,focus:'wtv'})",'','sa'));
  if(INST&&!instNo())R.push(lrow('phone','Instalar o Life+','Abre como aplicativo, pela tela inicial',"instGo()",'','sa'));
  if(bkDue())R.push(accOn()&&!FBU?lrow('cloud','Entre na sua conta','Seus dados estão só neste aparelho. Com a conta, ficam guardados',"go({pg:'home',sub:'dados',anc:'aj-conta'})",'','sa'):lrow('cloud','Faça uma cópia de segurança','Seus dados estão só neste aparelho',"go({pg:'home',sub:'dados',anc:'aj-bk'})",'','sa'));
  return`<section class="sec"><div class="sh"><h2>Resumo do dia</h2></div><div class="dsg">
@@ -6028,7 +6197,7 @@ function weekCard(){const{T}=wkT(),P=['Treinos feitos','Hábitos cumpridos','Sa�
 const ruimGet=()=>{try{return localStorage.getItem('life-ilegivel')||''}catch(e){return''}};
 const ruimBtn=()=>ruimGet()?`<div class="callout" style="display:block;padding:10px 12px;margin-bottom:12px"><p style="margin:0 0 8px">Há dados antigos que o app não conseguiu ler. Mostre o texto, copie e guarde antes de descartar.</p><div class="row" style="gap:6px"><button onclick="$('bk').value=ruimGet();$('bk').select()">Mostrar o texto</button><button class="q" onclick="try{localStorage.removeItem('life-ilegivel')}catch(e){}render()">Descartar</button></div></div>`:'';
 const bkHTML=cloud=>`<p class="mut" style="margin:0 0 12px">${FBU?'Seus dados ficam salvos na sua conta do Life+ e aparecem em todos os aparelhos em que você entrar. A cópia abaixo é uma garantia extra.':cloud?'Seus dados ficam salvos na sua conta do Claude, numa área privada, e aparecem no celular e no computador. A cópia abaixo é uma garantia extra.':`Seus dados ficam só neste aparelho${accOn()?' (entre na conta, acima, para guardá-los na nuvem)':''}. ${temArq()?'Baixe o arquivo e guarde num lugar seguro; para restaurar, escolha o arquivo ou cole o texto aqui.':'Copie o texto e guarde num lugar seguro; para restaurar, cole aqui e toque em Restaurar.'}`}</p>${DL?`<div class="row" style="margin:4px 0 12px"><button class="p" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button><button onclick="dlCsv()">${ic('download')}Lançamentos (.csv)</button><button onclick="dlFood()">${ic('download')}Alimentação (.csv)</button><button onclick="dlBody()">${ic('download')}Água, peso e sono (.csv)</button><button onclick="dlIcs()">${ic('cal')}Agenda do celular (.ics)</button></div><p class="mut" style="margin:-4px 0 12px;font-size:14px">Agenda: contas a pagar, tarefas e prazos dos próximos 12 meses, com lembrete às 9h. Abra o arquivo no celular para juntar à sua agenda.</p>`:temArq()?`<button class="p" style="margin:4px 0 12px" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button>`:''}${ruimBtn()}<textarea id="bk" rows="3" aria-label="Cópia dos dados"></textarea><div class="row" style="margin-top:8px"><button class="${temArq()?'':'p'}" onclick="copyBk()">Copiar meus dados</button><button onclick="restore()">Restaurar o texto colado</button></div><label class="fbtn" style="margin-top:12px">${ic('upload')}<span>Restaurar de um arquivo .json</span><input type="file" accept=".json,application/json,.txt" onchange="restoreFile(this)"></label><p id="bkm" class="mut" role="status"></p><button class="dg" onclick="if(V.cf!=='all'){V.cf='all';render();return}V.cf=null;apagaTudo()">${ic('trash')}${V.cf==='all'?'Toque de novo para apagar tudo':'Apagar tudo e começar do zero'}</button>${V.cf==='all'?`<p class="dn" role="alert" style="margin:4px 0 0">Isso apaga saúde, dinheiro, projetos, as conversas com a IA e os registros guardados neste aparelho para recuperar.${cloud?' Os seus outros aparelhos ligados à conta também ficam vazios.'+(Object.keys(CL.docs||{}).some(k=>!k.startsWith('v4-'))?' Uma cópia feita por versões antigas do app continua guardada na sua conta, sem aparecer aqui.':''):''} Faça uma cópia antes, se quiser guardar.</p>`:''}`;
-function home(){const cloud=['ok','saving','conn'].includes(CL.st);
+function home(){const cloud=['ok','saving','conn'].includes(CL.st),P=V.sub||S.plc.s?null:planoDia();
  const bar=`<div class="bar0"><h1>${LOGO}Life+</h1><button class="st q" style="min-height:40px;padding:0 6px" aria-label="Conta e sincronização: ${ST[CL.st][1]}" onclick="go({pg:'home',sub:'dados'})">${stTxt()}</button>${menuBtn()}</div>`;
  if(V.sub==='dados')return bar+subTop('Início',"go({sub:null})",'Ajustes','')+`<div id="aj-conta">${accCard()}</div><div style="height:16px"></div><div id="aj-ia">${aiCfg()}</div><div id="aj-tema">${temaCard()}</div><h2 id="aj-bk" style="margin:26px 0 10px">Cópia de segurança</h2><div class="pn">${bkHTML(cloud)}</div><div id="aj-upd">${updCard()}</div>`;
  if(V.sub==='ia'){const a=V.ai||'tudo';return bar+subTop('Início',"go({sub:null})",'Perguntar à IA','Converse com um especialista aqui no app ou copie um resumo dos seus dados para colar no Gemini ou em outro assistente.')+lsec('Conversar no app',['nutri','treino','fin','proj'].map(k=>lrow(PERS[k].ic,PERS[k].n,chLoad()[k].length?'Conversa em andamento':'Nova conversa',`toChat('${k}')`)))+`<h2 style="margin:26px 0 0">Copiar um resumo</h2>`+`<div class="seg" role="tablist" aria-label="Assunto" style="margin:10px 0 12px">${[['tudo','Tudo'],['saude','Saúde'],['fin','Dinheiro'],['proj','Projetos']].map(([k,n])=>`<button class="${a===k?'on':''}" role="tab" aria-selected="${a===k}" onclick="V.ai='${k}';V.aq=null;render()">${n}</button>`).join('')}</div><p class="mut" style="margin:0 0 2px">Perguntas prontas (opcional):</p>${aiChips(a)}${aiQin(a)}<textarea id="aisum" rows="14" readonly aria-label="Resumo dos seus dados para a IA">${esc(aiSum(a,aiQ(a)))}</textarea><button class="p w" style="margin-top:8px" onclick="aiCopy()">${ic('copy')}Copiar resumo</button>${dsLink}<p id="aim" class="mut" role="status" style="margin:6px 0 0"></p><p class="mut" style="margin-top:10px">Revise antes de colar: o texto tem seus números. Nada é enviado pelo app.</p>${aiBack()}`}
@@ -6039,8 +6208,8 @@ function home(){const cloud=['ok','saving','conn'].includes(CL.st);
  return`${bar}
  <p class="mut" style="margin:4px 0 2px">${longDate()}</p><h2 style="font-size:28px;font-weight:800;margin-bottom:4px;letter-spacing:-.02em">${(h=>h<5?'Boa noite!':h<12?'Bom dia!':h<18?'Boa tarde!':'Boa noite!')(new Date().getHours())}</h2>${homeCross()}
  ${S.demo?`<div class="demo"><b>Você está vendo dados de exemplo.</b><p style="margin:4px 0 12px">Explore à vontade. Quando quiser usar de verdade, o app tira os exemplos, guarda o que você anotou e te guia em 3 passos.</p><div class="row"><button class="p" onclick="startReal()">Começar com meus dados</button><button onclick="demoFica()">Manter exemplos</button></div>${accOn()&&!FBU?`<button class="q" style="padding-left:0;margin-top:6px" onclick="go({pg:'home',sub:'dados'})">${ic('users','s')}Já tenho conta: entrar</button>`:''}</div>`:exmCard()+suCard()}
- ${todoCard()}${V.qa==='n'?`<div style="margin-top:12px">${qaForm()}</div>`:''}
- ${daySum()}
+ ${todoCard(P)}${V.qa==='n'?`<div style="margin-top:12px">${qaForm()}</div>`:''}
+ ${daySum(P)}
  ${weekCard()}`}
 function setupView(){const s=V.su;let b;
  const nav=fn=>`<div class="row nw2" style="margin-top:8px">${s>1?`<button class="q" style="padding:8px 6px" aria-label="Voltar" onclick="suBack()">${ic('left')}<span class="hn">Voltar</span></button>`:''}<span class="g"></span><button onclick="suPular()">Pular</button><button class="p" onclick="${fn}()">Continuar</button></div>`;
@@ -6053,7 +6222,7 @@ function setupView(){const s=V.su;let b;
 
 /* ================= navegação ================= */
 const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null};
-function go(o){const prev=snap();V.cf=null;V.pp=null;V.rv=null;if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,sv:null,tdd:null,ee:null,ba:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false});
+function go(o){const prev=snap();V.cf=null;V.pp=null;V.rv=null;if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false});
  if('tab' in o&&!('sub' in o))Object.assign(V,{sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,day:null,exn:null,tw:false,edit:false,fsel:null,wedit:false,ab:0,fo:0,nc:false});
  if(!('menu' in o))V.menu=false;if('pj' in o||'pg' in o){V.org=false;V.dtb=null;V.lke=null}Object.assign(V,o);
  if(!NPOP&&NK.some(k=>prev[k]!==V[k]))navPush(prev);V._nav=NK.some(k=>prev[k]!==V[k])?1:0;$('toast').style.display='none';render();window.scrollTo(0,0);if(V.anc){const e=$(V.anc);V.anc=null;if(e)e.scrollIntoView({block:'start'})}}
@@ -6074,9 +6243,9 @@ function render(){today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='
  if($('figg'))startAnim();xPlay();xWatch();
  if(V.focus){const el=$(V.focus);V.focus=null;if(el)el.focus()}else focBack(app,fk,nav)}
 // teclado e leitor de tela: depois de redesenhar, o foco volta ao mesmo controle; ao trocar de tela, vai para o título
-function focKey(app){const a=document.activeElement;if(!a||a===document.body||!app.contains(a))return null;return{id:a.id,t:a.tagName,l:a.getAttribute('aria-label')||'',h:a.getAttribute('onclick')||a.getAttribute('onchange')||'',x:(a.textContent||'').trim().slice(0,40)}}
+function focKey(app){const a=document.activeElement;if(!a||a===document.body||!app.contains(a))return null;return{id:a.id,t:a.tagName,l:a.getAttribute('aria-label')||'',h:a.getAttribute('onclick')||a.getAttribute('onchange')||'',x:(a.textContent||'').trim().slice(0,40),p:!!a.closest('#plano')}}
 function focBack(app,k,nav){try{if(nav){const h=app.querySelector('h1.pt')||app.querySelector('h1');if(h&&k){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}return}
- if(!k)return;let el=k.id?$(k.id):null;if(!el)el=[...app.querySelectorAll(k.t)].find(e=>(e.getAttribute('aria-label')||'')===k.l&&(e.getAttribute('onclick')||e.getAttribute('onchange')||'')===k.h&&(e.textContent||'').trim().slice(0,40)===k.x)||null;
+ if(!k)return;let el=k.id?$(k.id):null;const pl=!el&&/^pl[cmo]-([^-]+)/.exec(k.id||'');if(pl)el=$('plm-'+pl[1])||$('plc-'+pl[1]);if(!el)el=[...app.querySelectorAll(k.t)].find(e=>(e.getAttribute('aria-label')||'')===k.l&&(e.getAttribute('onclick')||e.getAttribute('onchange')||'')===k.h&&(e.textContent||'').trim().slice(0,40)===k.x)||null;if(!el&&k.p)el=$('pl-h');
  if(el&&el!==document.activeElement)el.focus({preventScroll:true})}catch(e){}}
 
 /* ================= projetos: visões Lista, Calendário e Prazos; subtarefas ================= */
@@ -6108,16 +6277,18 @@ const pjvSeg=()=>`<div class="seg" role="tablist" aria-label="Ver os projetos co
 const tst=b=>b.x?2:b.st===1?1:0;
 const dueTxt=d=>d<today?`atrasada desde ${dm(d)}`:d===today?'hoje':d===addDays(today,1)?'amanhã':`até ${dm(d)}`;
 const RPT={w:'toda semana',m:'todo mês'},dueTag=(b,i)=>b.dt?`<button class="tag${!b.x&&b.dt<=today?' bad':''}" style="min-height:30px;border:0" aria-label="Data: ${dueTxt(b.dt)}${b.rp?', repete '+RPT[b.rp]:''}. Mudar data" onclick="V.dtb=V.dtb===${i}?null:${i};render()">${b.im?ic('star','s'):''}${ic(b.rp?'repeat':'cal','s')}${b.dt===today?'Hoje':b.dt===addDays(today,1)?'Amanhã':dm(b.dt)}</button>`:`<button class="ic2 q" aria-label="${b.im?'Importante. ':''}Definir data" onclick="V.dtb=V.dtb===${i}?null:${i};render()">${ic(b.im?'star':'cal','s')}</button>`;
-// tarefa que repete: ao concluir, volta aberta com a próxima data depois de hoje
-const nextRp=(d,rp)=>{let n=d;const step=x=>{if(rp==='w')return addDays(x,7);const ym=mAdd(x.slice(0,7),1),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return ym+'-'+String(Math.min(+d.slice(8,10),last)).padStart(2,'0')};do{n=step(n)}while(n<=today);return n};
-function rpDone(b){if(!b.rp||!b.dt)return false;b.dt=nextRp(b.dt,b.rp);b.x=false;delete b.st;return true}
+// tarefa que repete: ao concluir, volta aberta com a próxima data depois de hoje. b.sd = dia da série quando ela foi adiada; b.dd = dia certo (29 a 31) quando caiu num mês mais curto
+const nextRp=(d,rp,dia)=>{let n=d;dia=dia||+d.slice(8,10);const step=x=>{if(rp==='w')return addDays(x,7);const ym=mAdd(x.slice(0,7),1),[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return ym+'-'+String(Math.min(dia,last)).padStart(2,'0')};do{n=step(n)}while(n<=today);return n};
+function rpDone(b){if(!b.rp||!b.dt)return false;const d=b.sd||b.dt,dia=b.dd||+d.slice(8,10);b.dt=nextRp(d,b.rp,dia);delete b.sd;delete b.dd;if(b.rp==='m'&&dia>+b.dt.slice(8,10))b.dd=dia;b.x=false;delete b.st;return true}
 // S.tk: quantas tarefas foram concluídas em cada dia (para o resumo da semana e a IA)
 function tkMark(was,now){if(!!was===!!now)return;if(now)S.tk[today]=(S.tk[today]||0)+1;else if(S.tk[today]>0){S.tk[today]--;if(!S.tk[today])delete S.tk[today]}}
-function togTask(pi,i,on){const b=S.proj[pi]&&S.proj[pi].b[i];if(!b)return;tkMark(b.x,on);b.x=on;delete b.st;if(on&&!b.rp)delete b.im;const r=on&&rpDone(b);save();render();if(r)toast(`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`,false);else if(on)toast('Tarefa concluída',false)}
+function togTask(pi,i,on){const b=S.proj[pi]&&S.proj[pi].b[i];if(!b)return;if(on)plFeito(S.proj[pi],b);tkMark(b.x,on);b.x=on;delete b.st;if(on)delete b.ad;if(on&&!b.rp)delete b.im;const r=on&&rpDone(b);save();render();if(r)toast(`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`,false);else if(on)toast('Tarefa concluída',false)}
 function setIm(i){const b=S.proj[V.pj]&&S.proj[V.pj].b[i];if(!b)return;if(b.im)delete b.im;else b.im=1;save();render()}
-function setRp(i,v){const b=S.proj[V.pj]&&S.proj[V.pj].b[i];if(!b)return;if(v==='w'||v==='m'){b.rp=v;if(!b.dt)b.dt=today}else delete b.rp;save();render()}
-function taskSt(i,st){const b=S.proj[V.pj].b[i];if(!b)return;tkMark(b.x,st===2);b.x=st===2;if(st===1)b.st=1;else delete b.st;if(st===2&&!b.rp)delete b.im;const r=st===2&&rpDone(b);save();render();if(r)toast(`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`,false)}
-function setDt(i,d){const b=S.proj[V.pj].b[i];if(!b)return;V.dtb=null;if(/^\d{4}-\d{2}-\d{2}$/.test(d))b.dt=d;else{delete b.dt;delete b.rp}save();render()}
+// data escolhida à mão: a série passa a contar dela
+const dtNova=(b,d)=>{b.dt=d;delete b.sd;delete b.dd};
+function setRp(i,v){const b=S.proj[V.pj]&&S.proj[V.pj].b[i];if(!b)return;delete b.sd;delete b.dd;delete b.ad;if(v==='w'||v==='m'){b.rp=v;if(!b.dt)b.dt=today}else delete b.rp;save();render()}
+function taskSt(i,st){const b=S.proj[V.pj].b[i];if(!b)return;if(st===2){plFeito(S.proj[V.pj],b);delete b.ad}tkMark(b.x,st===2);b.x=st===2;if(st===1)b.st=1;else delete b.st;if(st===2&&!b.rp)delete b.im;const r=st===2&&rpDone(b);save();render();if(r)toast(`Feita! Ela volta em ${dm(b.dt)} (${RPT[b.rp]}).`,false)}
+function setDt(i,d){const b=S.proj[V.pj].b[i];if(!b)return;V.dtb=null;if(/^\d{4}-\d{2}-\d{2}$/.test(d))dtNova(b,d);else{dtNova(b);delete b.dt;delete b.rp}save();render()}
 function allTasks(){const R=[];S.proj.forEach((p,pi)=>{if(!p.ar)p.b.forEach((b,bi)=>{if(b.k==='c')R.push({p,pi,b,bi})})});return R}
 const actP=()=>S.proj.filter(p=>!p.ar);
 // prazo do projeto
@@ -6128,8 +6299,8 @@ function archProj(){const p=S.proj[V.pj];if(!p)return;const on=!p.ar;act(()=>{if
 const tSort=(a,b)=>(b.b.im?1:0)-(a.b.im?1:0)||((a.b.dt||'9')<(b.b.dt||'9')?-1:(a.b.dt||'9')>(b.b.dt||'9')?1:0);
 const taskRow=x=>`<div class="li"><input type="checkbox" class="ck" aria-label="Concluir ${esc(x.b.t||'tarefa')}" onchange="togTask(${x.pi},${x.bi},this.checked)"><button class="g q it" onclick="go({pj:${x.pi}})"><span class="t">${x.b.im?`<span style="color:var(--ac-ink)" role="img" aria-label="Importante">${ic('star','s')}</span> `:''}${esc(x.b.t||'Tarefa sem nome')}</span><span class="s${x.b.dt&&x.b.dt<today?' dn':''}">${esc(x.p.n)}${x.b.dt?' · '+dueTxt(x.b.dt):''}${(t=>t?' · '+t:'')(subTxt(x.p,x.bi))}${x.b.rp?' · '+RPT[x.b.rp]:''}</span></button>${x.b.dt&&x.b.dt<=today&&!x.b.x?`<button class="q" style="flex:none;padding:0 8px;font-size:14px;gap:4px" aria-label="Adiar para amanhã: ${esc(x.b.t||'tarefa')}" onclick="snooze(${x.pi},${x.bi})">${ic('clock','s')}Amanhã</button>`:''}</div>`;
 // adiar: a tarefa de hoje ou atrasada passa para amanhã (desfazer volta a data)
-function lateToday(){const L=allTasks().filter(x=>!x.b.x&&x.b.dt&&x.b.dt<today);if(!L.length)return;act(()=>{L.forEach(x=>{x.b.dt=today})},`${L.length} ${L.length===1?'tarefa passou':'tarefas passaram'} para hoje`)}
-function snooze(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(!b||b.k!=='c')return;act(()=>{b.dt=addDays(today,1)},`“${b.t||'Tarefa'}” adiada para amanhã`)}
+function lateToday(){const L=allTasks().filter(x=>!x.b.x&&x.b.dt&&x.b.dt<today);if(!L.length)return;act(()=>{L.forEach(({b})=>{if(b.rp&&!b.sd)b.sd=b.dt;b.dt=today})},`${L.length} ${L.length===1?'tarefa passou':'tarefas passaram'} para hoje`)}
+function snooze(pi,bi){const b=S.proj[pi]&&S.proj[pi].b[bi];if(!b||b.k!=='c')return;const T=allTasks(),j=T.findIndex(x=>x.b===b);act(()=>{const d=addDays(today,1);if(j<0)adia(b,d);else plAdia([{k:plKT(T)[j],x:T[j]}],d)},`“${b.t||'Tarefa'}” adiada para amanhã${b.rp?'. Depois volta no dia de sempre':''}`)}
 function quickTask(t,d,pi){t=String(t||'').trim();if(!t){toast('Escreva a tarefa.');return false}if(!/^\d{4}-\d{2}-\d{2}$/.test(d))d='';
  act(()=>{let p=S.proj[pi];if(!p){p=S.proj.find(x=>x.n==='Tarefas avulsas');if(!p){p={n:'Tarefas avulsas',b:[]};S.proj.push(p)}}delete p.ar;const b={k:'c',t,x:false};if(d)b.dt=d;p.b.push(b)},d===today?'Tarefa para hoje criada':'Tarefa criada');return true}
 function tasksMini(){const T=allTasks().filter(x=>!x.b.x),L=T.filter(x=>(x.b.dt&&x.b.dt<=addDays(today,7))||x.b.im).sort(tSort).slice(0,6);
@@ -6392,7 +6563,7 @@ const AIX={
  tarefa_editar:a=>{const n=norm(a.tarefa),pn=norm(a.projeto);if(!n)return null;const T=allTasks().filter(x=>!pn||norm(x.p.n).includes(pn)||pn.includes(norm(x.p.n))),x=T.find(x=>norm(x.b.t)===n)||T.find(x=>norm(x.b.t).includes(n)||n.includes(norm(x.b.t)));if(!x)return null;
   if(a.apagar===true){const i=x.p.b.indexOf(x.b);if(i>=0)x.p.b.splice(i,1);return`Tarefa “${x.b.t}” apagada`}
   const L=[];const nt=aiStr(a.novo_texto,140);if(nt&&nt!==x.b.t){L.push(`agora “${nt}”`);x.b.t=nt}
-  if('data' in a){const d=String(a.data||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T12:00:00'))){x.b.dt=d;L.push('para '+dm(d))}else if(!d&&x.b.dt){delete x.b.dt;L.push('sem data')}}
+  if('data' in a){const d=String(a.data||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T12:00:00'))){dtNova(x.b,d);L.push('para '+dm(d))}else if(!d&&x.b.dt){delete x.b.dt;L.push('sem data')}}
   if(a.importante===true&&!x.b.im){x.b.im=1;L.push('importante')}if(a.importante===false&&x.b.im){delete x.b.im;L.push('sem destaque')}
   return L.length?`Tarefa “${x.b.t}”: ${L.join(', ')}`:''},
  atividade:a=>{const n=norm(a.atividade),t=(ACTS.find(x=>norm(x[0])===n)||ACTS.find(x=>n&&(norm(x[0]).includes(n)||n.includes(norm(x[0]))))||ACTS[ACTS.length-1])[0],min=aiN(a.minutos,1,600);if(!min)return null;const k=actK(t,Math.round(min));(S.act[today]=S.act[today]||[]).push({t,min:Math.round(min),k});S.done[today]=true;return`${t}: ${Math.round(min)} min (cerca de ${num(k,0)} kcal), dia marcado como treino feito`},
@@ -6407,7 +6578,7 @@ const AIX={
  tarefas:a=>{const B=(Array.isArray(a.tarefas)?a.tarefas:[]).slice(0,40).map(aiTask).filter(Boolean);if(!B.length)return null;const n=norm(a.projeto);let p=n?S.proj.find(x=>norm(x.n)===n)||S.proj.find(x=>norm(x.n).includes(n)||n.includes(norm(x.n))):(V.pg==='proj'&&V.pj!=null?S.proj[V.pj]:null);
   if(!p){p=S.proj.find(x=>x.n==='Tarefas avulsas');if(!p){p={n:'Tarefas avulsas',b:[]};S.proj.push(p)}}delete p.ar;p.b.push(...B);return`${B.length} ${B.length===1?'tarefa':'tarefas'} em “${p.n}”: ${B.map(b=>b.t).slice(0,4).join(', ')}${B.length>4?'…':''}`},
  concluir:a=>{const n=norm(a.tarefa),pn=norm(a.projeto);if(!n)return null;const T=allTasks().filter(x=>!x.b.x&&(!pn||norm(x.p.n).includes(pn)||pn.includes(norm(x.p.n)))),x=T.find(x=>norm(x.b.t)===n)||T.find(x=>norm(x.b.t).includes(n)||n.includes(norm(x.b.t)));if(!x)return null;
-  if(x.b.rp&&rpDone(x.b))return`“${x.b.t}” feita; a próxima ficou para ${dm(x.b.dt)}`;tkMark(false,true);x.b.x=true;delete x.b.st;return`“${x.b.t}” marcada como feita`}};
+  plFeito(x.p,x.b);if(x.b.rp&&rpDone(x.b))return`“${x.b.t}” feita; a próxima ficou para ${dm(x.b.dt)}`;tkMark(false,true);x.b.x=true;delete x.b.st;return`“${x.b.t}” marcada como feita`}};
 const exLab2=e=>{const p=exParse(e);return exName(e)+' '+p.n+'x'+String(e).match(/x(\d+s?)$/)[1]};
 let AIU=null,AIPJ=null;
 // executa as ações; um "Desfazer" volta tudo de uma vez
