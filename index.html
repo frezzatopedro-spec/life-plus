@@ -2517,7 +2517,7 @@ function ncCita(txt){const g=new Set(),t=[];if(!Object.keys(S.nc).length)return[
  norm(txt).replace(/[*_#"“”]/g,'').replace(/(^|[^a-z])(?:(?:ganh|perd)\w* (?:de )?massa|massa (?:muscular|magra|gorda|corporal|ossea)|(?:de forma|de maneira|bem|mais|e) clara)(?![a-z])/g,'$1 ').split(/[.;:!?\n()]+/).forEach(c=>{
   c=c.replace(/\s+/g,' ').replace(/(^|[^a-z])nao (?:tem|contem|levam?|inclui)(?![a-z])/g,'$1sem').replace(NCNL,(m,a,L,j,u)=>{const P=[...L.split(', '),u];return j==='e'&&!P.slice(1).every(w=>bas.has(ncT(w).trim()))?m:a+P.map(w=>'sem '+w).join(', ')})
    .replace(NCNV,(m,a,vez)=>{const i=vez?m.indexOf(','):-1;return a+(i<0?' ':' '+m.slice(i))});
-  c.split(/,| e | ou | com | mais | nem |\+/).forEach(p=>{if(!p.trim())return;ncGrupos(p).forEach(k=>g.add(k));t.push(ncT(p).replace(/ (?:sem|zero|livre) [a-z0-9]+(?= )/g,' '))})});
+  c.split(/,| e | ou | com | mais | nem |\+/).forEach(p=>{if(!p.trim())return;/* 1: prato pronto (pizza, coxinha) traz o que costuma ter; vitamina fica de fora (pode ser sem leite, ou vitamina C) */ncGrupos(p,!/vitamina/.test(p)).forEach(k=>g.add(k));t.push(ncT(p).replace(/ (?:sem|zero|livre) [a-z0-9]+(?= )/g,' '))})});
  return ncTem({g,t}).map(w=>[w,t.some(x=>x.includes(ncT(w)))])}
 // aviso pronto para pôr embaixo de um texto; vazio quando não cita nada
 function ncAviso(txt){const L=ncCita(txt),A=L.filter(x=>x[1]).map(x=>x[0]),B=L.filter(x=>!x[1]).map(x=>x[0]);return L.length?`<p class="nct" role="note" style="margin:8px 0 0">${ic('alert','s')}<span>Atenção: cita ${esc([A.length?lst(A):'',B.length?'comida com '+lst(B):''].filter(Boolean).join(' e '))}, que você não come. Confira antes.</span></p>`:''}
