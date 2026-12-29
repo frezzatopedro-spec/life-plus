@@ -7,9 +7,12 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 - **Lote A:** importar arquivos (CSV, OFX, PDF) e IA que diz ter feito o que não fez.
 - **Lote B:** receitas de vídeos e aviso de alérgeno na hora de decidir.
 - **Lote C, a novidade:** plano do dia (regras em `pesquisa/2026-12-29-habitos.md`), com o conserto de adiar tarefa que repete. Começa quando o lote B terminar.
+- **Pedido do dono, feito:** modo escuro em Ajustes (registro 207), espera publicação.
 - Sem auditoria nem pesquisa nova: a fila já tem defeitos graves suficientes para o ciclo.
 
 ## Ciclo 2 (29/12/2026): publicado na versão 2026.12.29-3
+
+O dono confirmou em 29/12/2026 que o Open Finance está funcionando com bancos reais.
 
 Registro 205 e 206: Open Finance e saldo; valores que voltaram ao antigo; troca de pessoa com duas abas; gravação sem parar das chaves.
 
@@ -45,7 +48,7 @@ Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; a
 | P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
 | P3 | Depois de Sair e entrar numa aba, a outra mostra "só neste aparelho" até reabrir |
 
-Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de tela, resposta real da IA, Open Finance e Open Food Facts de verdade.
+Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de tela, resposta real da IA e Open Food Facts de verdade.
 
 ## Próximos ciclos, em ordem
 
