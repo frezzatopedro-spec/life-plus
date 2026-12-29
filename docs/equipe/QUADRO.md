@@ -8,6 +8,21 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 - **Revisor:** áreas nunca auditadas: IA, importar extratos e Open Finance, receitas de vídeos.
 - **Pesquisador:** hábitos e produtividade, para o plano do dia (a novidade do ciclo).
 
+**Mudança de plano (relato do dono):** Open Finance e saldo errados passam à frente do plano do dia. Causas provadas: conta sem movimento recente não atualiza o saldo; duas contas do mesmo banco viram uma; resgate conta duas vezes; ausência de mais de 10 dias perde lançamentos; lançamento editado volta duplicado; dois aparelhos duplicam conta renomeada; um banco com erro derruba todos.
+
+**Achados da auditoria de IA, importação e receitas (fila):**
+
+| Prioridade | Defeito |
+|---|---|
+| P1 | CSV: coluna D/C ignorada (gasto vira entrada); "R$ 1.000" vira 1; linhas somem sem aviso ("Totalpass", IOF, data mês/dia, acima de 3.000); extrato antigo troca o saldo novo |
+| P1 | IA diz "registrei" quando a ação falhou ou veio cortada |
+| P1 | Receita de vídeo troca o ingrediente (leite condensado vira leite), erra gramas, porções e preparo; editar pode gravar por cima de outra |
+| P1 | Adiar tarefa que repete muda a série para sempre |
+| P2 | Alérgeno sem aviso na revisão da receita e na resposta da IA |
+| P2 | A pessoa não sabe que saldos, renda, peso e idade vão junto na pergunta à IA |
+| P2 | IA mexe em item de nome parecido; proposta antiga vale para o dia errado; datas impossíveis aceitas; gasto à mão e importado conta duas vezes; fatura CSV com sinal trocado |
+| P3 | Link `javascript:` em receita restaurada; vídeos presos "na fila"; X da resposta apaga a conversa; rótulo da senha do PDF |
+
 ## Ciclo 1 (29/12/2026): publicado na versão 2026.12.29-2
 
 Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; aparência e restrições alimentares.
@@ -58,6 +73,8 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 
 1. **Publicar** cada ciclo (levar para a `main`). O ciclo 1 foi autorizado e publicado em 29/12/2026.
 2. **Perguntar sobre gravidez, rim, diabetes ou transtorno alimentar** para ajustar a meta. É dado sensível, que iria para a conta. Recomendação: por enquanto só um aviso fixo, sem guardar nada.
+3. **IA grava na hora conta fixa, parcelas e valores muito altos** (a regra atual só pede confirmação para planejamento). Recomendação: pedir confirmação nesses casos e em tudo que vier de arquivo anexado.
+4. **Plano do dia:** hábitos que não couberem ficam em "Depois". Recomendação: "Depois" aberto por padrão no começo.
 
 ## Pendências da pesquisa
 
@@ -71,7 +88,7 @@ A rede bloqueou a abertura de páginas no ciclo 1: as fontes foram lidas pelo re
 | Dinheiro | ciclo 1 | Finanças pessoais no Brasil | ciclo 1 |
 | Alimentação, água, sono e peso | ciclo 1 | Nutrição e dietas | ciclo 1 |
 | Treino e exercícios | ciclo 1 | Treino, esporte e recuperação | ciclo 1 |
-| Início, projetos, hábitos e widgets | ciclo 1 | Hábitos e produtividade | nunca |
-| IA (conversas e ações) | nunca | Custo zero e privacidade da IA | nunca |
-| Importar extratos e Open Finance | nunca | Desenvolvimento de apps e desempenho | nunca |
-| Receitas de vídeos | nunca | Acessibilidade e inclusão | nunca |
+| Início, projetos, hábitos e widgets | ciclo 1 | Hábitos e produtividade | ciclo 2 |
+| IA (conversas e ações) | ciclo 2 | Custo zero e privacidade da IA | nunca |
+| Importar extratos e Open Finance | ciclo 2 | Desenvolvimento de apps e desempenho | nunca |
+| Receitas de vídeos | ciclo 2 | Acessibilidade e inclusão | nunca |
