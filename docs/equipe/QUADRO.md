@@ -2,7 +2,7 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 3 (29/12/2026)
+## Ciclo 3 (29/12/2026): publicado na versão 2026.12.29-4
 
 Registro 207 a 212: modo escuro, botão voltar, importar arquivos, IA, receitas de vídeo e restrições, plano do dia.
 
@@ -69,7 +69,7 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 
 ## Decisões do dono
 
-1. **Publicar** cada ciclo (levar para a `main`). O ciclo 1 foi autorizado e publicado em 29/12/2026.
+1. **Publicar** cada ciclo (levar para a `main`). Os ciclos 1, 2 e 3 foram autorizados e publicados em 29/12/2026.
 2. **Perguntar sobre gravidez, rim, diabetes ou transtorno alimentar** para ajustar a meta. É dado sensível, que iria para a conta. Recomendação: por enquanto só um aviso fixo, sem guardar nada.
 3. **IA grava na hora conta fixa, parcelas e valores muito altos** (a regra atual só pede confirmação para planejamento). Recomendação: pedir confirmação nesses casos e em tudo que vier de arquivo anexado.
 4. **Plano do dia:** hábitos que não couberem ficam em "Depois". Recomendação: "Depois" aberto por padrão no começo.
