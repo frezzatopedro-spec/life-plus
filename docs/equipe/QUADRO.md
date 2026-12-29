@@ -2,13 +2,19 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 3 (começou em 29/12/2026)
+## Ciclo 3 (29/12/2026)
 
-- **Lote A:** importar arquivos (CSV, OFX, PDF) e IA que diz ter feito o que não fez.
-- **Lote B:** receitas de vídeos e aviso de alérgeno na hora de decidir.
-- **Lote C, a novidade:** plano do dia (regras em `pesquisa/2026-12-29-habitos.md`), com o conserto de adiar tarefa que repete. Começa quando o lote B terminar.
-- **Pedido do dono, feito:** modo escuro em Ajustes (registro 207), espera publicação.
-- Sem auditoria nem pesquisa nova: a fila já tem defeitos graves suficientes para o ciclo.
+Registro 207 a 212: modo escuro, botão voltar, importar arquivos, IA, receitas de vídeo e restrições, plano do dia.
+
+### O que ficou para o próximo
+
+| Prioridade | Item |
+|---|---|
+| P2 | Gasto avulso anotado à mão e já pago, com nome diferente do que o banco manda, conta duas vezes: levar o "Você já anotou?" para o Open Finance |
+| P2 | Lançamento já casado que muda de nome ou dia no banco entra de novo: guardar o id do banco num campo próprio do anotado (não em `ik`), com `normalize()` e `delEv` |
+| P2 | Tofu com 13 g de proteína por 100 g sem fonte (a TACO do app diz 6,6 g): com 8 g o cardápio vegano cai para perto de 75% da meta. Achar a fonte ou baixar o valor |
+| P2 | Conferir no original as medidas caseiras (IBGE) |
+| P3 | Concluir pela IA tarefa que repete não conta no resumo da semana; "carboidrato" quebra no quadro de nutrientes; estorno "-100,00 D" em arquivo de positivos; repetido que a pessoa renomeou não é oferecido |
 
 ## Ciclo 2 (29/12/2026): publicado na versão 2026.12.29-3
 
@@ -17,19 +23,6 @@ O dono confirmou em 29/12/2026 que o Open Finance está funcionando com bancos r
 Registro 205 e 206: Open Finance e saldo; valores que voltaram ao antigo; troca de pessoa com duas abas; gravação sem parar das chaves.
 
 **Limites que ficaram:** com PARTIAL_SUCCESS permanente e lista de investimentos vazia, o valor antigo continua no total (aviso só em Conferir; dá para zerar se `statusDetail.investments.isUpdated`); aparelho na versão anterior buscando no banco cria repetidos; apagado antes desta versão volta uma vez; desfazer junção automática vale só naquele aparelho; saldo à mão mudado em dois aparelhos sem internet vale um dos dois.
-
-**Fila da auditoria de IA, importação e receitas:**
-
-| Prioridade | Defeito |
-|---|---|
-| P1 | CSV: coluna D/C ignorada (gasto vira entrada); "R$ 1.000" vira 1; linhas somem sem aviso ("Totalpass", IOF, data mês/dia, acima de 3.000); extrato antigo troca o saldo novo |
-| P1 | IA diz "registrei" quando a ação falhou ou veio cortada |
-| P1 | Receita de vídeo troca o ingrediente (leite condensado vira leite), erra gramas, porções e preparo; editar pode gravar por cima de outra |
-| P1 | Adiar tarefa que repete muda a série para sempre |
-| P2 | Alérgeno sem aviso na revisão da receita e na resposta da IA |
-| P2 | A pessoa não sabe que saldos, renda, peso e idade vão junto na pergunta à IA |
-| P2 | IA mexe em item de nome parecido; proposta antiga vale para o dia errado; datas impossíveis aceitas; gasto à mão e importado conta duas vezes; fatura CSV com sinal trocado |
-| P3 | Link `javascript:` em receita restaurada; vídeos presos "na fila"; X da resposta apaga a conversa; rótulo da senha do PDF |
 
 ## Ciclo 1 (29/12/2026): publicado na versão 2026.12.29-2
 
@@ -42,7 +35,6 @@ Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; a
 | P2 | Sair na versão nova com aba da versão antiga aberta, e outra pessoa entrando: a aba antiga envia dados da primeira |
 | P2 | Dois aparelhos sem internet: renomear a conta num e gastar no outro duplica a conta; "Guardei" nos dois soma só um; pagar num e mudar o valor no outro perde a marca de pago. Caminho: id fixo por conta, meta e lançamento, e somar diferenças de saldo |
 | P2 | Mudar a data de uma compra depois de digitar o saldo pode descontar de novo |
-| P2 | Cardápio vegano com pouca proteína: faltam receitas |
 | P3 | Compra levada a mais de 70 dias sai da dívida do cartão sem explicação |
 | P3 | Meta perto de 5.000 kcal não fecha com o cardápio |
 | P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
@@ -55,7 +47,6 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 | Item | O que tira da cabeça da pessoa | Regra em | Esforço |
 |---|---|---|---|
 | Regra única de sugestão: valor, porquê, aceitar, mudar, travar; três recusas calam por 30 dias | Saber por que o app mudou algo | concorrentes | M |
-| "Para fazer hoje" vira plano do dia, com até 5 ações em ordem | Por onde começar | concorrentes | M |
 | "Pode gastar hoje", um número só no lugar de dois | Quanto dá para gastar | financas | M |
 | Contas de uma vez por ano (IPVA, IPTU, matrícula) | Quanto separar por mês | financas | M |
 | Treino perdido: fazer hoje ou remanejar | O que fazer depois de faltar | saude 4 | M |
@@ -69,7 +60,6 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 ## Suspeitas a verificar
 
 - Idade é número fixo e não aumenta com os anos (guardar o ano de nascimento).
-- `pAmt()` lê "R$ 1.000" como 1 em arquivos sem centavos.
 - Fator de atividade e "Outras atividades" podem contar o exercício duas vezes.
 - Conta fixa atrasada do mês anterior some para quem começou há pouco.
 - Em 31/12, "A receber" não mostra o salário de 01/01.
