@@ -4,9 +4,9 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 
 ## Ciclo 2 (começou em 29/12/2026)
 
-- **Programador, primeiro:** valores que voltaram ao antigo (saldo, meta, limite) à vista, com um toque para usar o da cópia; troca de pessoa com duas abas; texto do cartão de recuperar.
-- **Revisor:** áreas nunca auditadas: IA, importar extratos e Open Finance, receitas de vídeos.
-- **Pesquisador:** hábitos e produtividade, para o plano do dia (a novidade do ciclo).
+**Primeira entrega (registro 205 e 206):** Open Finance e saldo; valores que voltaram ao antigo; troca de pessoa com duas abas; gravação sem parar das chaves. Falta no ciclo: a fila de defeitos abaixo e o plano do dia (regras em `pesquisa/2026-12-29-habitos.md`).
+
+**Limites que ficaram:** com PARTIAL_SUCCESS permanente e lista de investimentos vazia, o valor antigo continua no total (aviso só em Conferir; dá para zerar se `statusDetail.investments.isUpdated`); aparelho na versão anterior buscando no banco cria repetidos; apagado antes desta versão volta uma vez; desfazer junção automática vale só naquele aparelho; saldo à mão mudado em dois aparelhos sem internet vale um dos dois.
 
 **Mudança de plano (relato do dono):** Open Finance e saldo errados passam à frente do plano do dia. Causas provadas: conta sem movimento recente não atualiza o saldo; duas contas do mesmo banco viram uma; resgate conta duas vezes; ausência de mais de 10 dias perde lançamentos; lançamento editado volta duplicado; dois aparelhos duplicam conta renomeada; um banco com erro derruba todos.
 
@@ -31,13 +31,10 @@ Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; a
 
 | Prioridade | Defeito |
 |---|---|
-| P2, primeiro da fila | Quem reabriu a versão antiga recupera registros, mas saldo, valor guardado em meta, água do dia, limite e peso do perfil ficam no valor velho. Mostrar "aqui R$ X, na cópia R$ Y" com botão para usar o da cópia, em Ajustes. A cópia continua no aparelho |
-| P2 | `troca()`: duas abas trocando de pessoa ao mesmo tempo, com sessão vencida, podem misturar o que não subiu. Travar com `navigator.locks` e reconferir `velha()` |
 | P2 | Sair na versão nova com aba da versão antiga aberta, e outra pessoa entrando: a aba antiga envia dados da primeira |
 | P2 | Dois aparelhos sem internet: renomear a conta num e gastar no outro duplica a conta; "Guardei" nos dois soma só um; pagar num e mudar o valor no outro perde a marca de pago. Caminho: id fixo por conta, meta e lançamento, e somar diferenças de saldo |
 | P2 | Mudar a data de uma compra depois de digitar o saldo pode descontar de novo |
 | P2 | Cardápio vegano com pouca proteína: faltam receitas |
-| P3 | O cartão de recuperar diz "podem ser de outra pessoa" mesmo quando são da própria, se a sessão tinha vencido |
 | P3 | Compra levada a mais de 70 dias sai da dívida do cartão sem explicação |
 | P3 | Meta perto de 5.000 kcal não fecha com o cardápio |
 | P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
