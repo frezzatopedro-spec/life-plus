@@ -9,7 +9,9 @@ const TELAS=[['inicio',{pg:'home'}],['menu',{pg:'home',menu:true}],...['dados','
  ['comida',{pg:'saude',tab:0}],['comida-meta',{pg:'saude',tab:0,edit:true}],...['sono','agua','peso','semana','ideias','rec','myf','mp','vr'].map(s=>['comida-'+s,{pg:'saude',tab:0,sub:s}]),['receita',{pg:'saude',tab:0,sub:'rec',rid:0}],['receita-passo',{pg:'saude',tab:0,sub:'rec',rid:0,rst:0}],
  ['treino',{pg:'saude',tab:1}],['treino-dia',{pg:'saude',tab:1,day:'Seg'}],['treino-montar',{pg:'saude',tab:1,tw:true}],...['lib','ativ','cal','rec','dicas'].map(s=>['treino-'+s,{pg:'saude',tab:1,sub:s}]),['exercicio',{pg:'saude',tab:1,sub:'lib',exn:'Supino reto'}],['exercicios-peito',{pg:'saude',tab:1,sub:'lib',lg:'peito'}],
  ['dinheiro',{pg:'fin',tab:0}],['fluxo',{pg:'fin',tab:2}],['extrato',{pg:'fin',tab:2,sub:'ext'}],['ativos',{pg:'fin',tab:3}],['planejar',{pg:'fin',tab:1}],...['cal','metas','gastos','proj','dicas'].map(s=>['planejar-'+s,{pg:'fin',tab:1,sub:s}]),
- ['projetos',{pg:'proj'}],['projeto',{pg:'proj',pj:0}],['projeto-novo',{pg:'proj',novo:true}],['tarefas',{pg:'proj',sub:'tarefas'}]];
+ ['projetos',{pg:'proj'}],['projeto',{pg:'proj',pj:0}],['projeto-novo',{pg:'proj',novo:true}],['tarefas',{pg:'proj',sub:'tarefas'}],
+ // no fim, porque mudam os dados: o terceiro item roda depois de abrir a tela
+ ['cardapio-cheio',{pg:'saude',tab:0,sub:'mp'},'S.mp={};planAuto()'],...[1,2,3,4].map(n=>['configurar-'+n,{pg:'home'},`S.setup=false;V.su=${n};render()`]),['configurar-treino',{pg:'home'},'S.goal.tr=6;V.su=2;render()'],['inicio-sem-corpo',{pg:'home'},'S.demo=false;render()']];
 const WIDS=['dia','agua','gasto','fin','tarefas','habitos','treino','comida','nota','foco'];
 
 function exame(){const r=[],de=document.documentElement;
@@ -20,13 +22,20 @@ function exame(){const r=[],de=document.documentElement;
  const v=e=>{const b=e.getBoundingClientRect();return b.width&&b.height&&(!e.checkVisibility||e.checkVisibility())};
  document.querySelectorAll('#app button,#app a[href]').forEach(e=>{if(v(e)&&!(e.innerText.trim()||e.getAttribute('aria-label')||e.title))r.push('botão sem nome: '+(e.getAttribute('onclick')||e.outerHTML).slice(0,60))});
  document.querySelectorAll('#app input:not([type=hidden]),#app select,#app textarea').forEach(e=>{if(v(e)&&!(e.getAttribute('aria-label')||e.labels&&e.labels.length||e.title||e.getAttribute('aria-labelledby')))r.push('campo sem rótulo: '+(e.id||e.outerHTML.slice(0,60)))});
+ // texto cortado: botão ou aba mais estreito que o próprio texto (a faixa de abas pode rolar, mas nada pode sair de vista nela) e seletor sem espaço para a opção escolhida
+ // fica de fora quem corta de propósito com reticências e quem só tem ícone
+ const nm=e=>(e.innerText||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,40);
+ document.querySelectorAll('#app button,#app a.btn').forEach(e=>{if(!v(e)||!e.innerText.trim())return;const c=getComputedStyle(e);if(c.textOverflow==='ellipsis'||[...e.querySelectorAll('*')].some(x=>getComputedStyle(x).textOverflow==='ellipsis'))return;if(e.scrollWidth>e.clientWidth+1)r.push('texto cortado no botão: '+nm(e)+' ('+e.scrollWidth+' em '+e.clientWidth+' px)')});
+ document.querySelectorAll('#app .seg').forEach(e=>{if(v(e)&&e.scrollWidth>e.clientWidth+1)r.push('abas cortadas: '+nm(e)+' ('+e.scrollWidth+' em '+e.clientWidth+' px)')});
+ // o seletor é comparado com uma cópia livre que só tem a opção escolhida: assim a seta também entra na conta
+ document.querySelectorAll('#app select').forEach(e=>{const o=e.selectedOptions[0];if(!v(e)||!o)return;const c=e.cloneNode(false);c.append(o.cloneNode(true));c.removeAttribute('id');c.style.cssText+=';position:absolute;visibility:hidden;width:max-content;min-width:0;max-width:none;flex:none';e.after(c);const w=c.offsetWidth,l=e.offsetWidth;c.remove();if(w>l+1)r.push('texto cortado no seletor: '+o.text.slice(0,40)+' ('+w+' em '+l+' px)')});
  return[...new Set(r)]}
 
 (async()=>{const sv=await servidor(),nav=await playwright().chromium.launch();let n=0,mal=0;if(fotos)fs.mkdirSync(fotos,{recursive:true});
  const CEN=rapido?[['demo',390,'light']]:[['demo',320,'light'],['demo',390,'dark'],['vazio',360,'light'],['pesado',320,'light'],['pesado',430,'dark']];
  for(const [dados,largura,tema] of CEN){const a=await abrir(nav,sv.url,{dados:dados==='pesado'?'demo':dados,largura,tema});if(dados==='pesado')await a.page.evaluate(pesado);
-  for(const [nome,rota] of TELAS){if(so&&!nome.includes(so))continue;n++;a.erros.length=0;let R;
-   try{await a.page.evaluate(r=>{NS=[];V.su=0;go(Object.assign({menu:false},r))},rota);await a.page.waitForTimeout(30);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
+  for(const [nome,rota,faz] of TELAS){if(so&&!nome.includes(so))continue;n++;a.erros.length=0;let R;
+   try{await a.page.evaluate(r=>{NS=[];V.su=0;go(Object.assign({menu:false},r))},rota);if(faz)await a.page.evaluate(faz);await a.page.waitForTimeout(30);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
    R.push(...a.erros);if(R.length){mal++;console.log(`✗ ${nome} [${dados} ${largura} ${tema}]\n   - `+R.join('\n   - '))}
    if(fotos)await a.page.screenshot({path:path.join(fotos,`${nome}-${dados}-${largura}-${tema}.png`),fullPage:true}).catch(()=>{})}
   await a.ctx.close()}
