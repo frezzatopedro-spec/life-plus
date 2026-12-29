@@ -11,7 +11,7 @@ const TELAS=[['inicio',{pg:'home'}],['menu',{pg:'home',menu:true}],...['dados','
  ['dinheiro',{pg:'fin',tab:0}],['fluxo',{pg:'fin',tab:2}],['extrato',{pg:'fin',tab:2,sub:'ext'}],['ativos',{pg:'fin',tab:3}],['planejar',{pg:'fin',tab:1}],...['cal','metas','gastos','proj','dicas'].map(s=>['planejar-'+s,{pg:'fin',tab:1,sub:s}]),
  ['projetos',{pg:'proj'}],['projeto',{pg:'proj',pj:0}],['projeto-novo',{pg:'proj',novo:true}],['tarefas',{pg:'proj',sub:'tarefas'}],
  // no fim, porque mudam os dados: o terceiro item roda depois de abrir a tela
- ['cardapio-cheio',{pg:'saude',tab:0,sub:'mp'},'S.mp={};planAuto()'],...[1,2,3,4].map(n=>['configurar-'+n,{pg:'home'},`S.setup=false;V.su=${n};render()`]),['configurar-treino',{pg:'home'},'S.goal.tr=6;V.su=2;render()'],['inicio-sem-corpo',{pg:'home'},'S.demo=false;render()']];
+ ['cardapio-cheio',{pg:'saude',tab:0,sub:'mp'},'S.mp={};planAuto()'],['nao-como',{pg:'saude',tab:0,sub:'mp',nc:true},"S.nc={vegano:1,leite:1,coentro:'Coentro','pimenta do reino':'Pimenta-do-reino'};render()"],['ideias-nao-como',{pg:'saude',tab:0,sub:'ideias'}],['receitas-nao-como',{pg:'saude',tab:0,sub:'rec'}],...[1,2,3,4].map(n=>['configurar-'+n,{pg:'home'},`S.setup=false;V.su=${n};render()`]),['configurar-treino',{pg:'home'},'S.goal.tr=6;V.su=2;render()'],['inicio-sem-corpo',{pg:'home'},'S.demo=false;render()']];
 const WIDS=['dia','agua','gasto','fin','tarefas','habitos','treino','comida','nota','foco'];
 
 function exame(){const r=[],de=document.documentElement;
