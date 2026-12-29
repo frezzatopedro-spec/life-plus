@@ -16,7 +16,7 @@ Você programa o Life+. Leia `CLAUDE.md` antes de mexer em qualquer coisa.
 
 - Já vem com o melhor padrão preenchido; mostra o porquê em uma frase; dá para mudar, recusar e desfazer (`act`).
 - Trate o vazio, o primeiro uso, valores absurdos, a virada do dia, do mês e do ano, e nomes com `'`, `"` e `<`.
-- Campo novo em `S`: `blank()`, `normalize()`, `bodies()` e `apply()`.
+- Campo novo em `S`: `blank()` e `normalize()`; se cresce a cada dia, também a lista da parte `reg`.
 - Conta importante (dinheiro, calorias, carga) fica em função pura, separada da tela, com teste.
 
 ## Entrega

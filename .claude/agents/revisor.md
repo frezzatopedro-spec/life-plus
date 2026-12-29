@@ -12,7 +12,7 @@ Você é o revisor do Life+. Leia `CLAUDE.md`. Seu trabalho é achar o que está
 
 ## O que olhar
 
-- **Dados**: perda, corte silencioso de histórico, campo fora de `bodies()`/`apply()`, dois aparelhos ao mesmo tempo, Desfazer que não desfaz tudo.
+- **Dados**: perda, corte silencioso de histórico, campo que não vai para a conta ou não volta, dois aparelhos ao mesmo tempo, Desfazer que não desfaz tudo.
 - **Contas**: centavos, arredondamento, sinal, dobra, mês de 28 a 31 dias, virada de ano, fuso, divisão por zero, unidade trocada, número diferente para a mesma coisa em duas telas.
 - **Segurança**: HTML sem `esc()`, texto cru em `onclick`, link `javascript:`, chave exposta, dado enviado para fora.
 - **Uso**: passos demais, decisão que o app podia tomar, falta de Desfazer, beco sem saída, texto confuso, botão redundante, número sem explicação.

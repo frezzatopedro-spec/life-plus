@@ -15,7 +15,8 @@ O Life+ **toma conta do pensar**: decide, calcula, lembra e propõe; a pessoa s�
 - `index.html`: o app inteiro (CSS, ícones, dados e JavaScript puro, sem compilação nem dependências). Muitas linhas são longas: procure com `grep -n` e corte com `cut -c`; não leia o arquivo todo.
 - `/* ===== nome ===== */` marca as seções (`grep -nE '^/\* =+' index.html`). No fim há um comentário `REGISTRO DE MELHORIAS` com tudo o que já foi feito e decidido: consulte antes de propor algo.
 - `S` são os dados salvos; `V` é o estado da tela; `go({...})` muda de tela; `render()` redesenha tudo; `act(fn,msg)` altera os dados com Desfazer; `save()` grava.
-- **Campo novo em `S` precisa entrar em quatro lugares**: `blank()`, `normalize()` (validação), `bodies()` e a lista de `apply()` (sincronização). Faltando um, o dado se perde em outro aparelho.
+- **Campo novo em `S`** entra em `blank()` e é validado em `normalize()`; a sincronização o leva sozinha na parte `core`. Se crescer com o tempo (um registro por dia), vai para a parte `reg` (veja `bodies()`), nunca para `core`.
+- **Sincronização**: `apply()` junta três versões (`junta3(base, minha, deles)`), nunca substitui. A base fica em `life-base`. A conta grava cada parte como texto em documentos `v4-…`, porque o Firestore recusa lista dentro de lista. Mudou algo aqui? Rode os testes "conta" de `logica.js`.
 - `sw.js` guarda o app para uso sem internet. `mov/` tem os vídeos dos exercícios (não renomear sem mudar o nome no app). `widgets/` tem ícones e manifestos dos widgets (`?w=ID`).
 
 ## Regras
