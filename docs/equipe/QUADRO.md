@@ -14,6 +14,9 @@ Registro 207 a 212: modo escuro, botão voltar, importar arquivos, IA, receitas 
 | P2 | Lançamento já casado que muda de nome ou dia no banco entra de novo: guardar o id do banco num campo próprio do anotado (não em `ik`), com `normalize()` e `delEv` |
 | P2 | Tofu com 13 g de proteína por 100 g sem fonte (a TACO do app diz 6,6 g): com 8 g o cardápio vegano cai para perto de 75% da meta. Achar a fonte ou baixar o valor |
 | P2 | Conferir no original as medidas caseiras (IBGE) |
+| P2 | Adiar tarefa que repete enquanto o outro aparelho está na versão anterior desloca a série um dia: a gravação da antiga apaga `sd` |
+| P2 | Adiar num aparelho sem internet e concluir no outro deixa a tarefa duas vezes (já era assim) |
+| P3 | Plano do dia ocupa quase duas telas em 320 px: avaliar "Depois" fechado, dois botões no pé em vez de quatro, e tirar motivos óbvios. O contador não inclui a vaga do momento |
 | P3 | Concluir pela IA tarefa que repete não conta no resumo da semana; "carboidrato" quebra no quadro de nutrientes; estorno "-100,00 D" em arquivo de positivos; repetido que a pessoa renomeou não é oferecido |
 
 ## Ciclo 2 (29/12/2026): publicado na versão 2026.12.29-3
