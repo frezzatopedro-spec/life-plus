@@ -4,8 +4,9 @@ import {reach,flatHand,grip,mix} from './lib.js';
 const up=V(0,1,0);
 export const GEN={};export const missing=new Set();
 const N=await(await fetch('/src/names.json')).json();for(const n in N)missing.add(n);
+export const idOf=n=>N[n].id;
 export const errs=[];export function D(name,...parts){try{D0(name,...parts)}catch(e){errs.push(String(e.message))}}
-function D0(name,...parts){const m=N[name];if(!m)throw Error('nome '+name);if(!missing.has(name))throw Error('repetido '+name);missing.delete(name);const s=Object.assign({},...parts.map(x=>typeof x=='function'?x():x));if(!s.pri){s.pri=m.pri;s.sec=m.sec}const o=make(s);o.name=m.id;o.pt=name;GEN[m.id]=o}
+function D0(name,...parts){const m=N[name];if(!m)throw Error('nome '+name);if(!missing.has(name))throw Error('repetido '+name);missing.delete(name);const s=Object.assign({id:m.id},...parts.map(x=>typeof x=="function"?x():x));if(!s.pri){s.pri=m.pri;s.sec=m.sec}const o=make(s);o.name=m.id;o.pt=name;GEN[m.id]=o}
 // variação de um exercício original
 export function W(name,orig,ch={}){try{W0(name,orig,ch)}catch(e){errs.push(String(e.message))}}
 function W0(name,orig,ch){if(!orig)throw Error('sem original '+name);const m=N[name];if(!m)throw Error('nome '+name);if(!missing.has(name))throw Error('repetido '+name);missing.delete(name);GEN[m.id]={...orig,...ch,name:m.id,pt:name,primary:ch.primary||m.pri,secondary:ch.secondary||m.sec}}
@@ -40,18 +41,19 @@ export const princ=(l=48,o={})=>({body:{y:.80,z:0,lean:l,spine:-2,neck:-5,headq:
 export const prone=(y=.72,o={})=>({body:{y:y+.10,z:-.05,lean:90,spine:-3,neck:-8,headq:-14,scap:4,shrug:-4,...o},legs:{ang:[-88,-90],out:.07,pl:35},pads:[{...benchY(y,.02,1.36)}],az:58,el:14});
 export const pronef=(o={})=>({body:{y:.115,z:0,lean:90,spine:-2,neck:-6,headq:-10,scap:4,shrug:-2,...o},legs:{ang:[-90,-90],out:.08,pl:42},mat:1,floor:.012,az:58,el:16});
 export const kneel=(o={})=>({body:{y:.500,z:0,lean:0,spine:-2,neck:2,scap:6,shrug:-4,...o},legs:{ang:[0,-90],out:.10,out2:.02,pl:42},mat:1,floor:.012,az:48,el:8});
-export const hkneel=(o={})=>({body:{y:.515,z:0,lean:2,spine:-2,neck:2,scap:6,shrug:-4,...o},legL:{foot:[.11,.012,.43],yaw:5,pole:[.1,1,.5]},legR:{ang:[-4,-90],out:.05,pl:0,},mat:1,floor:.012,az:48,el:8});
+export const hkneel=(o={})=>({body:{y:.515,z:0,lean:2,spine:-2,neck:2,scap:6,shrug:-4,...o},legL:{foot:[.11,.012,.43],yaw:5,pole:[.1,1,.5]},legR:{ang:[-4,-90],out:.05,pl:42},mat:1,floor:.012,az:48,el:8});
 export const four=(o={})=>({body:{y:.500,z:-.22,lean:86,spine:0,neck:-6,headq:-12,scap:-6,shrug:0,...o},legs:{ang:[4,-90],out:.06,out2:.01,pl:42},arm:{flat:[.17,.014,.27],pole:[.6,0,-1]},mat:1,floor:.012,az:62,el:12});
 export const longsit=(o={})=>({body:{y:.105,z:0,lean:-4,spine:4,neck:3,scap:4,shrug:-3,...o},legs:{ang:[91,92],out:.10,out2:.05,pl:0},mat:1,floor:.012,az:52,el:12});
 // deitado de lado (L para cima, peito para o lado -x)
-export const side=(o={})=>({body:{y:.135,z:0,lean:-90,spin:-90,spine:0,neck:0,scap:0,shrug:-2,...o},mat:1,floor:.012,az:-52,el:16,
-  legL:{ang:[4,0],b:1,out:-.02,pl:35},legR:{ang:[4,0],b:1,out:.03,pl:35},armL:{on:[.13,1.02,.13],dir:[-.2,-1,.1],palm:[-.6,0,-1],pole:[1,-.1,-.3]},armR:{T:1,u:S(165,.1),f:S(178,-.05),open:1,palm:[-1,0,0]}});
+export const side=(o={})=>({body:{y:.178,z:0,lean:-85,spin:-90,spine:0,neck:0,scap:0,shrug:-2,...o},mat:1,floor:.012,az:-52,el:16,
+  legL:{ang:[4,0],b:1,out:.06,pl:35},legR:{ang:[4,0],b:1,out:-.055,pl:35},armL:{on:[.13,1.02,.13],dir:[-.2,-1,.1],palm:[-.6,0,-1],pole:[1,-.1,-.3]},armR:{T:1,u:S(165,.1),f:S(178,-.05),open:1,palm:[-1,0,0]}});
 // apoio (flexão): linha do corpo gira na ponta dos pés
 export function pushup(o={}){const a0=o.top??18.6,a1=o.bot??5.5,hy=o.hy??0,fy=o.fy??0,G=o.G??.012,hx=o.x??.285,hz=o.hz??.46;const kn=o.knees;
   return{floor:G,mat:o.nomat?0:1,az:o.az??50,el:9,place(b,p,q,i){const L=b.leg.L,pp=o.pf?o.pf(p,q):p,ang=lerp(a0,a1,pp)+(o.da?ev(o.da,p,q):0),lean=90-ang,Q=rot(X,lean),root=b.R('root');let hip,ank;
       if(kn){const K=V(0,G+.055+fy,-.52);hip=K.clone().add(V(0,L.a,0).applyQuaternion(Q))}else{const ball=V(0,G+.035+fy,-.86);const fl=.118;ank=ball.clone().add(V(0,Math.cos(ang*.35*R)*fl,-Math.sin((ang*.35+8)*R)*fl));hip=ank.clone().add(V(0,(L.a+L.b)*.9975,0).applyQuaternion(Q))}
       const of=L.H.clone().sub(root);of.x=0;of.applyQuaternion(Q);b.torso({pos:hip.clone().sub(of).add(V(...(o.dp?ev(o.dp,p,q):[0,0,0]))),lean,spine:1,neck:0,headq:-4,scap:lerp(-10,10,pp),shrug:0,armLift:lerp(4,-4,pp),...(o.t?Object.fromEntries(Object.entries(o.t).map(([a,v])=>[a,ev(v,p,q)])):{})});
-      for(const s of SIDES){const g=sg(s);if(o['skip'+s])continue;if(kn){legTo(b,s,V(g*.09,G+.14+.0*p,-.86),V(0,-1,.3),30)}else{b.solveLeg(s,V(g*(o.fx??.09),ank.y,ank.z),rot(X,84),V(0,-1,.2).normalize());b.toes(s,rot(X,-80))}}},
+      if(o.str){const w=ev(o.str,p,q);if(w>0)for(let n=0;n<6;n++){const h=o.hand||[hx,G+.004+hy,hz],r=flatHand(b,'L',V(...h),n3(...(o.dir||[-.03,0,1])),V(0,-1,0),n3(...(o.pole||[.75,.15,-.75])));const d=-(r.short+.0022)*w;for(const t of b.p)t.y+=d}}
+      for(const s of SIDES){const g=sg(s);if(o['skip'+s])continue;if(kn){legTo(b,s,V(g*.09,G+.055+fy+L.b*.40,-.52-L.b*.9165),V(0,-1,.3),30)}else{b.solveLeg(s,V(g*(o.fx??.09),ank.y,ank.z),rot(X,84),V(0,-1,.2).normalize());b.toes(s,rot(X,-80))}}},
     arm:{flat:o.hand||[hx,G+.004+hy,hz],dir:o.dir||[-.03,0,1],palm:[0,-1,0],pole:o.pole||[.75,.15,-.75]}}}
 // barra fixa: braços esticados embaixo; em cima, queixo/peito na barra
 export function hang(o={}){const y=o.y??2.25,x=o.x??.33,top=o.top??.055,tz=o.tz??-.165,ln=o.lean||[-5,-24],palm=o.palm||[0,0,1],pole=o.pole||[.65,-.8,.05],ax=o.ax||[1,0,0];
@@ -86,8 +88,9 @@ export {gear,k,kt,S,F,H,V,X,Y,Z,R,rod,box,M,rot,tower,post,BR,THREE,lerp,clamp,s
 // ---------- complementos ----------
 export {O} from './orig2.js';
 export const U=(a,o)=>({arm:undefined,armL:a.arm||a,armR:o||hips,only:'L'});
-export const thigh={u:S(16,.24),f:S(58,-.05),open:1,palm:[0,-1,0]};
-export const lapHand={u:S(6,.2),f:S(80,-.35),open:1,palm:[0,-1,0]};
+export const knee=(t=.88,o={})=>({onthigh:t,...o}); // mão livre apoiada na coxa, perto do joelho
+export const thigh=knee(.72);
+export const lapHand=knee(.62);
 // banco Scott: braços apoiados na rampa
 export const scott=(a=44,o={})=>{const u=V(0,-Math.cos(a*R),Math.sin(a*R)),n=V(0,Math.sin(a*R),Math.cos(a*R)),y=o.y??.545,sh=V(0,y+.450,.150+(o.z||0));return{body:{y,z:0,lean:16,spine:-2,neck:-2,headq:4,scap:12,shrug:0},legs:o.st?F0:SF,pads:[...(o.st?[]:[SEAT]),{o:sh.clone().addScaledVector(u,.215).addScaledVector(n,-.062),u,n,len:.34,w:.60,legs:[.02]}],az:52,el:9}};
 export const scurl=(a=44,g='sup',o={})=>({arm:{u:S(a,o.o??.02),f:S(k(o.f0??(a+8),o.f1??(a+112)),0),g}});
@@ -105,7 +108,7 @@ export const lap=()=>({dyn:{make:()=>({p:plateM(.17,.05)}),upd:(d,b)=>{const c=j
 export const blast=()=>at('spine02',[0,1.17,.17],()=>{const g=new THREE.Group();g.add(box(.46,.11,.02,M.frame,0,0,0),rod(V(-.2,.05,0),V(-.08,.30,-.10),.007,M.cable),rod(V(.2,.05,0),V(.08,.30,-.10),.007,M.cable));return g});
 export const both=(...l)=>({dyn:{make:()=>Object.fromEntries(l.map((x,i)=>['k'+i,Object.values(x.dyn.make())]).flatMap(([a,v],i)=>[[a,v]])),upd:(d,...z)=>l.forEach((x,i)=>{const ks=Object.keys(x.dyn.mk0??={...x.dyn.make()}),o={};ks.forEach((q,n)=>o[q]=d['k'+i][n]);x.dyn.upd(o,...z)})}});
 // mergulho: mãos fixas, corpo desce
-export function dipp(o={}){const y=o.y??1.15,x=o.x??.28;return{floor:null,...(o.nobar?{}:{dipb:{y,x}}),az:o.az??40,el:5,place(b,p,q){const A=b.arm.L,r=(A.a+A.b)*.985+A.grip.clone().sub(A.W).dot(A.hd),l=lerp(o.l0??4,o.l1??18,p),T={spine:0,neck:-2,headq:-6,shrug:lerp(-6,6,p),scap:lerp(4,-14,p)};body(b,V(),l,T);const S0=reach(b,'L',V(0,-1,.05));body(b,V(0,lerp(y+r*.985-S0.y,y+(o.d??.27)-S0.y,p),lerp(-S0.z+.01,(o.z1??.17)-S0.z,p)),l,T)},
+export function dipp(o={}){const y=o.y??1.15,x=o.x??.28;return{floor:null,...(o.nobar?{}:{dipb:{y,x}}),az:o.az??40,el:5,place(b,p,q){const A=b.arm.L,r=(A.a+A.b)*.985+A.grip.clone().sub(A.W).dot(A.hd),l=lerp(o.l0??4,o.l1??18,p),T={spine:0,neck:-2,headq:-6,shrug:lerp(-6,6,p),scap:lerp(4,-14,p)};body(b,V(),l,T);const S0=reach(b,'L',V(0,-1,.05));body(b,V(0,lerp(y+r*.985-S0.y,y+(o.d??.30)-S0.y,p),lerp(-S0.z+.01,(o.z1??.17)-S0.z,p)),l,T)},
   arm:{at:[x,y,0],ax:o.ax||[0,0,1],palm:o.palm||[-.25,-1,0],pole:o.pole||[.25,.1,-1]},legs:o.legs||{ang:[4,-70],out:.03,pl:35}}}
 // tríceps no banco: mãos na beirada de trás
 export const bdip=(o={})=>({body:{y:k(o.y0??.45,o.y1??.24),z:k(.17,.20),lean:k(0,4),spine:-2,neck:0,headq:-2,shrug:k(-6,8),scap:k(0,-16)},pads:[across(.43,-.16,1.1,.32),...(o.pads||[])],arm:{flat:[.24,.434,-.03],dir:[.12,0,1],palm:[0,-1,0],pole:[.12,.2,-1]},legs:o.legs||{foot:[.10,0,.90],yaw:4,pitch:-32,toe:0,pole:[0,1,.2]},az:o.az??58,el:9});
@@ -142,7 +145,7 @@ export const inv=(o={})=>({body:{y:o.y??1.035,z:o.z??0,lean:o.lean??180,spine:-3
 export const planche=(o={})=>({body:{y:o.y??.52,z:o.z??-.10,lean:o.lean??88,spine:1,neck:-8,headq:-12,shrug:-2,scap:-12},legs:o.legs||{ang:[-91,-91],out:.05,pl:45},arm:{flat:[.22,.014,o.hz??.13],dir:[.5,0,1],pole:[.6,.1,-.6]},mat:1,floor:.012,az:62,el:9,up:1.6,hold:.8});
 export const pike=(o={})=>({body:{y:k(.86,.76),z:k(-.30,-.24),lean:k(126,140),spine:0,neck:-4,headq:k(0,-6),scap:0,shrug:k(-10,-4),...(o.body||{})},legs:o.legs||{ball:[.10,-.82],pitch:44},arm:{flat:[.27,.014,.42],dir:[-.05,0,1],pole:[.9,.15,-.4]},mat:1,floor:.012,az:62,el:9});
 // pendurado livre: ombro posicionado em relação à barra. l=inclinação, sy/sz = ombro relativo às mãos
-export function gym(o={}){const y=o.y??2.25,x=o.x??.24;return{pub:o.nobar||o.rings?0:y,floor:null,az:o.az??62,el:3,place(b,p,q){const e=v=>ev(v,p,q),l=e(o.l),T={};for(const n of['spine','upper','neck','headq','shrug','scap','twist','side','spin'])T[n]=e((o.t||{})[n])??0;body(b,V(),l,T);const s=jp(b,'upperarm01.L').add(jp(b,'upperarm01.R')).multiplyScalar(.5);body(b,V(e(o.sx)??0,y+e(o.sy)-s.y,e(o.sz)-s.z),l,T)},
+export function gym(o={}){const y=o.y??2.25,x=o.x??.24;return{pub:o.nobar||o.rings?0:y,floor:null,az:o.az??62,el:3,place(b,p,q){const e=v=>ev(v,p,q),l=e(o.l),T={};for(const n of['spine','upper','neck','headq','shrug','scap','twist','side','spin'])T[n]=e((o.t||{})[n])??0;body(b,V(),l,T);const s=jp(b,'upperarm01.L').add(jp(b,'upperarm01.R')).multiplyScalar(.5);body(b,V(e(o.sx)??0,y+e(o.sy)-s.y,e(o.sz)-s.z),l,T);if(o.str){const w=e(o.str);for(let n=0;n<6&&w>0;n++){const r=grip(b,'L',V(x,y,0),n3(...(o.ax||[1,0,0])),V(...(o.palm||[0,0,1])),n3(...(o.pole||[.6,-.6,-.4]))),d=r.sh.clone().sub(V(x,y,0)).setX(0).normalize().multiplyScalar(-(r.short+.0022)*w);for(const t of b.p)t.add(d)}}},
   arm:{at:[x,y,0],ax:o.ax||[1,0,0],palm:o.palm||[0,0,1],pole:o.pole||[.6,-.6,-.4]},legs:o.legs||{ang:[2,-2],out:.03,pl:35},...(o.rings?{imp:'hnd',bnd:[['L',[x,y+1.0,0,1]],['R',[-x,y+1.0,0,1]]]}:{})}}
 // puxada sentada
 export const pd=(o={})=>({body:{y:.555,z:0,lean:o.lean??k(-6,-16),spine:k(0,-4),neck:8,headq:8,shrug:k(8,-6),scap:k(0,14),...(o.body||{})},legs:{foot:[.20,0,.36],yaw:10,pole:[.15,1,.5]},pads:[{o:V(0,.465,.06),u:Z,n:up,len:.42,w:.34,legs:[0]}],ex:()=>[rod(V(-.26,.70,.26),V(.26,.70,.26),.055,M.pad),rod(V(0,.70,.26),V(0,.70,.80),.022,M.frame)],az:o.az??148,el:6});
@@ -176,7 +179,7 @@ export const front=(w=.24)=>{const a={bone:'spine01',bat:[w,1.505,.125],palm:[0,
 export const sq=(o={})=>({body:{sk:k([3,6],o.sk||[33,120]),lean:k(o.l0??2,o.l??34),spine:-4,neck:k(0,-4),headq:k(0,-4),scap:4,shrug:-3,...(o.b||{})},legs:{foot:[o.x??.17,0,-.03],yaw:o.yaw??15,...(o.x>.25?{pole:[1,.02,1]}:{})},az:o.az??50,el:8});
 export const lung=(o={})=>{const d=o.d??1,F=k([.115,0,.0],[.115,0,.44*d]);return o.rev?{body:{y:k(.963,.60),z:k(-.003,-.42),lean:k(0,8),spine:-3,neck:0,scap:4,shrug:-3,...(o.b||{})},legL:{foot:[.115,0,.0],yaw:4},legR:{ball:k([.115,.10],[o.cx??.115,-.90]),pitch:k(2,48),yaw:4,pole:[.03,-.2,1]},az:52,el:7}:{body:{y:k(.963,.60),z:k(-.003,.02),lean:k(0,o.l??6),spine:-3,neck:0,scap:4,shrug:-3,...(o.b||{})},legL:{foot:F,yaw:4},legR:{ball:k([.115,.10],[.115,-.46]),pitch:k(2,46),yaw:4,pole:[.03,-.2,1]},az:52,el:7}};
 export const spsq=(o={})=>({body:{y:k(.90,.58),z:0,lean:o.l??5,spine:-3,neck:0,scap:4,shrug:-3,...(o.b||{})},legL:{foot:[.115,o.h??0,.38],yaw:4},legR:{ball:[.115,-.44],pitch:k(34,52),yaw:4,pole:[.03,-.2,1]},az:52,el:7});
-export const bulg=(o={})=>({body:{y:k(.90,.58),z:k(-.05,-.08),lean:k(8,o.l??18),spine:-3,neck:-2,scap:4,shrug:-3,...(o.b||{})},legL:{foot:[.115,0,.24],yaw:4},legR:{foot:[.12,(o.h??.43)+.04,-.64],yaw:0,pitch:86,pole:[.05,-1,.35]},pads:o.nop?[]:[across(o.h??.43,-.68,.9,.32)],az:52,el:7});
+export const bulg=(o={})=>({body:{y:k(.90,.535),z:k(-.05,-.10),lean:k(8,o.l??18),spine:-3,neck:-2,scap:4,shrug:-3,...(o.b||{})},legL:{foot:[.115,0,.24],yaw:4},legR:{foot:[.12,(o.h??.43)+.04,-.64],yaw:0,pitch:86,pole:[.05,-1,.35]},pads:o.nop?[]:[across(o.h??.43,-.68,.9,.32)],az:52,el:7});
 export const dbs={arm:{u:S(3,.14),f:S(7,.08),g:'neu'},imp:'db'};
 export const fwdArms={arm:{u:S(k(10,88),.06),f:S(k(16,92),-.04),open:1}};
 // panturrilha
@@ -190,3 +193,12 @@ export const cyc=(o={})=>{const G=o.g||RUN,sw=o.sw??1,el=o.el2??88;const ar=s=>(
   return{loop:o.loop??.72,body:{y:p=>(o.y??.93)+(o.bob??.03)*Math.cos(p*12.566+(o.ph??1)),z:0,lean:o.lean??8,spine:-1,neck:0,headq:-2,scap:4,shrug:-4,twist:p=>(o.tw??7)*Math.cos(p*6.283)},legL:{ang:p=>ev(G,p),out:.02,pl:p=>ev(o.pl||k(-4,2,26,30,6,-6),p)},legR:{ang:p=>ev(G,p+.5),out:.02,pl:p=>ev(o.pl||k(-4,2,26,30,6,-6),p+.5)},armL:ar(0),armR:ar(.5),floor:null,az:o.az??62,el:6}};
 export {WALK,RUN};
 export const treadmill=(inc=0)=>{const g=new THREE.Group(),a=box(.62,.10,1.55,M.frame,0,.0,0),b=box(.50,.02,1.45,M.rub,0,.055,0);g.add(a,b);g.rotation.x=-inc*R;g.position.y=.07+inc*.013;const h=[-.33,.33].flatMap(x=>[rod(V(x,.08,.62),V(x,1.15,.80),.022,M.frame),rod(V(x,1.02,.76),V(x,.98,.36),.016,M.steel)]);return[g,...h,box(.70,.26,.05,M.frame,0,1.22,.82)]};
+
+// redefinição de um exercício (ajustes finais)
+export function RE(name,...p){missing.add(name);D(name,...p)}
+// fita (toalha ou elástico) passando por vários pontos: pedaços chatos entre pontos. pts(b,p,mãos) -> [ponto, direção da largura]
+const CLOTH=M.pad.clone();CLOTH.color?.set('#6d757d');
+export const tape=(n,pts,o={})=>({dyn:{make:()=>({s:Array.from({length:n-1},()=>{const m=new THREE.Mesh(new THREE.BoxGeometry(o.w??.05,1,o.t??.008),o.cloth?CLOTH:M.band);m.castShadow=m.receiveShadow=true;return m})}),upd:(d,b,p,h)=>{const P=pts(b,p,h);d.s.forEach((m,i)=>{const[a,wa]=P[i],[c,wc]=P[i+1],y=c.clone().sub(a),L=y.length();y.normalize();const x=wa.clone().add(wc);x.addScaledVector(y,-x.dot(y)).normalize();m.position.copy(a).lerp(c,.5);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,x.clone().cross(y)));m.scale.set(1,L+(o.ov??.006),1)})}}});
+
+// substitui um exercício original (pelo nome do arquivo) por um feito com as posturas daqui
+export const OVR={};export const SUB=(slug,...p)=>{const s=Object.assign({id:slug},...p.map(x=>typeof x=='function'?x():x));s.pri=[];s.sec=[];const o=make(s);o.name=slug;OVR[slug]=o};

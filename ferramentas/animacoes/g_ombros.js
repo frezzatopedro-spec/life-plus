@@ -98,7 +98,7 @@ D('Elevação frontal com dois cabos',st(),fr(),{imp:'hnd',cab:[['L',[.26,.12,-.
 D('Elevação frontal unilateral de costas para a polia',L.split(),U(fr({a0:-12})),{imp:'hnd',cab:[['L',[.24,.12,-.85]]],az:66});
 D('Elevação frontal com elástico',st(),fr(),{imp:'hnd',bnd:[['L',b=>L.jp(b,'foot.L')],['R',b=>L.jp(b,'foot.R')]]});
 D('Elevação frontal com pullover deitado',fl(),{arm:{u:S(k(92,256),.08),f:S(k(94,264),0),g:'pro'}},bar,{w:.22,up:2});
-D('Elevação frontal no banco inclinado',L.inc(-50),fr({a0:8,a1:128}),db);
+D('Elevação frontal no banco inclinado',L.inc(-50),fr({a0:8,a1:98}),db);
 D('Elevação frontal-lateral com elástico',st(),{arm:{u:kt([0,.5,1],[.1,-1,.15],[.05,0,1],[1,.0,.12]),f:kt([0,.5,1],[.05,-1,.2],[-.02,0,1],[1,0,.2]),g:'down'}},{imp:'hnd',bnd:[['L',b=>L.jp(b,'foot.L')],['R',b=>L.jp(b,'foot.R')]],up:1.8,az:28});
 D('Elevação lateral e frontal',st(),{arm:{u:kt([0,.5,1],[.18,-1,.05],[1,0,.1],[.05,0,1]),f:kt([0,.5,1],[.12,-1,.1],[1,0,.15],[-.02,0,1]),g:'down'}},db,{up:1.8,az:28});
 D('Elevação lateral na máquina',L.sit(),{arm:{u:F(k(10,88),.03),f:H(0,0),g:'neu'}},{az:28,lev:{pv:[.30,1.02,-.32],z1:.2}},{arm:{u:F(k(10,88),.03),f:k([0,.02,1],[0,.02,1]),g:'neu'}});

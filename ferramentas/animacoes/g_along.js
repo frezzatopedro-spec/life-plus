@@ -2,7 +2,7 @@ import * as L from './lib2.js';const {D,W,O,k,kt,S,F,H,V,U,alt,hips,rest,thigh,c
 const st=L.stand,s0={hold:1.0,up:1.5,rest:.4},op=(u,f,palm)=>({arm:{u,f,open:1,...(palm?{palm}:{})}});
 const wall=(z=.62,w=1.1)=>({ex:()=>[L.box(w,1.8,.05,L.M.frame,0,.9,z+.03)]});
 const ls=L.longsit,fl=L.floor;
-D('Alongamento de posterior sentado',ls({lean:k(2,44),spine:k(4,34),neck:k(2,10)}),op(S(k(74,74),.05),S(k(80,84),0),[0,-1,0]),s0);
+D('Alongamento de posterior sentado',ls({lean:k(2,58),spine:k(2,16),neck:k(2,6)}),op(S(k(74,74),.05),S(k(80,84),0),[0,-1,0]),s0);
 D('Alongamento de lombar sentado',L.sit({lean:k(4,64),spine:k(2,40),neck:k(0,14)}),op(S(k(20,26),.10),S(k(60,20),0)),s0,{legs:{foot:[.24,0,.38],yaw:14,pole:[.4,1,.5]},az:60});
 D('Alongamento de peitoral e ombro com bastão',st({lean:0}),{arm:{u:S(k(4,-52),.36),f:S(k(8,-48),.30),g:'pro'},imp:'rod',az:125},s0);
 const wc=(o={})=>[{body:{y:k(.94,.90),z:k(-.18,-.06),lean:k(6,18),spine:-1,neck:0,scap:0,shrug:-3},legL:{foot:[.11,0,.10],yaw:2},legR:{foot:[.11,0,-.50],yaw:2},arm:{flat:[.20,1.28,.45],dir:[-.05,1,0],palm:[0,0,1],pole:[.5,-1,-.2]},az:68,el:6},wall(.45),s0,o];
@@ -18,7 +18,7 @@ D('Abraço na bola suíça',{body:{y:k(.40,.36),z:k(-.30,-.26),lean:k(50,66),spi
 D('Abraço nos joelhos',fl(),{body:{y:k(.103,.112),z:0,lean:k(-90,-96),spine:k(0,10),neck:4,headq:4,scap:-6,shrug:-2},legs:{ang:k([150,60],[196,58]),out:.05,pl:15},arm:{u:S(k(112,112),.16),f:S(k(66,96),-.42),open:1,palm:[0,-1,-.4]}},s0);
 const bfly=()=>({body:{y:.105,z:0,lean:k(0,24),spine:k(2,16),neck:2,scap:0,shrug:-3},legs:{foot:[.035,.02,.36],yaw:75,pole:k([1.5,.9,.1],[1.8,.35,.1])},mat:1,floor:.012,az:28,el:14});
 D('Alongamento borboleta (adutores)',bfly(),op(S(k(40,44),.12),S(k(38,34),-.18)),s0);
-D('Alongamento sentado com pernas abertas',ls({lean:k(0,46),spine:k(2,26)}),{legs:{ang:[91,92],out:.85,out2:.85,pl:0},az:35,el:14},op(S(k(60,66),.05),S(k(66,76),0),[0,-1,0]),s0);
+D('Alongamento sentado com pernas abertas',ls({lean:k(0,54),spine:k(2,14)}),{legs:{ang:[91,92],out:.85,out2:.85,pl:0},az:35,el:14},op(S(k(60,66),.05),S(k(66,76),0),[0,-1,0]),s0);
 D('Alongamento sapo com balanço',{body:{y:k(.40,.33),z:k(.02,-.26),lean:k(80,82),spine:0,neck:-6,headq:-6,scap:-2,shrug:-2},legs:p=>({ang:[L.lerp(8,48,p),-90],out:.95,out2:.25,pl:20}),arm:{flat:[.18,.03,.62],dir:[-.05,0,1],pole:[.1,-1,-.2]},mat:1,floor:.012,az:40,el:14},s0);
 D('Alongamento completo (worlds greatest)',{body:{y:k(.46,.44),z:-.02,lean:k(62,66),twist:k(0,52),spine:0,neck:0,scap:0,shrug:0},legL:{foot:[.13,.0,.42],yaw:4,pole:[.3,.8,.6]},legR:{ball:[.11,-.86],pitch:66,pole:[.03,-.3,1]},armR:{flat:[.12,.014,.40],dir:[0,0,1],pole:[.6,.1,-.6]},armL:{u:k([.2,-1,.2],[.35,1,.05]),f:k([0,-1,.2],[.2,1,.05]),open:1},mat:1,floor:.012,az:-48,el:9},s0,{body:{y:k(.46,.44),z:-.02,lean:k(62,66),twist:k(0,56),spine:0,neck:0,scap:0,shrug:0},az:48});
 D('Alongamento cruz de ferro',fl(),{body:{y:.10,z:0,lean:-90,spin:k(0,48),twist:k(0,-48),spine:0,neck:4,headq:4,scap:4,shrug:0},legR:{ang:[91,90],out:.03,pl:20},legL:{ang:k([92,90],[164,160]),out:k(.03,-1.0),out2:k(.03,-1.0),pl:0},arm:{u:[1,-.04,0],f:[1,-.03,0],open:1,palm:[0,-1,0]},az:35,el:20},s0);
@@ -57,7 +57,7 @@ D('Alongamento de lombar na bola suíça',{body:{y:.50,z:k(-.05,-.02),lean:k(94,
 D('Alongamento de ombro',st({twist:k(0,4)}),{armL:{u:k([-.35,-.15,1],[-.75,-.05,.75]),f:k([-1,-.05,.45],[-1,0,.1]),open:1,palm:[0,0,-1]},armR:{u:k([.35,-.6,.75],[.40,-.45,.85]),f:k([-.85,.75,.35],[-.95,.65,.1]),open:1,palm:[0,0,-1]},az:25},s0);
 const rp=(pl,o={})=>[ls({lean:k(-4,-8)}),{legL:{ang:[91,91],out:.05,out2:.05,pl},legR:{foot:[.14,.012,.44],yaw:6,pole:[.1,1,.3]},legs:0,arm:{u:S(k(64,34),.10),f:S(k(70,78),-.06),g:'neu'},bnd:[['L',b=>L.jp(b,'toe2-1.L')],['R',b=>L.jp(b,'toe2-1.L')]],az:58},s0,o];
 D('Alongamento de panturrilha com corda',...rp(k(20,-22)));
-D('Alongamento de panturrilha sentado',ls({lean:k(4,40),spine:k(2,28)}),{legs:{ang:[91,91],out:.05,out2:.05,pl:k(20,-22)},arm:{u:S(k(66,76),.04),f:S(k(76,86),0),open:1,palm:[0,-.3,-1]}},s0);
+D('Alongamento de panturrilha sentado',ls({lean:k(4,54),spine:k(2,14)}),{legs:{ang:[91,91],out:.05,out2:.05,pl:k(20,-22)},arm:{u:S(k(66,76),.04),f:S(k(76,86),0),open:1,palm:[0,-.3,-1]}},s0);
 D('Alongamento do tibial posterior com corda',...rp(k(10,-20),{az:30,legL:{ang:[91,91],out:.05,out2:k(.05,.12),pl:k(10,-20)},armR:{u:S(k(50,40),-.05),f:S(k(66,76),.1),g:'neu'}}));
 D('Alongamento dos fibulares com corda',...rp(k(10,-14),{az:22,legL:{ang:[91,91],out:k(.05,-.06),out2:k(.05,-.10),pl:k(10,-14)}}));
 D('Alongamento de panturrilha com o pé no banco',{body:{y:k(.95,.95),z:k(-.08,.05),lean:k(4,24),spine:0,neck:-2,scap:0,shrug:-3},legR:{foot:[.11,0,-.02],yaw:4},legL:{foot:[.11,.43,.42],yaw:4,pitch:k(0,2),pole:[.05,1,.6]},arm:{u:S(k(20,30),.10),f:S(k(60,50),-.1),open:1,palm:[0,-1,0]},pads:[L.across(.43,.48,1.0,.36)],az:64,el:7},s0);
@@ -67,8 +67,8 @@ D('Alongamento de posterior e panturrilha com faixa',st(),{body:{y:k(.963,.94),z
 D('Alongamento de posterior sentado na bola',L.sitball({lean:k(2,42),spine:k(-2,8)}),{legL:{foot:[.12,0,.77],yaw:4,pitch:-32,toe:0,pole:[0,1,.1]},legR:{foot:[.18,0,.36],yaw:10,pole:[.2,1,.6]},legs:0,arm:{u:S(k(30,44),.1),f:S(k(60,56),-.05),open:1,palm:[0,-1,0]},az:60},s0);
 D('Alongamento de posterior sentado no banco',L.sit({lean:k(2,46),spine:k(-2,10)}),{legL:{foot:[.12,0,.76],yaw:4,pitch:-32,toe:0,pole:[0,1,.1]},legR:{foot:[.18,0,.34],yaw:10,pole:[.2,1,.6]},legs:0,arm:{u:S(k(30,50),.1),f:S(k(60,60),-.05),open:1,palm:[0,-1,0]},az:60},s0);
 const holdF={at:0};
-D('Alongamento de quadríceps de quatro apoios',L.four(),{legL:{ang:k([-20,-150],[-50,-200]),out:.05,pl:30},legR:{ang:[4,-90],out:.06,out2:.01,pl:42},legs:0,armL:{hold:b=>L.jp(b,'foot.L').add(V(0,.04,0))},az:62},s0);
-D('Alongamento de quadríceps deitado de lado',L.side(),{legL:{ang:k([-8,-135],[-34,-170]),b:1,out:.02,out2:.0,pl:30},armL:{hold:b=>L.jp(b,'foot.L').add(V(0,.04,0))}},s0);
+D('Alongamento de quadríceps de quatro apoios',L.four(),{legL:{ang:k([-4,-138],[-26,-172]),out:.05,pl:30},legR:{ang:[4,-90],out:.06,out2:.01,pl:42},legs:0,armL:{hold:b=>L.jp(b,'foot.L').add(V(0,.05,.03)),pole:[.6,.5,-.2]},az:62},s0);
+D('Alongamento de quadríceps deitado de lado',L.side(),{legL:{ang:k([0,-138],[-20,-166]),b:1,out:.02,out2:.0,pl:30},armL:{hold:b=>L.jp(b,'foot.L').add(V(0,.04,0))}},s0);
 D('Alongamento de quadríceps e flexor do quadril com corda',L.hkneel(),{body:{y:k(.515,.47),z:k(0,.08),lean:k(2,-4),spine:-4,neck:0,scap:4,shrug:-3},legR:{ang:k([-8,-130],[-22,-170]),out:.05,pl:30},armR:{u:S(k(150,166),.10),f:S(k(236,214),0),g:'neu'},armL:hips,bnd:[['R',b=>L.jp(b,'foot.R')]],az:-62},s0);
 D('Alongamento do flexor do quadril na bola suíça',{body:{y:k(.62,.54),z:k(-.02,.08),lean:k(4,-2),spine:-4,neck:0,scap:4,shrug:-3},legL:{foot:[.12,.0,.46],yaw:4,pole:[.05,1,.5]},legR:{ang:k([-46,-92],[-64,-92]),out:.05,pl:35},ball:k([-.08,L.BR,-.34],[-.08,L.BR,-.38]),armL:hips,armR:hips,az:58,el:8},s0);
 D('Alongamento dinâmico de peitoral',st(),{arm:{u:H(k(10,102),.0),f:H(k(6,98),.02),open:1,palm:k([-1,0,0],[0,0,1])},up:.7,hold:.1,rest:.1,az:25});

@@ -13,7 +13,7 @@ D('Afundo com rosca',lung(),L.curl(),db);
 D('Afundo com rosca e movimento de boliche',lung({l:26,rev:1,cx:-.10}),{armL:{u:S(k(6,4),.1),f:S(k(12,120),0),g:'neu'},armR:{u:S(k(4,-6),.12),f:S(k(12,6),0),g:'neu'}},db);
 D('Afundo com rotação',lung({b:{twist:kt([0,.6,1],0,0,36)}}),{arm:{T:1,u:k([.3,-1,.3],[.06,-.05,1]),f:k([-.5,.4,.7],[-.18,0,1]),open:1}});
 D('Afundo explosivo no Smith',bulg({nop:1,l:14}),{legR:{ball:[.115,-.52],pitch:k(48,58),yaw:4,pole:[.03,-.2,1]},...smB(-.12)},{body:{y:k(.90,.60),z:k(.0,.0),lean:8,spine:-3,neck:0,scap:4,shrug:-3},up:.9});
-const latl=(o={})=>({body:{x:k(0,.26),y:k(.93,.60),z:k(0,-.16),lean:k(2,34),spine:-4,neck:-3,scap:4,shrug:-3},legL:{foot:k([.12,0,0],[.48,0,0]),yaw:14,pole:[.4,.1,1]},legR:{foot:[.12+(o.w??0),0,0],yaw:8},az:28,el:7});
+const latl=(o={})=>({body:{x:k(0,.40),y:k(.93,.60),z:k(0,-.16),lean:k(2,34),spine:-4,neck:-3,scap:4,shrug:-3},legL:{foot:k([.12,0,0],[.66,0,0]),yaw:14,pole:[.4,.1,1]},legR:{foot:[.12+(o.w??0),0,0],yaw:8},az:28,el:7});
 D('Avanço lateral com barra',latl(),back());
 D('Afundo lateral com barra',{body:{x:k(0,.24),y:k(.86,.58),z:k(-.02,-.16),lean:k(6,34),spine:-4,neck:-3,scap:4,shrug:-3},legL:{foot:[.46,0,0],yaw:22,pole:[.5,.1,1]},legR:{foot:[.46,0,0],yaw:10},az:22,el:7},back());
 D('Agachamento cossaco com peso',{body:{x:k(0,.30),y:k(.84,.36),z:k(-.02,-.14),lean:k(6,30),spine:-3,neck:-3,scap:0,shrug:-3},legL:{foot:[.50,0,0],yaw:28,pole:[.7,.2,1]},legR:{foot:[.50,0,0],yaw:12,pitch:0},az:20,el:8},{arm:{u:S(24,.16),f:S(142,-.24),g:'neu'}},{imp:'kb1'});

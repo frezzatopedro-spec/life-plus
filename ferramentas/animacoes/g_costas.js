@@ -33,9 +33,9 @@ D('Barra fixa pegada na largura dos ombros',hang({x:.21,pole:[.5,-1,.1]}));
 D('Barra fixa supinada na largura dos ombros',hang({x:.21,...sup}));
 D('Barra fixa supinada pegada fechada',hang({x:.11,...sup}));
 // ginástica
-D('Back lever',gym({l:k(92,88),sy:-.56,sz:.18,x:.24,palm:[0,0,-1],pole:[.3,0,1],t:{neck:-8,headq:-8},legs:{ang:[-90,-90],out:.02,pl:45}}),{hold:.8});
-D('Front lever',gym({l:k(-92,-88),sy:-.50,sz:-.33,t:{neck:6,headq:6},legs:{ang:[90,90],out:.02,pl:45}}),{hold:.8});
-D('Front lever com repetições',gym({l:k(-6,-90),sy:k(-.61,-.50),sz:k(-.02,-.33),t:{neck:4,headq:4},legs:{ang:k([2,2],[90,90]),out:.02,pl:45}}));
+D('Back lever',gym({str:1,l:k(92,88),sy:-.56,sz:.18,x:.24,palm:[0,0,-1],pole:[.3,0,1],t:{neck:-8,headq:-8},legs:{ang:[-90,-90],out:.02,pl:45}}),{hold:.8});
+D('Front lever',gym({str:1,l:k(-92,-88),sy:-.50,sz:-.33,t:{neck:6,headq:6},legs:{ang:[90,90],out:.02,pl:45}}),{hold:.8});
+D('Front lever com repetições',gym({str:1,l:k(-6,-90),sy:k(-.61,-.50),sz:k(-.02,-.33),t:{neck:4,headq:4},legs:{ang:k([2,2],[90,90]),out:.02,pl:45}}));
 D('Skin the cat (giro nas argolas)',gym({rings:1,l:kt([0,.45,.7,1],0,-150,-190,-262),sy:kt([0,.45,.7,1],-.61,-.52,-.56,-.56),sz:kt([0,.45,.7,1],-.02,-.26,-.10,.14),t:{spine:kt([0,.45,.7,1],0,24,14,0),neck:6},legs:{ang:kt([0,.45,.7,1],[2,-2],[215,200],[285,270],[270,262]),out:.03,pl:40},ax:[1,0,0],pole:[.4,0,-1]}),{up:3.4});
 D('Elevador invertido nas argolas',gym({rings:1,y:1.9,l:-178,sy:k(-.60,-.12),sz:k(-.02,-.22),t:{neck:-4,shrug:-8},legs:{ang:[181,181],out:.02,pl:45},ax:[0,0,1],palm:[-1,0,0],pole:[.6,.2,-1]}));
 const mu=(o={})=>gym({y:o.y??2.0,rings:o.rings,l:kt([0,.40,.54,.70,1],o.kip?-14:-4,-24,12,34,2),sy:kt([0,.40,.54,.70,1],-.61,-.10,.16,.22,.53),sz:kt([0,.40,.54,.70,1],o.kip?-.10:-.02,-.26,-.10,.13,.02),x:o.rings?.24:.28,palm:kt([0,.4,.65,1],[0,0,1],[0,.2,1],[0,-.8,.6],[0,-1,.1]),pole:kt([0,.40,.54,.70,1],[.7,-.6,-.4],[1,-.6,-.3],[1,.2,-.5],[.7,.4,-1],[.4,.1,-1]),legs:{ang:o.kip?kt([0,.4,.65,1],[-24,-50],[60,30],[20,-10],[2,-4]):kt([0,.4,.65,1],[2,-10],[26,0],[14,-20],[2,-4]),out:.03,pl:35},t:{neck:-2,headq:-4}});
@@ -123,7 +123,7 @@ const bwr=(o={})=>({arm:{at:[.035,1.12,.36],ax:[0,1,0],palm:[-1,0,0],pole:[o.p??
 D('Remada em pé com o peso do corpo',tilt(23,4,.30),bwr({p:1}),post(.36));
 D('Remada em pé pegada fechada com o peso do corpo',tilt(23,4,.30),bwr({p:.15}),post(.36),{az:75});
 D('Remada em pé com toalha',tilt(23,4,.30),tow(),post(.62));
-const sq=(o={})=>({body:{sk:[8,82],lean:k(4,14),dy:0,z:k(-.22,-.10),spine:k(6,-2),neck:0,scap:k(-6,14),shrug:-4,...o},legs:{foot:[.17,0,.10],yaw:10},az:64,el:7});
+const sq=(o={})=>({body:{sk:[8,82],lean:k(-14,30),dy:0,z:k(-.12,.02),spine:k(6,-2),neck:0,scap:k(-6,14),shrug:-4,...o},legs:{foot:[.17,0,.10],yaw:10},az:64,el:7});
 const lowr=(z=.23,y=.92)=>({arm:{at:[.04,y,z],ax:[0,1,0],palm:[-1,0,0],pole:[.5,-1,-.4]}});
 D('Remada agachado com o peso do corpo',sq(),lowr(),post(.23));
 D('Remada agachado com toalha',sq(),lowr(),post(.62),{bnd:[['L',[0,.92,.60,1]],['R',[0,.92,.60,1]]]});
@@ -137,7 +137,7 @@ const trx=(x=.24,y=1.0)=>({imp:'hnd',bnd:[['L',[.10,2.4,.05,1]],['R',[-.10,2.4,.
 D('Remada invertida no TRX',invr({nobar:1,x:.24,ax:[0,0,1],palm:[-1,0,0],pole:[.3,-1,-.2]}),trx());
 D('Remada suspensa',invr({nobar:1,y:1.15,x:.24}),trx());
 // remadas livres
-const be=L.bent,rw=L.rowa,sgl={u:S(24,.18),f:S(12,.0),open:1};
+const be=L.bent,rw=L.rowa,sgl=L.knee();
 D('Remada com kettlebells',be(62),rw(),kb);
 D('Remada alternada com kettlebell',be(62),rw(),kb,alt);
 D('Remada unilateral com kettlebell',be(62),U(rw(),sgl),kb);
