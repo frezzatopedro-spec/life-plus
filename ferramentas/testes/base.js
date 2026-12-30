@@ -11,16 +11,19 @@ function servidor(){return new Promise(ok=>{const s=http.createServer((q,r)=>{
   r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
   s.listen(0,'127.0.0.1',()=>ok({url:`http://localhost:${s.address().port}/`,fecha:()=>s.close()}))})}
 
-// Abre o app com os dados pedidos. dados: 'demo' (exemplo do app), 'vazio' (pessoa nova, sem dados), 'novo' (primeira abertura) ou um objeto S.
+// Abre o app com os dados pedidos. dados: 'demo' (exemplo do app), 'vazio' (pessoa nova, sem dados), 'novo' (primeira abertura, depois de ver o tutorial), 'tutorial' (a primeira abertura de todas) ou um objeto S.
+// ua: navegador simulado; app: true = aberto pelo ícone da tela inicial.
 // A rede externa é bloqueada: o teste não depende de internet nem fala com serviços de verdade.
-async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',sw=false}={}){
-  const ctx=await nav.newContext({viewport:{width:largura,height:altura},colorScheme:tema,locale:'pt-BR',timezoneId:'America/Sao_Paulo',hasTouch:true,isMobile:true,serviceWorkers:sw?'allow':'block'});
+async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',sw=false,ua,app=false,movimento}={}){
+  const ctx=await nav.newContext({viewport:{width:largura,height:altura},colorScheme:tema,locale:'pt-BR',timezoneId:'America/Sao_Paulo',hasTouch:true,isMobile:true,serviceWorkers:sw?'allow':'block',...(ua?{userAgent:ua}:{}),...(movimento?{reducedMotion:movimento}:{})});
   const erros=[],page=await ctx.newPage();
   await ctx.route('**/*',r=>/^(http:\/\/localhost|data:|blob:)/.test(r.request().url())?r.continue():r.abort());
   page.on('pageerror',e=>erros.push('erro: '+e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR/.test(m.text()))erros.push('console: '+m.text())});
   if(quando)await page.clock.setFixedTime(new Date(quando));
   if(dados&&typeof dados==='object')await page.addInitScript(d=>{if(!sessionStorage.getItem('t-ini')){sessionStorage.setItem('t-ini','1');localStorage.setItem('life',d)}},JSON.stringify(dados));
+  if(app)await ctx.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{value:true,configurable:true})});
+  if(dados==='novo')await page.addInitScript(()=>{if(!localStorage.getItem('life-tut'))localStorage.setItem('life-tut','ok')});
   await page.goto(url+rota,{waitUntil:'load'});
   if(dados==='demo')await page.evaluate(()=>{S=demo();S.setup=true;normalize();save();render()});
   if(dados==='vazio')await page.evaluate(()=>{S=blank();S.setup=true;normalize();save();render()});
