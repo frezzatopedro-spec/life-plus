@@ -15,7 +15,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
-| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
+| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | feito, 2026.12.30-3 |
 | E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
 | V1 | Velocidade: Extrato com conta cheia abre em 2,9 s (meta 0,1 s); um só formatador de moeda e desenho adiado levam a 0,4 s | depois da publicação da segurança |
 | V2 | Velocidade: com a rede muda, `sw.js` deve abrir a cópia guardada em 2,5 s (hoje espera sem limite); criar teste do `sw.js` antes | idem |
