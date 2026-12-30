@@ -9,7 +9,9 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | programando |
 | B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
 | C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
-| 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito; em prova final |
+| 0c | Depois desta versão: terminar a limpeza se o app fechar logo após Sair; botão para voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | fila, primeiro |
+| 0b | **Pedido do dono:** a ligação do Open Finance fica só no aparelho, nunca na conta; "Esqueci a senha" por e-mail. Não cifrar a conta inteira (impediria recuperar pela senha nova) | feito, 2026.12.30-2 |
+| 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito, 2026.12.30-2 |
 | 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
