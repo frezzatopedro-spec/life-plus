@@ -15,13 +15,14 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
-| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
+| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | feito, 2026.12.30-3 |
 | E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
 | V1 | Velocidade: Extrato com conta cheia abre em 2,9 s (meta 0,1 s); um só formatador de moeda e desenho adiado levam a 0,4 s | depois da publicação da segurança |
 | V2 | Velocidade: com a rede muda, `sw.js` deve abrir a cópia guardada em 2,5 s (hoje espera sem limite); criar teste do `sw.js` antes | idem |
 | V3 | Velocidade: `evOn` guardado por `render()`; `marcaT`; `dePartes` (sincronização, com cuidado) | idem; comparar 15 falhas de teste da cópia experimental com o original antes |
 | V4 | Código sem uso: `recArt`, `bandF`, `spark`, `exLabel`, `pjAI`, `aiCard`, `parseOFX`, `mealTxt`, `aiFocus`; três `hsh` | idem |
 | F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | lotes 1 a 4 programando |
+| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | pesquisa pronta (`pesquisa/2026-12-30-categorias.md`); lote 1 (débito) feito na 2026.12.30-3; lotes 2 a 9 a programar |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
