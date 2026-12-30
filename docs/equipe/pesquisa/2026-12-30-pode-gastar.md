@@ -57,8 +57,8 @@ Onde contrariar o passo a passo seguinte, vale esta parte. Ela junta a pesquisa 
 2. **Entrada grande:** 30% ou mais da soma das entradas **fixas** do mês (13º e bônus não entram nessa conta).
 3. **Fim:** véspera da **2ª** entrada grande. Sem entrada grande: 30 dias corridos, nunca "até o fim do mês".
 4. **Pontos de conferência:** a véspera de cada entrada fixa até o fim, e o próprio fim.
-5. **Em cada ponto:** livre = dinheiro do dia a dia + entradas até lá − contas até lá, com **todas** as atrasadas − cartão que vence até lá − metas (o que falta neste mês, mais a parte do mês seguinte quando o ponto cai nele) − folga. Dividir pelos dias, no mínimo 1.
-6. **Pode gastar hoje = o menor desses valores.** Resta hoje = isso − gastos avulsos de hoje. Negativo vira zero, com a causa e a data em que falta dinheiro.
+5. **Em cada ponto:** livre = dinheiro do dia a dia + entradas até lá − contas até lá, com **todas** as atrasadas − cartão que vence até lá − metas (o que falta neste mês; a parte de cada mês seguinte só entra depois da primeira entrada grande daquele mês) − folga. Dividir pelos dias, no mínimo 1.
+6. **Pode gastar hoje = o menor desses valores.** Resta hoje = isso − gastos avulsos de hoje. Negativo vira zero, com a causa, a data e quanto falta: o mesmo valor da conta aberta, já com metas e folga.
 7. **Cartão:** fatura fechada menos o pago, no vencimento; compras depois do fechamento (parcelada: só a primeira parcela) no vencimento seguinte; sem vencimento conhecido, no fim. Cartão ligado ao banco: **nunca** o limite usado. Cartão à mão: fatura anotada ou dívida, a maior. Não há a opção "conta no dia": olhar dois períodos já resolve.
 8. **Recalcula sempre.** Os gastos de hoje são somados de volta, por isso o número não muda a cada compra. Nada de fixar de manhã.
 9. **Gasto contado uma vez só:** com conta ligada, o anotado à mão desconta até o banco trazer dados mais novos que ele. Conta marcada paga sem dizer de onde saiu desconta até o saldo ser atualizado. "Guardei" sem conta ligada não pode fazer o número subir.
@@ -112,7 +112,7 @@ Resultados esperados nas situações do revisor: autônomo com 3.000 em conta e 
 | 2 | Banco atrasado. Hoje 12/01, salário de R$ 3.000 em 22/01: 10 dias. Banco diz 1.850; farmácia de 60 (ontem) e almoço de 40 (hoje) só anotados | 1.850 − 60 = 1.790; − contas 900 − folga 150 = 740; ÷ 10 = 74; − 40 de hoje | **R$ 34** (de 74) |
 | 3 | Cartão. Hoje 20/01, salário de R$ 3.200 em 05/02: 16 dias. Limite usado 3.200 (ignorado); fatura 800, com 300 pagos; compras novas: 240 à vista e 600 em 6 vezes | cartão = 500 + 240 + 100 = 840; 2.500 − contas 700 − 840 − folga 160 = 800; ÷ 16 | **R$ 50** |
 | 4 | Autônomo, renda típica R$ 3.000; espera receber 900 no dia 20 (não conta): 30 dias | 3.600 − contas 1.900 − fatura 500 − folga 150 = 1.050; ÷ 30 | **R$ 35** |
-| 5 | Não dá. Hoje 24/01, salário de R$ 2.200 em 05/02: 12 dias | 700 − contas 900 − metas 150 − folga 110 = −460. Sem metas e folga: 700 − 900 = −200 | **R$ 0**; faltam R$ 200 |
+| 5 | Não dá. Hoje 24/01, salário de R$ 2.200 em 05/02: 12 dias | 700 − contas 900 − metas 150 − folga 110 = −460. Sem metas e folga: 700 − 900 = −200 | **R$ 0**; faltam R$ 460 |
 | 6 | Passou do dia. Hoje 26/01, salário de R$ 3.000 em 05/02: 10 dias; já gastou 120 | saldo antes dos gastos de hoje 1.500 − contas 600 − fatura 250 − folga 150 = 500; ÷ 10 = 50; − 120. Amanhã: 380 ÷ 9 | **R$ 0**; amanhã R$ 42 |
 
 ## Textos da tela (até 2 linhas)
@@ -121,7 +121,7 @@ Resultados esperados nas situações do revisor: autônomo com 3.000 em conta e 
 2. Ainda pode gastar **R$ 34 hoje**. / Eram R$ 74 e você já gastou R$ 40.
 3. Pode gastar **R$ 50 hoje**. / Já separei R$ 840 para o cartão.
 4. Pode gastar **R$ 35 hoje**. / O que você vai receber conta quando cair.
-5. **Hoje, melhor não gastar.** / Faltam R$ 200 para as contas até 04/02.
+5. **Hoje, melhor não gastar.** / Faltam R$ 460 para as contas, as metas e a folga até 04/02.
 6. **Passou R$ 70 do valor de hoje.** / Amanhã dá para gastar R$ 42.
 - **Ver a conta** (exemplo 1): R$ 2.400 em conta − R$ 950 de contas − R$ 550 do cartão − R$ 100 de metas − R$ 200 de folga = R$ 600 para 24 dias. Cada parcela abre a lista e o ajuste à mão.
 
