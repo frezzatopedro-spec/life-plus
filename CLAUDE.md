@@ -42,4 +42,4 @@ Defeito corrigido ganha um teste em `logica.js` que falhava antes. Nunca apagar 
 
 ## Equipe
 
-`/equipe` roda um ciclo com coordenador, pesquisador, programador e revisor (`.claude/agents/`). O quadro fica em `docs/equipe/QUADRO.md`.
+`/equipe` roda um ciclo com coordenador, pesquisador, programador, revisor, revisor de código (velocidade e qualidade) e avaliador (uso por pessoas novas) (`.claude/agents/`). O quadro fica em `docs/equipe/QUADRO.md`.
