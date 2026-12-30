@@ -11,7 +11,8 @@ const CASOS=['vazia','normal','cheia'],TELAS=[[390,844],[320,640]];
 const PG={
  'Início':["go({pg:'home',sub:null})",{'cruz':['.crz',[472,472,472],[421,421,421]],'água':['b:^Mais 100 ml de água$',[880,1115,2055],[875,1135,2350]],'gasto':['b:^Anotar um gasto$',[1020,1250,2190],[1010,1270,2495]]}],
  'Alimentação':["go({pg:'saude',tab:0,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'busca':['#fq',[560,560,560],[560,560,560]]}],
- 'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[300,300,300],[325,325,325]]}],
+ 'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'começar':['b:^Começar treino$',['-',490,490],['-',490,490]],'montar':['b:^Montar meu treino$',[430,'-','-'],[430,'-','-']]}],
+ 'Dia de treino':["go({pg:'saude',tab:1,sub:null,day:'Qua'})",{'primeira série':['.sets button',['-',590,590],['-',600,600]]}],
  'Overview':["go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'anotar gasto':['b:^Anotar gasto$',['-',780,780],['-',780,780]]}],
  'Fluxo':["go({pg:'fin',tab:2,sub:null})",{'para onde foi':['t:^Para onde foi$',['-',400,440],['-',400,440]]}],
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
@@ -28,6 +29,7 @@ const SAIU=[
  ['Planejar',['normal','cheia'],/scrollIntoView/,'levava ao cartão das contas vencidas, que está logo abaixo; volta quando o cartão espera outra pergunta'],
  ['Alimentação',['vazia','normal','cheia'],/^go\(\{edit:true\}\).* Ajustar meta$/,'virou linha em Mais (o mesmo comando, com a meta ao lado)'],
  ['Overview',['vazia'],/^V\.per=/,'sem conta não há gráfico para trocar de período'],
+ ['Dia de treino',['normal','cheia'],/ Passar para outro dia$/,'virou linha em Mais, com o mesmo nome'],
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
