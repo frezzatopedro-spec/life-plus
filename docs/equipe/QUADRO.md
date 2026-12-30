@@ -9,11 +9,13 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | programando |
 | B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
 | C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
+| 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito; em prova final |
 | 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
 | E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
 | E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
+| F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | lotes 1 a 4 programando |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
