@@ -1,0 +1,338 @@
+grupo;descricao;assunto;categoria;perguntar
+marca;IFD*CANTINA DA VILA;delivery;mercado;
+marca;PAG*IFOOD;delivery;mercado;
+marca;IFOOD *IFOOD OSASCO BR;delivery;mercado;
+marca;Rappi*Rappi Brasil;delivery;mercado;
+marca;99Food *99Food Sao Paulo;delivery;mercado;
+marca;CARREFOUR 0123 CAMPINAS BR;mercado;mercado;
+marca;ATACADAO 456 GUARULHOS;mercado;mercado;
+marca;ASSAI ATACADISTA LJ 77;mercado;mercado;
+marca;PAO DE ACUCAR-0987 SAO PAULO;mercado;mercado;
+marca;OXXO CAMBUI CAMPINAS;mercado;mercado;
+marca;COMPRA CARTAO DEBITO - SAVEGNAGO SUPERMERCADOS;mercado;mercado;
+marca;BURGER KING 18022 RIO DE JANEIRO;restaurante;mercado;
+marca;ARCOS DOURADOS COM DE ALIM;restaurante;mercado;
+marca;MC DONALDS DRIVE 21;restaurante;mercado;
+marca;CACAU SHOW SHOPPING CENTRO;restaurante;mercado;
+marca;Starbucks Paulista;restaurante;mercado;
+marca;UBER *TRIP HELP.UBER.COM;corrida;transporte;
+marca;Uber UBER *TRIP;corrida;transporte;
+marca;DL *UBERRIDES SAO PAULO BR;corrida;transporte;
+marca;UBER * EATS PENDING;delivery;mercado;
+marca;99APP *99APP SAO PAULO;corrida;transporte;
+marca;99 TECNOLOGIA LTDA;corrida;transporte;
+marca;POSTO IPIRANGA KM 32;combustivel;transporte;
+marca;AUTO POSTO ESTRELA DO SUL LTDA;combustivel;transporte;
+marca;SHELL BOX *ABASTECIMENTO;combustivel;transporte;
+marca;SEM PARAR 01/12;estacionamento;transporte;
+marca;CONECTCAR*RECARGA;estacionamento;transporte;
+marca;ESTAPAR 1234 SHOPPING;estacionamento;transporte;
+marca;LOCALIZA RENT A CAR;veiculo;transporte;
+marca;DETRAN SP LICENCIAMENTO;veiculo;transporte;
+marca;SPTRANS BILHETE UNICO;publico;transporte;
+marca;DEBITO AUTOMATICO VIVO FIBRA;telefone;contas;
+marca;DEB AUT CLARO MOVEL;telefone;contas;
+marca;TIM S A RECARGA;telefone;contas;
+marca;PAGAMENTO DE BOLETO EFETUADO - ENEL DISTRIBUICAO SP;luz;contas;
+marca;PAG BOLETO CEMIG DISTRIBUICAO SA;luz;contas;
+marca;PIX QRS SABESP;agua;contas;
+marca;PIX ENVIADO COMGAS;gas;contas;
+marca;PIX QR CODE COPEL DISTRIBUICAO;luz;contas;
+marca;NETFLIX.COM;assinatura;contas;
+marca;NETFLIX ENTRETENIMENTO BRASIL;assinatura;contas;
+marca;DL*SPOTIFY SAO PAULO;assinatura;contas;
+marca;APPLE.COM/BILL;assinatura;contas;
+marca;GOOGLE *YOUTUBEPREMIUM;assinatura;contas;
+marca;AMAZON PRIME BR;assinatura;contas;
+marca;Amazonprimebr;assinatura;contas;
+marca;DISNEY PLUS;assinatura;contas;
+marca;OPENAI *CHATGPT SUBSCR;assinatura;contas;
+marca;MICROSOFT*MICROSOFT 365;assinatura;contas;
+marca;PORTO SEGURO CIA 04/10;seguro;contas;
+marca;DROGASIL 1234 SAO PAULO BR;farmacia;saude;
+marca;DROGARIA SAO PAULO 456;farmacia;saude;
+marca;RAIA DROGASIL SA;farmacia;saude;
+marca;PAGUE MENOS 332 FORTALEZA;farmacia;saude;
+marca;DEB AUT UNIMED;plano;saude;
+marca;FLEURY MEDICINA DIAG;consulta;saude;
+marca;SMARTFIT ESCOLA DE GINASTICA;academia;saude;
+marca;WELLHUB GYMPASS BR;academia;saude;
+marca;OTICAS CAROL;otica;saude;
+marca;UDEMY ONLINE COURSES;curso;educacao;
+marca;HTM*CURSO DE VIOLAO;curso;educacao;
+marca;HOTMART *METODO XYZ;curso;educacao;
+marca;KUMON UNIDADE CENTRO;curso;educacao;
+marca;KALUNGA 044 SAO PAULO;livraria;educacao;
+marca;CINEMARK 662;cinema;lazer;
+marca;SYMPLA *SHOW DA CIDADE;cinema;lazer;
+marca;STEAM PURCHASE;jogo;lazer;
+marca;PlayStation Network;jogo;lazer;
+marca;LATAM AIR 03/10;viagem;lazer;
+marca;GOL LINHAS A*AB12CD 02/06;viagem;lazer;
+marca;AIRBNB * HM1A2B3C;viagem;lazer;
+marca;BOOKING.COM HOTEL AT;viagem;lazer;
+marca;PIX ENVIADO BETANO;aposta;lazer;
+marca;LOTERIAS ONLINE CAIXA;aposta;lazer;
+marca;MERCADOLIVRE*LOJADOZE 02/03;compras;outros;
+marca;MP*MERCADOLIVRE;compras;outros;
+marca;MERCADO LIVRE 3 PRODUTOS;compras;outros;
+marca;SHOPEE *LOJAMODELO;compras;outros;
+marca;SHEIN BR;compras;outros;
+marca;AMAZON BR MARKETPLACE;compras;outros;
+marca;Amazon.com.br Pedido;compras;outros;
+marca;MAGAZINE LUIZA PARC 05/10;compras;outros;
+marca;LOJAS RENNER FL 23;roupa;outros;
+marca;CEA MODAS SHOPPING;roupa;outros;
+marca;O BOTICARIO FRANQUIA;beleza;outros;
+marca;PETZ COMERCIO;pet;outros;
+marca;COBASI 031 SAO PAULO;pet;outros;
+marca;LEROY MERLIN CONTAGEM;casa;moradia;
+marca;TOK STOK 118;casa;moradia;
+marca;QUINTOANDAR SERVICOS IMOB;aluguel;moradia;
+marca;IOF COMPRA INTERNACIONAL;taxas;outros;
+marca;ANUIDADE DIFERENCIADA 03/12;taxas;outros;
+marca;TARIFA PACOTE DE SERVICOS;taxas;outros;
+marca;CENTAURO CE99;compras;outros;
+ramo;PAG*PANIFICADORA TRIGO BOM LTDA 03/12;padaria;mercado;
+ramo;PADARIA PAO DA MANHA SAO PAULO BR;padaria;mercado;
+ramo;COMPRA CARTAO DEB ELO PADARIA AURORA;padaria;mercado;
+ramo;SUPERMERCADO BOA COLHEITA;mercado;mercado;
+ramo;SUPERMERC ESTRELA GUIA;mercado;mercado;
+ramo;MERCADINHO DO BAIRRO NOVO;mercado;mercado;
+ramo;MP *HORTIFRUTI VERDE CAMPO;mercado;mercado;
+ramo;ACOUGUE BOI FELIZ;mercado;mercado;
+ramo;CASA DE CARNES DOIS IRMAOS;mercado;mercado;
+ramo;QUITANDA SABOR DA TERRA;mercado;mercado;
+ramo;SUMUP *FEIRA DO PRODUTOR;mercado;mercado;
+ramo;ADEGA DO PORTO VELHO;mercado;mercado;
+ramo;CONVENIENCIA NOITE E DIA;mercado;mercado;
+ramo;RESTAURANTE FOGAO MINEIRO BELO HORIZONTE;restaurante;mercado;
+ramo;REST E LANCH TIO BENTO;restaurante;mercado;
+ramo;PG *PIZZARIA NONNA IDA;restaurante;mercado;
+ramo;LANCHONETE PONTO CERTO;restaurante;mercado;
+ramo;STONE*CHURRASCARIA BRASA VIVA;restaurante;mercado;
+ramo;ACAI DA PRAIA;restaurante;mercado;
+ramo;CAFETERIA GRAO NOBRE;restaurante;mercado;
+ramo;TON*ESPETINHO DO GALEGO;restaurante;mercado;
+ramo;SORVETERIA FLOCO DE NEVE;restaurante;mercado;
+ramo;PIX ENVIADO MARMITARIA SABOR CASEIRO;delivery;mercado;
+ramo;PIX QRS PIZZARIA DO LARGO;restaurante;mercado;
+ramo;BAR E RESTAURANTE DO PORTO;restaurante;mercado;
+ramo;SUSHI KENJI DELIVERY;delivery;mercado;
+ramo;POSTO BELA VISTA RODOVIA;combustivel;transporte;
+ramo;POSTO 3 IRMAOS COMBUSTIVEIS LTDA;combustivel;transporte;
+ramo;CIELO*ESTACIONAMENTO CENTRAL PARK;estacionamento;transporte;
+ramo;PEDAGIO CONCESSIONARIA SERRA;estacionamento;transporte;
+ramo;OFICINA MECANICA RODA CERTA;veiculo;transporte;
+ramo;AUTO PECAS VELOCIDADE;veiculo;transporte;
+ramo;LAVA RAPIDO BRILHO;veiculo;transporte;
+ramo;BORRACHARIA DO TREVO;veiculo;transporte;
+ramo;VIACAO SERRA VERDE PASSAGEM DE ONIBUS;publico;transporte;
+ramo;RADIO TAXI AMARELO;corrida;transporte;
+ramo;DROGARIA VIDA E SAUDE;farmacia;saude;
+ramo;FARMACIA POPULAR DO BAIRRO CURITIBA;farmacia;saude;
+ramo;FARMA CENTRAL MANIPULACAO;farmacia;saude;
+ramo;PIX ENVIADO CLINICA SORRISO LEVE LTDA;consulta;saude;
+ramo;LABORATORIO ANALISE EXATA;consulta;saude;
+ramo;ODONTOLOGIA DRA EXEMPLO;consulta;saude;
+ramo;PIX TRANSF PSICOLOGA BEM ESTAR;consulta;saude;
+ramo;ACADEMIA CORPO EM MOVIMENTO;academia;saude;
+ramo;STUDIO PILATES EQUILIBRIO;academia;saude;
+ramo;CROSSFIT SERRA AZUL;academia;saude;
+ramo;OTICA VISAO CLARA;otica;saude;
+ramo;COLEGIO NOVO SABER;curso;educacao;
+ramo;PAG BOLETO FACULDADE HORIZONTE MENSALIDADE;curso;educacao;
+ramo;ESCOLA DE IDIOMAS GLOBO TERRESTRE;curso;educacao;
+ramo;AUTOESCOLA MAO CERTA;curso;educacao;
+ramo;PAPELARIA LAPIS DE COR;livraria;educacao;
+ramo;LIVRARIA PAGINA VIRADA;livraria;educacao;
+ramo;TEATRO MUNICIPAL INGRESSOS;cinema;lazer;
+ramo;CINE CENTRO;cinema;lazer;
+ramo;POUSADA RECANTO DO MAR 02/04;viagem;lazer;
+ramo;HOTEL SOL NASCENTE;viagem;lazer;
+ramo;BOTECO DO MANE;bar;lazer;
+ramo;CHOPERIA DA ESQUINA;bar;lazer;
+ramo;CONDOMINIO EDIFICIO JARDIM;condominio;moradia;
+ramo;PAG BOLETO COND RES DAS FLORES;condominio;moradia;
+ramo;IMOBILIARIA CHAVE DOURADA ALUGUEL;aluguel;moradia;
+ramo;PREFEITURA MUNICIPAL IPTU 03/10;aluguel;moradia;
+ramo;MATERIAIS DE CONSTRUCAO TIJOLAO;casa;moradia;
+ramo;FERRAGENS PARAFUSO FORTE;casa;moradia;
+ramo;MOVEIS PLANEJADOS IDEAL 04/12;casa;moradia;
+ramo;COLCHOES BOM SONO;casa;moradia;
+ramo;FLORICULTURA JARDIM SECRETO;casa;moradia;
+ramo;PROVEDOR REDE RAPIDA TELECOM;telefone;contas;
+ramo;PIX ENVIADO CONECTA INTERNET LTDA;telefone;contas;
+ramo;CORRETORA DE SEGUROS ABRIGO;seguro;contas;
+ramo;DISTRIBUIDORA DE GAS NATURAL SERRANA;gas;contas;
+ramo;BARBEARIA NAVALHA DE OURO;beleza;outros;
+ramo;SUMUP*SALAO ESPACO BELA;beleza;outros;
+ramo;PERFUMARIA AROMA SUAVE;beleza;outros;
+ramo;PET SHOP AMIGO FIEL;pet;outros;
+ramo;CLINICA VETERINARIA PATINHAS;pet;outros;
+ramo;CASA DE RACAO BICHO BOM;pet;outros;
+ramo;CALCADOS PASSO FIRME 01/03;roupa;outros;
+ramo;MODAS ELEGANCE;roupa;outros;
+ramo;BRECHO VOLTA AO MUNDO;roupa;outros;
+ramo;CARTORIO 2 OFICIO DE NOTAS;taxas;outros;
+ramo;PIX ENVIADO IGREJA BATISTA CENTRAL;doacao;outros;
+ramo;CELULARES E ASSISTENCIA TECNICA PONTO X;eletronico;outros;
+ramo;BAZAR E UTILIDADES MIL COISAS;compras;outros;
+ramo;PARK SUL BURGUER;restaurante;mercado;
+ramo;ESTETICA AUTOMOTIVA POLIMENTO;veiculo;transporte;
+ramo;GELATERIA DUE GUSTI;restaurante;mercado;
+ramo;PIX ENVIADO DISTRIBUIDORA DE BEBIDAS GELO BOM;mercado;mercado;
+ramo;VETERINARIA DRA EXEMPLO;pet;outros;
+ramo;DEPILACAO PELE LISA;beleza;outros;
+ramo;DOCERIA MEL E CANELA;restaurante;mercado;
+ramo;TINTAS ARCO IRIS;casa;moradia;
+ramo;VALE TRANSPORTE RECARGA;publico;transporte;
+ramo;FRUTAS E VERDURAS DO SITIO;mercado;mercado;
+ramo;LOJA DE PRESENTES LACO DE FITA;compras;outros;
+digitado;Mercado;mercado;mercado;
+digitado;mercado do mês;mercado;mercado;
+digitado;padaria;padaria;mercado;
+digitado;almoço;restaurante;mercado;
+digitado;pizza com amigos;restaurante;mercado;
+digitado;Feira;mercado;mercado;
+digitado;gasolina;combustivel;transporte;
+digitado;uber pro trabalho;corrida;transporte;
+digitado;Ônibus;publico;transporte;
+digitado;estacionamento shopping;estacionamento;transporte;
+digitado;Luz;luz;contas;
+digitado;conta de luz;luz;contas;
+digitado;água;agua;contas;
+digitado;gás;gas;contas;
+digitado;internet;telefone;contas;
+digitado;Netflix;assinatura;contas;
+digitado;Aluguel;aluguel;moradia;
+digitado;condomínio;condominio;moradia;
+digitado;remédio;farmacia;saude;
+digitado;dentista;consulta;saude;
+digitado;academia;academia;saude;
+digitado;faculdade;curso;educacao;
+digitado;livro de história;livraria;educacao;
+digitado;cinema;cinema;lazer;
+digitado;show;cinema;lazer;
+digitado;bar;bar;lazer;
+digitado;viagem praia;viagem;lazer;
+digitado;corte de cabelo;beleza;outros;
+digitado;ração do cachorro;pet;outros;
+digitado;tênis novo;roupa;outros;
+digitado;presente da mãe;compras;outros;
+digitado;diarista;casa;moradia;
+digitado;dízimo;doacao;outros;
+dificil;J R COMERCIO E SERVICOS;;outros;sim
+dificil;PAG*KLMNO;;outros;sim
+dificil;MP *AURORA;;outros;sim
+dificil;ESTRELA GUIA LTDA;;outros;sim
+dificil;MERCADO PAGO;;outros;sim
+dificil;MERCADOPAGO *;;outros;sim
+dificil;PAGSEGURO INTERNET;;outros;sim
+dificil;PICPAY SERVICOS;;outros;sim
+dificil;PIX ENVIADO;;outros;sim
+dificil;PIX ENVIADO MARIA EXEMPLO DA SILVA;;outros;sim
+dificil;PIX TRANSF JOSE D29/11;;outros;sim
+dificil;PIX ENVIADO JOSE DA LUZ;;outros;sim
+dificil;PIX ENVIADO MARISA EXEMPLO SOUZA;;outros;sim
+dificil;TRANSFERENCIA ENVIADA PELO PIX - ANA MODELO PAES - ***.123.456-**;;outros;sim
+dificil;PIX QRS FULANO DE TAL;;outros;sim
+dificil;PIX ENVIADO CLARA FEIRA EXEMPLO;;outros;sim
+dificil;PIX ENVIADO JOAO MATEUS TESTE;;outros;sim
+dificil;PIX QR CODE 00012345678;;outros;sim
+dificil;PAG BOLETO 34191790010104351004791020150008;;outros;sim
+dificil;BOLETO BANCO EXEMPLO S A;;outros;sim
+dificil;SAQUE 24 HORAS;;outros;sim
+dificil;SAQUE BANCO24HORAS;;outros;sim
+dificil;PIX ENVIADO CARLOS BARBOSA NETO;;outros;sim
+dificil;DEBITO EM CONTA 000123;;outros;sim
+dificil;COMPRA CARTAO 1234;;outros;sim
+dificil;VERDE VALE PARTICIPACOES;;outros;sim
+dificil;EC *TRES PONTAS;;outros;sim
+dificil;GRUPO HORIZONTE AZUL;;outros;sim
+dificil;CASA NOVA;;outros;sim
+dificil;MARIAS E JOAOS;;outros;sim
+dificil;PIX ENVIADO MARIA DO MERCADO EXEMPLO;;outros;sim
+dificil;RECANTO DOS AMIGOS;;outros;sim
+dificil;SAO JOSE EMPREENDIMENTOS;;outros;sim
+dificil;DROGARIA SAO PAU;farmacia;saude;
+dificil;PAG*RESTAURANT;restaurante;mercado;
+dificil;AUTO POSTO MARIA LUZIA;combustivel;transporte;
+dificil;MERCADO DAS TINTAS;casa;moradia;
+dificil;PADARIA E RESTAURANTE UNIAO;restaurante;mercado;
+dificil;BARRA MANSA CALCADOS;roupa;outros;
+dificil;METROPOLE MODAS;roupa;outros;
+dificil;SHOWROOM MOVEIS LINEA;casa;moradia;
+dificil;LUZIA MODA FESTA;roupa;outros;
+dificil;FEIRA DE SANTANA PNEUS;veiculo;transporte;
+dificil;SHOPPING CENTER NORTE ESTACIONA;estacionamento;transporte;
+dificil;CONDOR SUPER CENTER;mercado;mercado;
+dificil;SUPER CENTER BOA COMPRA;mercado;mercado;
+dificil;ESCOLA DE SAMBA UNIDOS DO EXEMPLO;cinema;lazer;
+dificil;LIVRE MERCADO RESTAURANTE;restaurante;mercado;
+dificil;AGUA DE COCO DA ORLA;restaurante;mercado;
+dificil;CLINICA DO CELULAR;eletronico;outros;
+dificil;HOSPITAL DOS BRINQUEDOS;compras;outros;
+dificil;CAFE COM LIVROS;livraria;educacao;
+dificil;GAS STATION PUB;bar;lazer;
+dificil;BANCA DO ZE JORNAIS;livraria;educacao;
+novo;PAG*EMPORIO DA SERRA 02/02;mercado;mercado;
+novo;MINIMERCADO SANTA RITA FLORIANOPOLIS BR;mercado;mercado;
+novo;COMPRA CARTAO VISA SACOLAO DO POVO;mercado;mercado;
+novo;PIX QRS PEIXARIA MAR ABERTO;mercado;mercado;
+novo;CANTINHO MINEIRO;;outros;sim
+novo;MP *TEMPERO DA VOVO;;outros;sim
+novo;HAMBURGUERIA BRASA E BRASA;restaurante;mercado;
+novo;YAKISSOBA DO CHEN;restaurante;mercado;
+novo;PASTEL DA FEIRA CENTRAL;restaurante;mercado;
+novo;CASA DO NORTE BAIAO;;outros;sim
+novo;POSTO DE SAUDE VACINAS;consulta;saude;
+novo;REDE DOR HOSPITAIS;consulta;saude;
+novo;CLINICA DE OLHOS HORIZONTE;consulta;saude;
+novo;DR FULANO EXEMPLO ORTOPEDIA;consulta;saude;
+novo;NATACAO GOLFINHO AZUL;academia;saude;
+novo;TARIFA PIX EMPRESARIAL;taxas;outros;
+novo;JUROS DE MORA FATURA;taxas;outros;
+novo;PAG BOLETO DARF SIMPLES;taxas;outros;
+novo;VIACAO COMETA 01/02;publico;transporte;
+novo;BILHETE METRO RECARGA;publico;transporte;
+novo;UBER DO BRASIL TECNOLOGIA LTDA;corrida;transporte;
+novo;PARE BEM ESTACIONAMENTOS;estacionamento;transporte;
+novo;GARAGEM CENTRAL ROTATIVO;estacionamento;transporte;
+novo;TROCA DE OLEO EXPRESS;veiculo;transporte;
+novo;REI DOS PNEUS 03/06;veiculo;transporte;
+novo;AUTO POSTO E RESTAURANTE KM 45;combustivel;transporte;
+novo;NOVA ERA CONFECCOES;roupa;outros;
+novo;RELOJOARIA PONTUAL;roupa;outros;
+novo;INFORMATICA BYTE E CIA;eletronico;outros;
+novo;ARMARINHO LINHA E AGULHA;compras;outros;
+novo;STUDIO UNHAS E CIA;beleza;outros;
+novo;AGROPECUARIA CAMPO VERDE;pet;outros;
+novo;CHAVEIRO 24H;casa;moradia;
+novo;TAPETES E CORTINAS LAR DOCE;casa;moradia;
+novo;ELETRO E MOVEIS POPULAR 05/12;casa;moradia;
+novo;GAS E AGUA MINERAL ENTREGA JA;gas;contas;
+novo;PAG CONTA SANEAMENTO MUNICIPAL;agua;contas;
+novo;COOPERATIVA DE ENERGIA RURAL;luz;contas;
+novo;FIBRANET SERRA LTDA;telefone;contas;
+novo;LINKEDIN PREMIUM;assinatura;contas;
+novo;JORNAL DIGITAL ASSINATURA;assinatura;contas;
+novo;CONDOMINIO SOLAR DAS AGUAS;condominio;moradia;
+novo;ALUGUEL DE CARRO VIA RAPIDA;veiculo;transporte;
+novo;CENTRO UNIVERSITARIO EXEMPLO;curso;educacao;
+novo;AULA PARTICULAR DE INGLES;curso;educacao;
+novo;PIX ENVIADO BERCARIO PRIMEIROS PASSOS;curso;educacao;
+novo;MUSEU DE ARTE MODELO;cinema;lazer;
+novo;PARQUE DE DIVERSOES ALEGRIA;cinema;lazer;
+novo;ARENA SOCIETY FUTEBOL;academia;saude;
+novo;CAMPING LAGOA CALMA;viagem;lazer;
+novo;TABACARIA FUMACA BOA;compras;outros;
+novo;PIX ENVIADO ANTONIO EXEMPLO PEREIRA;;outros;sim
+novo;PIX TRANSF LUCIA M15/12;;outros;sim
+novo;PIX ENVIADO PADARIA DO LUIS;padaria;mercado;
+novo;TRANSFERENCIA ENVIADA PELO PIX - LOJA MODELO LTDA - 12.345.678/0001-90;;outros;sim
+novo;STONE PAGAMENTOS SA;;outros;sim
+novo;LAVANDERIA AGUA LIMPA;casa;moradia;
+novo;SEBO CULTURAL;livraria;educacao;
+novo;PIX ENVIADO COSTUREIRA DONA EXEMPLO;roupa;outros;
+novo;QUIOSQUE 7 PRAIA MANSA;;outros;sim
