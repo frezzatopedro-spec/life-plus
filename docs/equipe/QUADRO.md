@@ -10,7 +10,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
 | C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
-| D | Velocidade e qualidade do código (papel novo: `revisor-codigo`) | medindo |
+| D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
 | E | Primeira abertura, ensino, conexões e aparência (papel novo: `avaliador`) | avaliando |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
@@ -111,5 +111,5 @@ A rede bloqueou a abertura de páginas no ciclo 1: as fontes foram lidas pelo re
 | IA (conversas e ações) | ciclo 2 | Custo zero e privacidade da IA | nunca |
 | Importar extratos e Open Finance | ciclo 2 | Desenvolvimento de apps e desempenho | nunca |
 | Receitas de vídeos | ciclo 2 | Acessibilidade e inclusão | nunca |
-| Velocidade e qualidade do código | ciclo 5 | | |
+| Segurança entre usuários, velocidade e qualidade do código | ciclo 5 | | |
 | Pessoa nova: primeira abertura, ensino e conexões | ciclo 5 | | |

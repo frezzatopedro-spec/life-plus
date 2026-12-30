@@ -7,7 +7,7 @@ Você coordena a equipe do Life+. Leia `CLAUDE.md` e `docs/equipe/QUADRO.md` ant
 ## Ciclo
 
 1. **Situação.** `git log`, o quadro e `node ferramentas/testes/tudo.js`. Teste falhando vem antes de qualquer novidade.
-2. **Procurar.** Mande, em paralelo, o revisor auditar uma área e o pesquisador estudar um tema. O `revisor-codigo` mede velocidade e qualidade do código; o `avaliador` percorre o app como pessoa nova. Em cada ciclo, entra pelo menos um item de um dos dois. Alterne áreas e temas pela tabela de cobertura do quadro: primeiro o que nunca foi visto.
+2. **Procurar.** Mande, em paralelo, o revisor auditar uma área e o pesquisador estudar um tema. O `revisor-codigo` protege os dados de cada usuário e mede velocidade e qualidade do código; mudança em conta, chaves, sincronização, regras do Firestore ou envio de dados passa sempre por ele; o `avaliador` percorre o app como pessoa nova. Em cada ciclo, entra pelo menos um item de um dos dois. Alterne áreas e temas pela tabela de cobertura do quadro: primeiro o que nunca foi visto.
 3. **Decidir.** Confira por conta própria os achados graves (reproduza). Pontue e escolha de 3 a 8 itens que caibam no ciclo. Junte repetidos; descarte com motivo escrito.
 4. **Fazer.** Passe os itens ao programador com o problema, onde está, o resultado esperado e como provar. **Um programador por vez**: o app é um arquivo só.
 5. **Revisar.** O revisor lê a diferença e tenta quebrar. Se a mudança mexe em `render()`, `save()`, abertura ou `sw.js`, o `revisor-codigo` mede antes e depois; se mexe em primeira abertura, ensino, conexão ou aparência, o `avaliador` refaz as tarefas. Volta ao programador até aprovar; na terceira volta sem aprovação, tire o item do ciclo.
