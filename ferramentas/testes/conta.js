@@ -23,7 +23,7 @@ function falso(tx){
   const entra=async u=>{await window.srvPede('usuario',JSON.stringify(u));E.vira(u)},uidDe=e=>e==='a@b.c'?'u1':'u-'+e;
   // a sessão é uma só para todas as abas do aparelho
   E.vira=u=>{if((E.u&&E.u.uid)===(u&&u.uid))return;E.u=u;auth.currentUser=u;E.auth.forEach(f=>f(u))};
-  const auth={currentUser:null,onAuthStateChanged(f){E.auth.push(f);window.srvPede('quem','0').then(r=>{E.u=JSON.parse(r).v;auth.currentUser=E.u;f(E.u)})},getRedirectResult:async()=>({}),signOut:()=>entra(null),signInWithEmailAndPassword:async e=>entra({uid:uidDe(e),email:e}),createUserWithEmailAndPassword:async e=>entra({uid:uidDe(e),email:e})};
+  const auth={currentUser:null,onAuthStateChanged(f){E.auth.push(f);window.srvPede('quem','0').then(r=>{E.u=JSON.parse(r).v;auth.currentUser=E.u;f(E.u)})},getRedirectResult:async()=>({}),signOut:()=>entra(null),signInWithEmailAndPassword:async e=>entra({uid:uidDe(e),email:e}),createUserWithEmailAndPassword:async e=>entra({uid:uidDe(e),email:e}),sendPasswordResetEmail:async e=>{E.link=[e,auth.languageCode];if(E.semRede)throw{code:'auth/network-request-failed'}}};
   window.firebase={SDK_VERSION:'falso',apps:[],initializeApp(){const a={delete:async()=>{this.apps.length=0;E.auth=[];E.cb=null;E.fim=0}};this.apps.push(a);return a},app(){return this.apps[0]},firestore:()=>db,auth:()=>auth}}
 
 // tx: a conta aceita transação (Firebase) ou não (claude.ai). docs: o que já está gravado nela
