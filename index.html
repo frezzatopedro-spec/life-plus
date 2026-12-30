@@ -6680,7 +6680,7 @@ function setupView(){const s=V.su;let b;
  return`<div class="bar0"><h1>${LOGO}Configurar</h1><button class="q" onclick="V.su=0;go({pg:'home'})">Sair</button></div><p class="mut" style="margin:0 0 6px">${s>3?'Concluído':`Passo ${s} de 3`}</p><div class="steps">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="pn"${s<4?' oninput="suForm()" onchange="suForm()"':''}>${b}</div>`}
 
 /* ================= navegação ================= */
-const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,dd:null,cpa:{},rpo:null,hxe:null,hxn:6,trn:8,rcn:6,exn:null,tq:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null,tut:0,tug:null,tutr:0,tutd:0,tutn:0};
+const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,dd:null,cpa:{},rpo:null,hxe:null,hxn:6,trn:8,rcn:6,exn:null,tq:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null,tut:0,tug:null,tutr:0,tutd:0,tutn:0,tutc:0};
 let VZ='{}'; // V como é ao abrir o app (guardado na partida, com o que as outras seções acrescentam)
 function go(o){const prev=snap();if(!('dd' in o)&&('day' in o||'pg' in o||'tab' in o))V.dd=null;Object.assign(V,{rpo:null,hxe:null,hxn:6,trn:8,rcn:6});V.pgl='';V.cf=null;V.pp=null;V.rv=null;V.qm=0;V.qs={};if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,pgc:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false,tut:0,tug:null});
  if('tab' in o&&!('sub' in o))Object.assign(V,{sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,day:null,exn:null,tw:false,edit:false,fsel:null,wedit:false,ab:0,fo:0,nc:false});
@@ -7967,7 +7967,7 @@ function urView(i){const r=S.ur[urI(i)];if(!r)return vrPage();const t=vTot(r),nv
 
 /* ================= tutorial do primeiro acesso =================
    Uma ideia por tela: o que o app faz, as conexões (IA e bancos), pôr na tela inicial e a primeira ação. Abre sozinho só para quem é novo de verdade.
-   V.tut: nome da tela (0 = fechado) · V.tug: guia aberto dentro dele (ia, of, conta) · V.tutr 1: a pessoa pediu para ver de novo · V.tutd 1: ligou o banco no meio dele
+   V.tut: nome da tela (0 = fechado) · V.tug: guia aberto dentro dele (ia, of) · V.tutc: abre quando a pessoa chegar ao Início (1) ou sair do convite (2) · V.tutr 1: a pessoa pediu para ver de novo · V.tutd 1: ligou o banco no meio dele
    S.tut 1: já viu ou pulou. 'life-tut' (só neste aparelho e só desta pessoa, está em DONO): 'ok' ou {p: tela, g: guia, d}, para continuar de onde parou depois de recarregar */
 const APAR=()=>{const u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'and':'pc'};
 // no iPhone, o app da tela inicial não enxerga o que foi guardado pelo Safari: lá o tutorial manda instalar antes de ligar ou preencher algo
@@ -7977,21 +7977,27 @@ const tutNova=()=>!S.tut&&S.demo&&!S.setup&&vazio(semExemplo(S));
 // nunca usou o app neste aparelho: nem dados, nem conta, nem chave guardada (na dúvida, não abre)
 function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst'].includes(k))}catch(e){return false}}
 let TUG='';
-function tutInicio(){TUG=lsG('life-tut')||'';if(WID||TUG==='ok')return;let o=null;try{o=JSON.parse(TUG||'null')}catch(e){}
- if(!ehO(o)){if(tutVirgem())V.tut='oi';return}
- if(!tutSeq().includes(o.p)||!(o.d===1||tutNova()))return;V.tut=o.p;V.tutd=o.d===1?1:0;if(['ia','of','conta'].includes(o.g))tutGuia(o.g)}
-// entrou numa conta ainda sem nada, e quem entrou não viu o tutorial neste aparelho (outra pessoa pode ter visto): começa do início
-function tutConta(){if(!V.tut&&!WID&&lsG('life-tut')===null&&tutNova()){V.tut='oi';setTimeout(render,0)}}
+const tutLe=()=>{let o=null;try{o=JSON.parse(TUG||'null')}catch(e){}return ehO(o)&&tutSeq().includes(o.p)?o:null};
+function tutInicio(){TUG=lsG('life-tut')||'';if(WID||TUG==='ok')return;const o=tutLe();if(!(o?o.d===1||tutNova():tutVirgem()))return;
+ if(V.sub==='convite'||/[?&]convite\b/.test(location.search))V.tutc=1;else tutRetoma()}
+function tutRetoma(){TUG=lsG('life-tut')||'';const o=tutLe()||{};V.tutc=V.tutr=0;V.tutd=o.d===1?1:0;tutPoe(o.p||'oi');if(['ia','of'].includes(o.g))tutGuia(o.g)}
+// entrou numa conta ainda sem nada, e quem entrou não viu o tutorial neste aparelho (outra pessoa pode ter visto): começa do início, ou de onde parou
+function tutConta(){if(!V.tut&&!WID&&lsG('life-tut')!=='ok'&&tutNova()){V.tutc=2;setTimeout(render,0)}}
 function tutSave(){if(V.tutr||WID)return;const j=JSON.stringify({p:V.tut,g:V.tug||undefined,d:V.tutd||undefined});if(j!==TUG&&lsS('life-tut',j))TUG=j}
 // muda de tela sem redesenhar
 function tutPoe(k,g){const p=snap();V.tut=k;V.tug=g||null;navMudou(p);V._nav=1}
 function tutOk(){S.tut=1;V.tutr=V.tutd=0;TUG='ok';lsS('life-tut','ok');if(!S.demo)save()}
 // chamada a cada desenho: chegaram dados de verdade (conta, outra aba)? o tutorial some. O guia terminou? vai para a próxima tela
-function tutVe(){if(!V.tut)return false;const Q=tutSeq();
+function tutVe(){if(V.tut&&V.sub==='convite'){V.tut=0;V.tutc=1}
+ if(!V.tut&&V.tutc&&!tutNova())V.tutc=0;
+ if(!V.tut&&V.tutc&&V.pg==='home'&&!V.su&&!V.menu&&(V.tutc===2?V.sub!=='convite':!V.sub&&(CL.ready||!accFlag())))tutRetoma();
+ if(!V.tut)return false;const Q=tutSeq();
  if(!V.tutr&&!V.tutd&&!tutNova()||!Q.includes(V.tut)){tutPoe(0);V.tutr=0;TUG='ok';lsS('life-tut','ok');return false}
  const g=V.tug;if(g==='ia'&&V.tutn&&aiKey()||g==='of'&&V.tutn&&ofCred()&&!OFB&&!OFE&&ofLast())tutPoe(Q[Q.indexOf(V.tut)+1]);else if(g==='of'&&!V.ofo)tutPoe(V.tut);
  tutSave();return true}
 function tutAbre(){V.tutr=1;go({tut:'oi',tug:null})}
+// a conta fica em Ajustes: se a pessoa voltar ao Início sem entrar, o tutorial continua
+function tutEntra(){V.tutc=V.tutr?0:1;go({pg:'home',sub:'dados',anc:'aj-conta'})}
 function tutVai(n){const Q=tutSeq(),k=Q[Q.indexOf(V.tut)+n];if(n<0){V.tutv=1;goBack();return}if(V.tut==='inst'&&!V.tutr&&!V.insk)lsS('life-inst','1');if(k)go({tut:k,tug:null})}
 const tutPula=()=>V.tutr?go({tut:0,tug:null}):go({tut:iosWeb()&&V.tut!=='inst'?'inst':'fim',tug:null});
 function tutGuia(k){V.tug=k;V.tutn=k==='ia'?!aiKey():k==='of'?!ofCred()||!ofLast():0;if(k==='of')V.ofo=1}
@@ -8024,9 +8030,9 @@ const instRow=()=>lrow('phone','Pôr na tela inicial','Abre como aplicativo, com
 function instPg(){const pronto=wDone()||V.insk;return`<div class="pn"><div inert aria-hidden="true" style="padding:10px 0 16px">${TUT.inst[3]()}</div>${pronto?`<p style="margin:0;text-align:center">${ic('check','s')} <b>O Life+ já está na tela inicial.</b></p>`:INST?instBt():instPassos()}</div>${!pronto&&iosWeb()&&!S.demo&&!FBU&&accOn()?`<div class="callout" style="display:block;padding:12px;margin-top:12px"><p style="margin:0 0 8px">No iPhone, o ícone guarda os dados à parte. Entre na sua conta aqui e nele para ver os mesmos dados.</p><button onclick="go({pg:'home',sub:'dados',anc:'aj-conta'})">${ic('users','s')}Entrar na conta</button></div>`:''}`}
 function tutView(){const k=V.tut,g=V.tug,Q=tutSeq(),n=Q.indexOf(k),[cls,t,s,pv]=TUT[k],mv=V._nav?' mv'+(V.tutv?' vo':''):'';V.tutv=0;
  const vol=`<button class="q" aria-label="Voltar" onclick="tutVai(-1)">${ic('left')}</button>`;
- if(g)return`<section class="tut tut-g ${cls}" aria-label="Tutorial"><div class="tut-h">${vol}<h1>${g==='conta'?'Entrar':g==='ia'?'Ligar a IA':'Ligar seus bancos'}</h1><span></span></div><div style="flex:1">${g==='conta'?accCard():g==='ia'?aiKeyPanel():ofCard()}</div><div class="tut-a so"><button class="${g==='conta'&&FBU?'p ':''}w" onclick="tutVai(1)">${g==='conta'?FBU?'Continuar':'Continuar sem conta':'Continuar sem ligar'}</button></div></section>`;
+ if(g)return`<section class="tut tut-g ${cls}" aria-label="Tutorial"><div class="tut-h">${vol}<h1>${g==='ia'?'Ligar a IA':'Ligar seus bancos'}</h1><span></span></div><div style="flex:1">${g==='ia'?aiKeyPanel():ofCard()}</div><div class="tut-a so"><button class="w" onclick="tutVai(1)">Continuar sem ligar</button></div></section>`;
  const bt=(c,l,js)=>`<button class="${c} w" onclick="${js}">${l}</button>`,seg=(l='Continuar')=>bt('p',l,'tutVai(1)'),lig=k==='ia'?!!aiKey():!!ofCred();
- const A=k==='oi'?(wDone()&&APAR()==='ios'&&!V.tutr?bt('p','Já vi, ir para as conexões',"go({tut:'ia'})")+bt('','Começar','tutVai(1)'):seg('Começar'))+(accOn()&&!FBU?bt('q','Já tenho conta',"tutLiga('conta')"):'')
+ const A=k==='oi'?(wDone()&&APAR()==='ios'&&!V.tutr?bt('p','Já vi, ir para as conexões',"go({tut:'ia'})")+bt('','Começar','tutVai(1)'):seg('Começar'))+(accOn()&&!FBU?bt('q','Já tenho conta','tutEntra()'):'')
   :k==='ia'||k==='of'?lig?seg():iosWeb()?seg('Ligar depois, no ícone novo')+bt('q','Ligar aqui mesmo assim',`tutLiga('${k}')`):bt('p',ic('bolt')+'Ligar agora',`tutLiga('${k}')`)+bt('q','Depois','tutVai(1)')
   :k==='inst'?V.insk?seg():(INST?instBt():'')+bt(INST?'q':'','Agora não','tutVai(1)')
   :k==='fim'?bt('q',V.tutr?'Fechar':S.demo?'Só olhar os exemplos':'Ir para o Início',"tutFaz('')"):seg();
