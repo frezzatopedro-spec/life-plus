@@ -15,6 +15,10 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
 | E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
 | E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
+| V1 | Velocidade: Extrato com conta cheia abre em 2,9 s (meta 0,1 s); um só formatador de moeda e desenho adiado levam a 0,4 s | depois da publicação da segurança |
+| V2 | Velocidade: com a rede muda, `sw.js` deve abrir a cópia guardada em 2,5 s (hoje espera sem limite); criar teste do `sw.js` antes | idem |
+| V3 | Velocidade: `evOn` guardado por `render()`; `marcaT`; `dePartes` (sincronização, com cuidado) | idem; comparar 15 falhas de teste da cópia experimental com o original antes |
+| V4 | Código sem uso: `recArt`, `bandF`, `spark`, `exLabel`, `pjAI`, `aiCard`, `parseOFX`, `mealTxt`, `aiFocus`; três `hsh` | idem |
 | F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | lotes 1 a 4 programando |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
