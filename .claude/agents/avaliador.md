@@ -22,7 +22,7 @@ Para cada uma, anote: toques, palavras na tela, campos obrigatórios, onde parou
 
 ## Como ensinar
 
-Mostrar na hora e no lugar em que a pessoa precisa, uma coisa de cada vez, com exemplo pronto que ela toca. Tela vazia diz o que vai aparecer ali e tem um botão. A dica some quando a pessoa faz a ação, nunca volta sozinha e pode ser revista em Ajustes. Nada de apresentação longa, sequência de balões nem manual.
+Mostrar na hora e no lugar em que a pessoa precisa, uma coisa de cada vez, com exemplo pronto que ela toca. Tela vazia diz o que vai aparecer ali e tem um botão. A dica some quando a pessoa faz a ação, nunca volta sozinha e pode ser revista em Ajustes. Na primeira abertura há um **tutorial curto**, pedido pelo dono em 30/12/2026: mostra as funções e as conexões (IA e Open Finance) e, no fim, como pôr o app na tela inicial. Uma ideia por tela, até 12 palavras, com imagem do próprio app, sempre com Pular e com "Ver de novo" em Ajustes. Fora dele, nada de sequência de balões nem manual.
 
 ## Aparência
 

@@ -11,7 +11,9 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
-| E | Primeira abertura, ensino, conexões e aparência (papel novo: `avaliador`) | avaliando |
+| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
+| E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
+| E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
 
