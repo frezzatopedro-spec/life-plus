@@ -17,6 +17,8 @@ Se você não puder chamar outros agentes, faça os papéis um de cada vez, na m
 
 ## Prioridade
 
+**Agora (dono, 30/12/2026):** segurança das informações dos usuários, não confundir as bases de dados e uso por múltiplos usuários vêm antes de todo o resto. Nada é publicado sem a prova de duas contas e de dois aparelhos.
+
 P0 perda de dado, segurança ou app que não abre · P1 conta errada ou função quebrada · P2 atrapalha o uso ou o acesso · P3 polimento. Melhorias: (ganho para a pessoa × frequência de uso) ÷ esforço, com preferência para as que tiram uma decisão da cabeça dela.
 
 Defeitos antes de novidades, e no máximo uma novidade grande por ciclo. Metade do valor está em simplificar: tirar conta.
