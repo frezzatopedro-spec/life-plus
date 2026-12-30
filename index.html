@@ -196,7 +196,7 @@ summary>.g{flex:1}
 .aiprop{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1.5px solid var(--ac)}
 .wkn{display:flex;align-items:center;gap:6px;margin:2px 0 4px}.wkn>.g{flex:1;text-align:center;font-size:14px;color:var(--mut);font-weight:600}.wkn .ic2{min-height:36px;min-width:36px;height:36px;width:36px}
 /* chaves e segredos: escondidos como senha, mas sem o navegador oferecer "Salvar senha?" */
-input.sec{-webkit-text-security:disc;text-security:disc;font-family:inherit}
+input.sec{margin-top:0;-webkit-text-security:disc;text-security:disc;font-family:inherit}
 input.sec:placeholder-shown{-webkit-text-security:none}
 @media(min-width:600px){.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}
 .two>*+*{margin-top:14px}@media(min-width:600px){.two>*+*{margin-top:0}}
@@ -412,6 +412,34 @@ a.btn.p{background:var(--ac-btn);border-color:var(--ac-btn);color:var(--ac-on)}
 .xgf{max-width:360px;margin:0 auto 6px;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#fff}.xgf img{display:block;width:100%;height:100%;object-fit:contain}
 img.xgt{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:10px}
 .xth img.xgt{height:100%;border-radius:0}.gth img.xgt{width:auto;height:100%;margin:0 auto;border-radius:12px}
+/* tutorial do primeiro acesso: faixa na cor da área com a prévia, uma frase e os botões embaixo */
+#app.tmode{padding-bottom:0}
+.tut{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.tut-b{--surf:var(--ac-t);flex:1;display:flex;flex-direction:column;background:var(--ac-t);margin:0 calc(50% - 50vw);padding:calc(6px + env(safe-area-inset-top)) calc(50vw - 50%) 20px;border-radius:0 0 32px 32px}
+.tut-h{display:flex;align-items:center;gap:8px;min-height:52px;margin:0 -8px}.tut-h>button{min-width:64px;padding:8px}.tut-h>button:first-child{justify-content:flex-start}.tut-h>button:last-child{justify-content:flex-end}.tut-h>span{width:64px;flex:none}
+.tut-d{flex:1;display:flex;justify-content:center;gap:6px}.tut-d i{width:7px;height:7px;border-radius:99px;background:color-mix(in srgb,var(--ac-ink) 28%,transparent);transition:width .2s}.tut-d i.on{width:20px;background:var(--ac-ink)}
+.tut-p{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%;max-width:340px;margin:0 auto;padding:4px 0}
+.tut-t{text-align:center;padding:20px 0 14px;min-height:132px;display:flex;flex-direction:column;justify-content:center}.tut-t.so{min-height:0}.tut-t h1{font-size:clamp(25px,7.6vw,30px);line-height:1.15;letter-spacing:-.025em;text-wrap:balance}.tut-t p{font-size:17px;color:var(--mut);margin:8px 0 0;text-wrap:balance}
+.tut-a{display:flex;flex-direction:column;gap:6px;min-height:calc(118px + env(safe-area-inset-bottom));padding-bottom:calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:var(--bg)}.tut-a.so{min-height:0;padding-top:12px}.tut-a .p{min-height:54px;border-radius:16px;font-size:17px}
+.tut .mv{animation:tutin .26s ease-out}.tut .mv.vo{--tx:-14px}
+@keyframes tutin{from{opacity:0;transform:translateX(var(--tx,14px))}}
+.tcd{--surf:var(--bg);background:var(--bg);border-radius:20px;padding:14px;box-shadow:0 14px 30px -18px rgba(16,32,26,.45)}
+.tcd .li{padding:9px 0}.tcd .li:last-child{padding-bottom:0}.tcd .big{font-size:44px}.tcd .tdo:last-child{padding-bottom:0}.tcd .xth{width:56px;height:56px}
+.tcd .sets span{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:600}.tcd .sets .on2{background:var(--ac-btn);border-color:var(--ac-btn);color:var(--ac-on)}
+.tut .crz{width:min(100%,290px);margin:0 auto}.tut .crz button{font-size:14px}
+.tbal{align-self:flex-end;max-width:86%;background:var(--ac-btn);color:var(--ac-on);border-radius:18px 18px 4px 18px;padding:9px 14px;font-weight:600;font-size:15px}
+.tln{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ac-ink)}.tln .ico{width:52px;height:52px;border-radius:16px;background:var(--bg)}.tln .logo{width:34px;height:34px}.tln>i{width:34px;border-top:3px dotted currentColor}
+.tph{width:168px;margin:0 auto;border:5px solid var(--ink);border-radius:26px;background:var(--bg);padding:26px 14px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tph i{aspect-ratio:1;border-radius:9px;background:color-mix(in srgb,var(--ink) 11%,transparent)}.tph span{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:var(--bg);box-shadow:0 0 0 2px var(--ac),0 0 0 7px color-mix(in srgb,var(--ac) 25%,transparent)}.tph .logo{width:24px;height:24px}
+.tst{list-style:none;margin:0;padding:0;text-align:left}.tst li{display:flex;align-items:center;gap:12px;padding:8px 0;font-weight:600;font-size:16px;line-height:1.3}.tst small{display:block;font-size:14px;font-weight:400;color:var(--mut)}.tst .ico .logo{width:24px;height:24px}
+.tgo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tgo button{flex-direction:column;gap:10px;min-height:clamp(108px,17vh,136px);border:0;border-radius:22px;background:var(--ac-t);color:var(--ink);font-size:16px;font-weight:700;line-height:1.2;padding:12px 8px}.tgo .ico{width:52px;height:52px;border-radius:16px;background:var(--bg)}
+.tut-a .row button{padding-left:4px;padding-right:4px}
+.tut-g{padding-top:env(safe-area-inset-top)}.tut-g .tut-a{position:static}.tut-h h1{flex:1;text-align:center;font-size:18px;white-space:nowrap}
+@media (min-height:760px){.tut-p{max-width:356px;gap:14px}.tut-p .tcd{padding:18px}.tut-p .tcd .li{padding:13px 0}.tut-p .tcd .li:last-child{padding-bottom:0}}
+@media (max-height:640px){.tut-b{padding-bottom:12px}.tut-t{padding:12px 0 8px;min-height:104px}.tut-t p{font-size:15px;margin-top:4px}.tut-t h1{font-size:24px}.tut .crz{width:236px}.tut .crz button{font-size:11px}.tcd{padding:12px}.tcd .li~.li~.li,.tcd .hero~.li~.li,.tcd .lead~.li~.li{display:none}.tph{width:112px;padding:16px 9px 10px;gap:7px}}
+@media (max-height:479px){.tut-a{position:static}}
+@media (max-height:479px) and (min-width:560px){#app.tmode{max-width:none;padding:0}.tut:not(.tut-g){position:relative;justify-content:center;padding:0 calc(20px + env(safe-area-inset-right)) 0 calc(50% + 10px)}.tut:not(.tut-g)>.tut-b{position:absolute;left:0;top:0;bottom:0;width:calc(50% - 10px);margin:0;padding:6px 20px 12px calc(20px + env(safe-area-inset-left));border-radius:0 28px 28px 0}
+.tut-t,.tut-t.so{min-height:0}.tut:not(.tut-g) .tut-a{min-height:0;padding-bottom:6px}.tut .crz{width:210px}.tgo button{flex-direction:row;justify-content:flex-start;text-align:left;min-height:72px;padding:10px 12px;font-size:15px}.tgo .ico{width:40px;height:40px;flex:none}.tst li{padding:4px 0}.tut-g{padding:0 16px}}
+body:has(#app.tmode) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top))}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -437,6 +465,9 @@ img.xgt{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:
 <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.2 4 4 0 0 1-.3 7.8z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-3.8L16 7"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/></symbol>
+<symbol id="i-addsq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.4"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
@@ -1685,7 +1716,7 @@ X('Alongamento de panturrilha','along',0,['corpo'],['pant'],[],P('s',[{hip:[130,
 X('Alongamento de tríceps','along',0,['corpo'],['tri'],['dors'],P('s',[{...STD,ua:-6,fa:-176},{...STD}],{st:1}),['Leve um braço para cima e dobre o cotovelo atrás da cabeça.','Com a outra mão, empurre o cotovelo devagar.','Segure 20 a 30 segundos e troque.']);
 X('Postura da cobra','along',0,['corpo'],['abd'],['lomb'],P('s',[{hip:[92,202],to:90,a1:[6,204],o1:[0,210],kb:1,h1:[146,206],eb:1},{to:56}],{T:3000}),['Deite de barriga para baixo com as mãos ao lado do peito.','Estique os braços devagar, levantando o peito e deixando o quadril no chão.','Segure alguns segundos e desça.']);
 
-function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{},pln:{},plc:{},pgo:{},pgd:{},pgs:{},pgn:{},nv:false,nvt:0,pl:{},plw:{},ld:{},dsm:{}}}
+function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{},pln:{},plc:{},pgo:{},pgd:{},pgs:{},pgn:{},nv:false,nvt:0,pl:{},plw:{},ld:{},dsm:{},tut:0}}
 // td: dia em que o exemplo foi criado (para depois saber o que é exemplo e o que é da pessoa)
 function demo(td){td=td||today;const D=blank(),ym=td.slice(0,7);D.demo=true;
  for(let i=12;i>=1;i--)D.hist[addDays(td,-30*i)]=Math.round(7800+(10250-7800)*(12-i)/12+140*Math.sin(i*1.7));
@@ -1750,6 +1781,7 @@ function normalize(){const D=blank();
  if((S.xm||0)<2){S.ev.forEach(e=>{if(e.i&&!e.x){const k=evKind(e.t,'',isCardAc(e.ac),e.v);if(k){e.x=k;if(k==='fat')e.c='cartao'}}})}if((S.xm||0)<4)S.xm=4;
   if(S.xm<5){for(const d in S.water){const v=+S.water[d]||0;if(v>0&&v<=40)S.water[d]=v*250;else if(!(v>0))delete S.water[d]}S.xm=5}
  {const M={};for(const k in S.imap)if(typeof S.imap[k]==='string'&&S.imap[k])M[String(k).slice(0,80)]=S.imap[k].slice(0,40);S.imap=M;S.imh=S.imh.filter(x=>x&&typeof x.s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)).map(x=>({s:x.s.slice(0,40),d:x.d,n:String(x.n||'').slice(0,60)})).slice(-80)}
+ S.tut=S.tut===1?1:0; // 1: já viu (ou pulou) o tutorial
  S.nvt=S.nv&&S.nvt>0&&S.nvt<4e12?Math.round(S.nvt):0; // desde quando os valores não vão para a IA
  normBancos();for(const d in S.od){const L=diaOk(d)&&Array.isArray(S.od[d])?S.od[d].filter(x=>typeof x==='string'&&/^\w{0,24}\|-?\d+\|\w{1,14}$/.test(x)).slice(-200):[];if(L.length)S.od[d]=L;else delete S.od[d]}
  S.goals=S.goals.filter(g=>g&&g.n&&+g.v>0&&/^\d{4}-\d{2}$/.test(g.d)).map(g=>{const o={n:String(g.n),v:+g.v,s:+g.s||0,d:g.d};if(typeof g.acc==='string'&&g.acc)o.acc=g.acc;const h=Array.isArray(g.h)?g.h.filter(x=>Array.isArray(x)&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&+x[1]).map(x=>[x[0],+x[1]]):[];if(h.length)o.h=h;return o});if(![60,90,120].includes(S.rest))S.rest=90;
@@ -2031,7 +2063,7 @@ function apply(docs){const N={},A={};let fut=0;
    normalize();for(const k in N)P[k]={c:N[k],e:[]};if(N.core)forma(P,j,textos(c));if(!S.demo&&Object.keys(N).some(k=>/^reg-/.test(k)&&!(N[k].p>2)))curaTlog(S);CL.fa=CL.fv=null}
   if(juntou&&mA&&!S.demo&&!(W&&W.x===mA)){CL.b.mg=mA;CL.vA=A}
   if(CL.cj&&cheia&&!S.demo)valAnota(m);
-  delete CL.b.m;CL.s0=null;CL.vazia=!cheia}
+  delete CL.b.m;CL.s0=null;CL.vazia=!cheia;if(CL.vazia)tutConta()}
  else{const B={},T={};let mu=false,bv=null,vl=false;const nv={};
   for(const k of new Set([...Object.keys(P),...Object.keys(N)])){const r=P[k],t=N[k],v=VC(r);
    if(!t){if(v)B[k]=T[k]=v.j;continue}
@@ -2133,7 +2165,7 @@ const CONTA=[['treino','treinos',o=>new Set([...Object.keys(o.tlog),...Object.ke
 const aMais=(a,b)=>CONTA.map(([s,p,f])=>[f(b)-f(a),s,p]).filter(x=>x[0]>0).map(([n,s,p])=>`${n} ${n===1?s:p}`);
 const emFrase=L=>{const M=L.length>4?[...L.slice(0,3),'outros registros']:L;return M.length>1?M.slice(0,-1).join(', ')+' e '+M[M.length-1]:M.join('')};
 // só configurações vazias ou de exemplo? (nada que a pessoa tenha anotado)
-const vazio=o=>{const b=normal(blank());return Object.keys(o).every(k=>['demo','setup','xm','hist','pln','plc','pgd','pgo','pgs','pgn','pl','plw','ld','dsm'].includes(k)||igual(o[k],b[k]))};
+const vazio=o=>{const b=normal(blank());return Object.keys(o).every(k=>['demo','setup','tut','xm','hist','pln','plc','pgd','pgo','pgs','pgn','pl','plw','ld','dsm'].includes(k)||igual(o[k],b[k]))};
 // guarda à parte o que estava no aparelho, sem o exemplo. Se já há uma cópia, junta as duas
 function guarda(o){o=normal(copia(semExemplo(o)));if(vazio(o))return true;const a=lsJ('life-antes-conta');let n=o,ant=[];
  // já havia uma cópia: os registros se somam, e os valores dela ficam anotados à parte (_ant)
@@ -2231,7 +2263,7 @@ const recBtn=()=>{const{L,D}=achei(),dn=recDono();return(L.length?`<button class
 /* ---- de quem são os dados deste aparelho ----
    O dono é o uid em 'life-base' ('' = nunca houve login; '?' = houve, no app antigo, e não dá para saber de quem). Outra pessoa entrou: o que é do dono
    vai para as mesmas chaves com '@uid' no fim e volta quando ele voltar. 'life-ep' muda a cada saída ou troca: aba com a marca antiga esquece tudo e não grava. */
-const DONO=['life','life-base','life-antes-conta','life-antes-correcao','life-antes-velha','life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val','life-chat','life-gmk','life-gmm','life-dsk','life-pgc','life-pgd','life-pgs','life-pgh','life-tmr','life-hnf','life-bk','life-ilegivel','life-su'];
+const DONO=['life','life-base','life-antes-conta','life-antes-correcao','life-antes-velha','life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val','life-chat','life-gmk','life-gmm','life-dsk','life-pgc','life-pgd','life-pgs','life-pgh','life-tmr','life-hnf','life-bk','life-ilegivel','life-su','life-tut','life-gmt'];
 // anotações e chaves deste aparelho usado sem conta. Quem entra diz se são dela; se forem de outra pessoa ('life-sep'), ficam em '@local' e voltam quando ela sair
 const SEP=()=>lsG('life-sep')==='1',temLocal=()=>!FBU&&!(CL.b&&CL.b.uid)&&(!vazio(normal(copia(semExemplo(S))))||lsG('life-gmk')!==null||lsG('life-pgc')!==null);
 function localVai(){const K=DONO.map(k=>[k,lsG(k)]).filter(x=>x[1]!==null),desfaz=()=>{K.forEach(([k])=>lsS(k+'@local',null));K.forEach(([k,v])=>lsS(k,v));return false};if(DONO.some(k=>lsG(k+'@local')!==null))return false;
@@ -2244,7 +2276,7 @@ const deQuem=()=>{const e=CL.ep;return()=>CL.ep===e&&!velha()&&CL.ep===e};
 // a memória da aba volta ao que era ao abrir o app: campos, conversas, anexos, receita lida, senha de PDF, cronômetro
 function zeraV(){ACB=0;const dd=V.pg==='home'&&['dados','convite'].includes(V.sub)&&V.sub;if(VQS.ab)try{VQS.ab.abort()}catch(e){}if(CHS2.ctl)try{CHS2.ctl.abort()}catch(e){}CHS2.busy=CHS2.ctl=null;const vx=VOX;VOX=null;if(vx)try{vx.stop()}catch(e){}aiStopSay();
  if(V.timer){clearInterval(TI);TI=0;const el=$('timer');el.style.display='none';el.innerHTML='';document.body.classList.remove('tmr')}
- for(const k in V)delete V[k];Object.assign(V,JSON.parse(VZ));if(dd)V.sub=dd;CH=null;OFB=0;OFE=OFW='';OFN=null;OFF={q:'',st:'',L:[]};AKE='';AKB=0;ACE='';AIE='';aiSD=[];AIU=AIPJ=null;SUG='';TELA.exd={};DIA=null;NCZ=null;NCO.clear();NCN.clear();clearTimeout(tm);$('toast').firstChild.textContent='';$('toast').style.display='none'}
+ for(const k in V)delete V[k];Object.assign(V,JSON.parse(VZ));if(dd)V.sub=dd;CH=null;OFB=0;OFE=OFW='';OFN=null;OFF={q:'',st:'',L:[]};AKE='';AKB=0;ACE='';AIE='';aiSD=[];AIU=AIPJ=null;SUG='';TUG='';TUX=null;TELA.exd={};DIA=null;NCZ=null;NCO.clear();NCN.clear();clearTimeout(tm);$('toast').firstChild.textContent='';$('toast').style.display='none'}
 // esquece o que está na memória e lê de novo o que está no aparelho
 function rele(){accStop();const w=abreLife();let o=null;try{o=JSON.parse(w)}catch(e){}const ha=ehO(o);if(ha)delete o._v;S=ha?o:demo();normalize();leVersao(ha?w:null);CL.nl=false;CL.bt=null;CL.b=ha?baseL(S,CL.va.split(' ')[0],CL.lt):null;CL.vA=null;CL.s0=null;CL.fa=CL.fv=null;CL.vazia=false;U=UD=UX=null;zeraV()}
 const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marcaT(raw)];/* gravado pelo app antigo: o próprio texto dá o id */CL.hv.clear();CL.av=[];CL.avp=false;CL.ka=null;CL.tv=lsG('life-velho')!==null||lsG('life-nova')!==null;CL.raw=raw;CL.lt=ha?d.j:null;CL.va=d.v.join(' ');if(d.v[0])conhece(d.v[0],d.j)};
@@ -2875,8 +2907,8 @@ function tipsT(){const n7=[0,1,2,3,4,5,6].filter(i=>treinou(addDays(today,-i))).
 
 /* ================= alimentação (telas) ================= */
 function selPanel(){const f=getFood(V.fsel);if(!f)return'';return`<div class="pn" style="margin:10px 0"><div class="row nw2"><span class="ico">${ic('food')}</span><span class="g"><b>${esc(f[0])}</b><span class="mut" style="display:block">${/^1 porção\b/.test(f[1])?'':'1 porção = '}${esc(f[1])} · ${num(f[2],0)} kcal · ${num(f[3],1)} g de proteína</span></span></div><div style="margin-top:12px">${fld('Refeição',`<select id="fm">${opt(Object.entries(MEALS).slice(0,4),mealNow())}</select>`)}</div><p class="mut" style="margin-bottom:6px">Quantas porções? Toque para registrar:</p><div class="row" style="gap:8px">${[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2'],[3,'3']].map(([q,l])=>`<button class="p chip" style="min-width:50px" onclick="addSel(${q})">${l}</button>`).join('')}<button class="q" onclick="V.fsel=null;render()">Cancelar</button></div>${(P=>P.g?`<div class="row nw2" style="margin-top:10px;gap:8px"><input id="fgq" class="g" inputmode="decimal" placeholder="Ou digite em ${P.u}: ex. ${P.g===100?150:P.g}" aria-label="Quantidade em ${P.u}" onkeydown="if(event.key==='Enter'){event.preventDefault();addG(${P.g})}"><button class="p" onclick="addG(${P.g})">Registrar</button></div>`:'')(Object.assign(parsePortion(f[1]),{u:/ml/.test(f[1])?'ml':'gramas'}))}${typeof V.fsel==='number'&&V.fsel>=NFT?'<p class="mut" style="margin:8px 0 0;font-size:13px">Valores da Tabela TACO (Unicamp), por 100 g.</p>':''}</div>`}
-// porção em gramas (ou ml): vira a fração da porção da lista
-function addG(pg){const v=+numFix(String(($('fgq')||{}).value||'').trim());if(!(v>0&&v<=5000)){toast('Digite a quantidade, por exemplo 150.');return}addSel(v/pg)}
+// porção em gramas (ou ml): vira a fração da porção da lista; campo vazio = 1 porção
+function addG(pg){const t=String(($('fgq')||{}).value||'').trim(),v=+numFix(t);if(!t){addSel(1);return}if(!(v>0&&v<=5000)){toast('Digite a quantidade, por exemplo 150.');return}addSel(v/pg)}
 function foodRes(){const q=norm(V.fq).replace(/[-–]/g,' ').trim(),h=selPanel();
  if(!q){const d=FD();return h+(S.combo.length?`<h3>Minhas refeições · um toque registra tudo</h3>${S.combo.map(comboRow).join('')}`:'')+dayList(S.food[d]||[],d)}
  const ws=q.split(/\s+/),tx=f=>norm(f[0]+' '+(f[6]||'')).replace(/[-–(),.’']/g,' '),hit=f=>{const t=tx(f);return ws.every(w=>t.includes(w))},R=[],add=id=>{if(!R.includes(id))R.push(id)};
@@ -6636,8 +6668,9 @@ const ruimBtn=()=>ruimGet()?`<div class="callout" style="display:block;padding:1
 const bkHTML=cloud=>`<p class="mut" style="margin:0 0 12px">${FBU?'Seus dados ficam salvos na sua conta do Life+ e aparecem em todos os aparelhos em que você entrar. A cópia abaixo é uma garantia extra.':cloud?'Seus dados ficam salvos na sua conta do Claude, numa área privada, e aparecem no celular e no computador. A cópia abaixo é uma garantia extra.':`Seus dados ficam só neste aparelho${accOn()?' (entre na conta, acima, para guardá-los na nuvem)':''}. ${temArq()?'Baixe o arquivo e guarde num lugar seguro; para restaurar, escolha o arquivo ou cole o texto aqui.':'Copie o texto e guarde num lugar seguro; para restaurar, cole aqui e toque em Restaurar.'}`}</p>${DL?`<div class="row" style="margin:4px 0 12px"><button class="p" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button><button onclick="dlCsv()">${ic('download')}Lançamentos (.csv)</button><button onclick="dlFood()">${ic('download')}Alimentação (.csv)</button><button onclick="dlBody()">${ic('download')}Água, peso e sono (.csv)</button><button onclick="dlIcs()">${ic('cal')}Agenda do celular (.ics)</button></div><p class="mut" style="margin:-4px 0 12px;font-size:14px">Agenda: contas a pagar, tarefas e prazos dos próximos 12 meses, com lembrete às 9h. Abra o arquivo no celular para juntar à sua agenda.</p>`:temArq()?`<button class="p" style="margin:4px 0 12px" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button>`:''}${ruimBtn()}<textarea id="bk" rows="3" aria-label="Cópia dos dados"></textarea><div class="row" style="margin-top:8px"><button class="${temArq()?'':'p'}" onclick="copyBk()">Copiar meus dados</button><button onclick="restore()">Restaurar o texto colado</button></div><label class="fbtn" style="margin-top:12px">${ic('upload')}<span>Restaurar de um arquivo .json</span><input type="file" accept=".json,application/json,.txt" onchange="restoreFile(this)"></label><p id="bkm" class="mut" role="status"></p><button class="dg" onclick="if(V.cf!=='all'){V.cf='all';render();return}V.cf=null;apagaTudo()">${ic('trash')}${V.cf==='all'?'Toque de novo para apagar tudo':'Apagar tudo e começar do zero'}</button>${V.cf==='all'?`<p class="dn" role="alert" style="margin:4px 0 0">Isso apaga saúde, dinheiro, projetos, as conversas com a IA e os registros guardados neste aparelho para recuperar.${cloud?' Os seus outros aparelhos ligados à conta também ficam vazios.'+(Object.keys(CL.docs||{}).some(k=>!k.startsWith('v4-'))?' Uma cópia feita por versões antigas do app continua guardada na sua conta, sem aparecer aqui.':''):''} Faça uma cópia antes, se quiser guardar.</p>`:''}`;
 function home(){const cloud=['ok','saving','conn'].includes(CL.st),P=V.sub||S.plc.s?null:planoDia();
  const bar=`<div class="bar0"><h1>${LOGO}Life+</h1><button class="st q" style="min-height:40px;padding:0 6px" aria-label="Conta e sincronização: ${ST[CL.st][1]}" onclick="go({pg:'home',sub:'dados'})">${stTxt()}</button>${menuBtn()}</div>`;
- if(V.sub==='dados')return bar+subTop('Início',"go({sub:null})",'Ajustes','')+`<div id="aj-conta">${accCard()}</div><div style="height:16px"></div><div id="aj-ia">${aiCfg()}</div><div id="aj-tema">${temaCard()}</div><h2 id="aj-bk" style="margin:26px 0 10px">Cópia de segurança</h2><div class="pn">${bkHTML(cloud)}</div><div id="aj-upd">${updCard()}</div>`;
+ if(V.sub==='dados')return bar+subTop('Início',"go({sub:null})",'Ajustes','')+`<div id="aj-conta">${accCard()}</div><div style="height:16px"></div><div id="aj-ia">${aiCfg()}</div><div id="aj-tema">${temaCard()}</div><h2 id="aj-bk" style="margin:26px 0 10px">Cópia de segurança</h2><div class="pn">${bkHTML(cloud)}</div><h2 style="margin:26px 0 0">Conhecer o app</h2><div class="lrs">${wDone()||window.claude?'':instRow()}${tutRow()}</div><div id="aj-upd">${updCard()}</div>`;
  if(V.sub==='ia'){const a=V.ai||'tudo';return bar+subTop('Início',"go({sub:null})",'Perguntar à IA','Converse com um especialista aqui no app ou copie um resumo dos seus dados para colar no Gemini ou em outro assistente.')+lsec('Conversar no app',['nutri','treino','fin','proj'].map(k=>lrow(PERS[k].ic,PERS[k].n,chLoad()[k].length?'Conversa em andamento':'Nova conversa',`toChat('${k}')`)))+`<h2 style="margin:26px 0 0">Copiar um resumo</h2>`+`<div class="seg" role="tablist" aria-label="Assunto" style="margin:10px 0 12px">${[['tudo','Tudo'],['saude','Saúde'],['fin','Dinheiro'],['proj','Projetos']].map(([k,n])=>`<button class="${a===k?'on':''}" role="tab" aria-selected="${a===k}" onclick="V.ai='${k}';V.aq=null;render()">${n}</button>`).join('')}</div><p class="mut" style="margin:0 0 2px">Perguntas prontas (opcional):</p>${aiChips(a)}${aiQin(a)}<textarea id="aisum" rows="14" readonly aria-label="Resumo dos seus dados para a IA">${esc(aiSum(a,aiQ(a)))}</textarea><button class="p w" style="margin-top:8px" onclick="aiCopy()">${ic('copy')}Copiar resumo</button>${dsLink}<p id="aim" class="mut" role="status" style="margin:6px 0 0"></p><p class="mut" style="margin-top:10px">Revise antes de colar: o texto tem seus números. Nada é enviado pelo app.</p>${aiBack()}`}
+ if(V.sub==='inst')return bar+subTop('Início',"go({sub:null})",'Pôr na tela inicial','')+instPg();
  if(V.sub==='convite')return`<div class="bar0"><h1>${LOGO}Life+</h1></div>`+convView();
  if(V.sub==='wid')return bar+subTop('Início',"go({sub:null})",'Widgets','')+widView();
  if(V.sub==='sem')return bar+subTop('Início',"go({sub:null})",'Resumo da semana','')+weekRev();
@@ -6659,9 +6692,9 @@ function setupView(){const s=V.su;let b;
  return`<div class="bar0"><h1>${LOGO}Configurar</h1><button class="q" onclick="V.su=0;go({pg:'home'})">Sair</button></div><p class="mut" style="margin:0 0 6px">${s>3?'Concluído':`Passo ${s} de 3`}</p><div class="steps">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="pn"${s<4?' oninput="suForm()" onchange="suForm()"':''}>${b}</div>`}
 
 /* ================= navegação ================= */
-const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,dd:null,cpa:{},rpo:null,hxe:null,hxn:6,trn:8,rcn:6,exn:null,tq:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null};
+const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,dd:null,cpa:{},rpo:null,hxe:null,hxn:6,trn:8,rcn:6,exn:null,tq:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null,tut:0,tug:null,tutr:0,tutd:0,tutn:0,tutc:0};
 let VZ='{}'; // V como é ao abrir o app (guardado na partida, com o que as outras seções acrescentam)
-function go(o){const prev=snap();if(!('dd' in o)&&('day' in o||'pg' in o||'tab' in o))V.dd=null;Object.assign(V,{rpo:null,hxe:null,hxn:6,trn:8,rcn:6});V.pgl='';V.cf=null;V.pp=null;V.rv=null;V.qm=0;V.qs={};if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,pgc:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false});
+function go(o){const prev=snap();if(!('dd' in o)&&('day' in o||'pg' in o||'tab' in o))V.dd=null;Object.assign(V,{rpo:null,hxe:null,hxn:6,trn:8,rcn:6});V.pgl='';V.cf=null;V.pp=null;V.rv=null;V.qm=0;V.qs={};if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,pgc:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false,tut:0,tug:null});
  if('tab' in o&&!('sub' in o))Object.assign(V,{sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,day:null,exn:null,tw:false,edit:false,fsel:null,wedit:false,ab:0,fo:0,nc:false});
  if(!('menu' in o))V.menu=false;if('pj' in o||'pg' in o){V.org=false;V.dtb=null;V.lke=null}Object.assign(V,o);
  if(NK.some(k=>prev[k]!==V[k]))navMudou(prev);V._nav=NK.some(k=>prev[k]!==V[k])?1:0;$('toast').style.display='none';render();window.scrollTo(0,0);if(V.anc){const e=$(V.anc);V.anc=null;if(e)e.scrollIntoView({block:'start'})}}
@@ -6672,6 +6705,7 @@ async function wakeSet(on){try{if(on&&!WLK&&navigator.wakeLock&&document.visibil
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWant())wakeSet(true)});
 function render(){PGM=null;today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
  if(WID){app.className='wmode';html=widPage()}
+ else if(tutVe()){app.className='tmode';html=tutView()}
  else if(V.su){app.className='';html=setupView()}
  else if(V.menu){app.className='';html=menuView()}
  else if(p==='home'||!AREAS[p]){app.className='';html=home()}
@@ -6799,7 +6833,7 @@ function qaForm(){return V.qa==='g'?`<div class="pn fi" style="margin-top:10px">
 let INST=null;const instNo=()=>{try{return!!localStorage.getItem('life-inst')}catch(e){return false}};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if(S&&V.pg==='home')softRender()});
 window.addEventListener('appinstalled',()=>{INST=null;if(S&&V.pg==='home')softRender()});
-async function instGo(){const e=INST;if(!e)return;INST=null;try{e.prompt();const c=await e.userChoice;if(c&&c.outcome!=='accepted')localStorage.setItem('life-inst','1')}catch(x){}render()}
+async function instGo(){const e=INST,eu=deQuem();if(!e)return;INST=null;try{e.prompt();const c=await e.userChoice;if(!eu())return;if(c&&c.outcome!=='accepted')localStorage.setItem('life-inst','1');else if(c){V.insk=1;toast('Pronto! O ícone do Life+ está na tela inicial.');if(V.tut==='inst')tutPoe('fim')}}catch(x){}render()}
 let DL=null;
 async function initDL(){try{if(window.claude&&typeof window.claude.use==='function'){DL=await window.claude.use('downloads');if(DL&&V.pg==='home')softRender()}}catch(e){DL=null}}
 // no claude.ai depende da permissão da página; no site é o próprio navegador
@@ -6856,12 +6890,14 @@ const aiP=()=>({n:'Gemini'});
 // chaves do Google: formato antigo "AIza…" e o novo "AQ.Ab…" (o único que o AI Studio cria desde maio de 2026)
 const keyClean=v=>String(v||'').replace(/\s+/g,'').replace(/^["'`“”‘’]+|["'`“”‘’]+$/g,'');
 let AKE='',AKB=0;
+// chave guardada sem falar com o Google: 'life-gmt' = 1 até o primeiro teste ou a primeira resposta
+const aiFalta=()=>lsG('life-gmt')==='1';
 async function aiKeySet(v){let off=1;v=keyClean(v);AKE='';
  if(v&&/[•*…]|\.\.\./.test(v)){AKE='Essa é a versão escondida da chave (com “…” ou “•”). No AI Studio, abra a chave e toque em “Copy key” (Copiar) para pegar ela inteira.';render();return}
  if(v&&!/^[\w.\-]{20,}$/.test(v)){AKE='Essa chave não parece certa. Ela começa com “AQ.” ou “AIza”. Copie de novo no Google AI Studio.';render();return}
  if(v&&navigator.onLine!==false){AKB=1;render();const eu=deQuem(),t=await aiModels(v);if(!eu())return;AKB=0;
   off=t.off;if(t.err){AKE=t.err;render();return}}
- try{if(v)localStorage.setItem(AIK,v);else{localStorage.removeItem(AIK);localStorage.removeItem(GMK)}}catch(e){toast('Este navegador não deixou guardar a chave.');return}V.aik=null;gmOk='';keysPush(v?'':'g');toast(!v?'Chave apagada.':off?'Chave guardada, ainda sem teste: não consegui falar com o Google.':'IA ligada e testada.');render();if(v){const d=aiPageK()&&chDraft(aiPageK());if(d){const el=$('aiq');if(el)el.focus()}}}
+ try{if(v)localStorage.setItem(AIK,v);else{localStorage.removeItem(AIK);localStorage.removeItem(GMK)}}catch(e){toast('Este navegador não deixou guardar a chave.');return}lsS('life-gmt',v&&off?'1':null);V.aik=null;gmOk='';keysPush(v?'':'g');toast(!v?'Chave apagada.':off?'Chave guardada, ainda sem teste: não consegui falar com o Google.':'IA ligada e testada.');render();if(v){const d=aiPageK()&&chDraft(aiPageK());if(d){const el=$('aiq');if(el)el.focus()}}}
 // pergunta ao Google quais modelos essa chave enxerga e guarda os grátis em ordem (assim o app não quebra quando o Google troca os nomes)
 async function aiModels(key){let r;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':key}})}catch(e){return{off:1}}
  if(!r.ok){const c=r.status;if(c===400||c===401||c===403)return{err:await aiErr(r)};return{off:1}}
@@ -6873,19 +6909,19 @@ async function aiModels(key){let r;try{r=await fetch('https://generativelanguage
 async function aiKeyTest(){const k=aiKey();if(!k)return;AKE='';AKB=1;render();const eu=deQuem(),t=await aiModels(k);let msg='';
  if(t.err)msg=t.err;else if(t.off)msg='Sem conexão com o Google agora. Confira a internet e tente de novo.';
  else{try{const r=await aiCall('Responda só com: ok',[{text:'teste'}],{max:20,temp:0});if(r&&r.ok)msg='';else msg=r?await aiErr(r):'O Gemini não respondeu.'}catch(e){msg='Sem conexão com o Google agora. Confira a internet e tente de novo.'}}
- if(!eu())return;AKB=0;AKE=msg;render();if(!msg)toast(`Funcionando: ${gmOk||GMM[0]}.`)}
+ if(!eu())return;AKB=0;AKE=msg;if(!msg)lsS('life-gmt',null);render();if(!msg)toast(`Funcionando: ${gmOk||GMM[0]}.`)}
 // só modelos com plano sem cobrança (nunca Pro); se um sair do ar, não existir ou estourar o limite, tenta o próximo
 const GMM0=['gemini-3.8-flash','gemini-3.6-flash','gemini-3-flash-preview','gemini-flash-latest','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-flash-lite-latest','gemini-2.5-flash','gemini-2.5-flash-lite'],GMK='life-gmm';
 // modelo "flash" de texto (os grátis); fora Pro, Argon, imagem, voz, vídeo e afins
 const gmFree=n=>/flash/.test(n)&&!/pro|argon|image|tts|live|audio|embed|transcrib|translate|robot|computer|native|veo|lyria/.test(n);
 let GMM=(()=>{try{const o=JSON.parse(localStorage.getItem('life-gmm')||'null');if(o&&Array.isArray(o.L)&&o.L.length&&Date.now()-o.t<7*864e5)return o.L.filter(gmFree)}catch(e){}return GMM0.slice()})();if(!GMM.length)GMM=GMM0.slice();
 let gmOk='',gmRef=0;const GNT={};
-async function aiCall(sys,parts,o){const key=aiKey(),gen={temperature:o.temp==null?.6:o.temp,maxOutputTokens:o.max||4096};if(o.json)gen.responseMimeType='application/json';
+async function aiCall(sys,parts,o){const key=aiKey(),eu=deQuem(),gen={temperature:o.temp==null?.6:o.temp,maxOutputTokens:o.max||4096};if(o.json)gen.responseMimeType='application/json';
  const body=m=>{const g=Object.assign({},gen);if(!GNT[m])g.thinkingConfig={thinkingLevel:'low'};return JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:g})};
  let first=null;
  for(const m of (gmOk?[gmOk]:[]).concat(GMM.filter(x=>x!==gmOk))){
   for(let t=0;t<2;t++){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:o.signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:body(m)});
-   if(r.ok){gmOk=m;return r}
+   if(r.ok){if(eu()&&aiKey()===key)lsS('life-gmt',null);gmOk=m;return r}
    // modelo que não aceita o ajuste de raciocínio: tenta de novo sem ele
    if(r.status===400&&!GNT[m]){let x='';try{x=await r.clone().text()}catch(e){}if(/thinking/i.test(x)){GNT[m]=1;continue}}
    if(![404,429,500,503].includes(r.status))return r;
@@ -7567,16 +7603,16 @@ function ofHist(F,INV){const by={},ivA=new Set(INV.map(I=>I.aid.replace('ofi|','
  F.forEach(st=>{if(!st.bal||st.lid||!(st.ac||st.newN)||!st.rows.length)return;any=1;st.rows.forEach(r=>{if(rfOut(r.t,r.v)||(r.x==='inv'&&INV.length&&!XRF.test(norm(r.t))))return;by[r.d]=(by[r.d]||0)+r.v})});
  if(!any)return 0;const D=Object.keys(by).sort(),min=D[0];if(!min)return 0;let cur=Math.round(total()*100)/100,ch=0;
  for(let d=today,k=0;d>=min&&k<400;d=addDays(d,-1),k++){if(S.hist[d]===undefined&&d!==today){S.hist[d]=Math.round(cur*100)/100;ch=1}cur-=by[d]||0}return ch}
-function ofSave(){const i=String($('ofi').value||'').trim(),s=String($('ofs').value||'').replace(/\s+/g,''),it=ofIds($('ofit')&&$('ofit').value);if(!/^[0-9a-f-]{36}$/i.test(i)){toast('O Client ID tem 36 caracteres, como 1a2b3c4d-…');return}if(s.length<20){toast('Cole o Client Secret inteiro.');return}if(!it.length){V.ofv={i,s,t:$('ofit').value};OFE='Cole o id de pelo menos uma conexão (Demo › Connected Items).';render();return}V.ofv=null;try{localStorage.setItem(OFK,JSON.stringify({i,s,it}));localStorage.removeItem(OFS)}catch(e){toast('Este navegador não deixou guardar.');return}keysPush();OFE='';render();ofSync(true)}
+function ofSave(){const i=String($('ofi').value||'').trim(),s=String($('ofs').value||'').replace(/\s+/g,''),it=ofIds($('ofit')&&$('ofit').value);if(!/^[0-9a-f-]{36}$/i.test(i)){toast('O Client ID tem 36 caracteres, como 1a2b3c4d-…');return}if(s.length<20){toast('Cole o Client Secret inteiro.');return}if(!it.length){V.ofv={i,s,t:$('ofit').value};OFE='Cole o id de pelo menos uma conexão (Demo › Connected Items).';render();return}V.ofv=null;try{localStorage.setItem(OFK,JSON.stringify({i,s,it}));localStorage.removeItem(OFS)}catch(e){toast('Este navegador não deixou guardar.');return}tutDados();keysPush();OFE='';render();ofSync(true)}
 function ofOff(){if(V.cf!=='of'){V.cf='of';render();return}V.cf=null;try{localStorage.removeItem(OFK);localStorage.removeItem(OFS)}catch(e){}OFE='';OFW='';OFN=null;toast('Open Finance desconectado deste aparelho. Contas e lançamentos continuam no app.');render()}
 const ofDiag=()=>{const D=ofDg().D;if(!D.length)return'';
  return`<details class="mut" style="margin:0 0 10px"><summary>O que veio de cada conexão</summary>${D.map(g=>`<p style="margin:6px 0 0;font-size:14px"><b style="color:var(--ink)">${esc(g.n||'Conexão')}</b> (${esc(String(g.id).slice(0,8))}…): ${g.ac} ${g.ac===1?'conta':'contas'}, ${g.tx} ${g.tx===1?'lançamento':'lançamentos'}, ${g.ie?`<span class="dn">investimentos: a Pluggy respondeu ${g.ie===403?'403 (sem permissão para investimentos nessa conexão)':g.ie===404?'404 (essa conexão não tem investimentos)':esc(String(g.ie))}</span>`:g.iv?`${g.iv} ${g.iv===1?'investimento':'investimentos'}`:g.ivr?`${g.ivr} investimentos sem saldo (resgatados ou zerados)`:'nenhum investimento (no Meu Pluggy, confira se autorizou “Investimentos” no consentimento desse banco)'}${g.st&&g.st!=='UPDATED'?` · situação: ${esc(g.st)}`:''}${g.er?` · <span class="dn">não respondeu (${esc(String(g.er))})</span>`:g.te?` · <span class="dn">lançamentos não vieram (${esc(String(g.te))})</span>`:''}</p>`).join('')}</details>`};
 const ofItHelp=()=>`<p class="mut" style="margin:0 0 8px">A Pluggy não deixa o app achar suas conexões sozinho. No <a class="lnk" style="display:inline" href="https://dashboard.pluggy.ai" target="_blank" rel="noopener noreferrer">painel da Pluggy</a>, abra sua aplicação › <b>Demo</b> › <b>Connected Items</b>, clique em cada banco e copie o id. Cole todos aqui (um por linha).</p>`;
-function ofCard(){const c=ofCred();return`<div class="pn" style="margin-top:12px"><div class="row nw2" style="margin-bottom:8px"><h2 class="g">Open Finance</h2><button class="ic2 q" aria-label="Fechar" onclick="V.ofo=0;render()">${ic('x')}</button></div>
+function ofCard(){const c=ofCred();return`<div class="pn" style="margin-top:12px">${V.tut?'':`<div class="row nw2" style="margin-bottom:8px"><h2 class="g">Open Finance</h2><button class="ic2 q" aria-label="Fechar" onclick="V.ofo=0;render()">${ic('x')}</button></div>`}
  ${c?`<p style="margin:0 0 6px">${ic('check','s')} <b>Conectado.</b> Atualizado ${ofAgo(ofLast())}${OFN?` · ${OFN.a} ${OFN.a===1?'conta':'contas'}`:''}.</p><p class="mut" style="margin:0 0 10px">O app busca saldos, lançamentos e investimentos sozinho quando você abre (no máximo a cada 6 horas). Cada conta do banco vira uma conta aqui; nada se repete.</p>${ofConf()}${(()=>{const bad=ofDg().D.filter(g=>g.ie);return bad.length?`<p class="dn" style="margin:0 0 10px">${ic('alert','s')} Os investimentos de ${bad.length===1?'uma conexão':bad.length+' conexões'} não vieram (a Pluggy respondeu ${esc(String(bad[0].ie))}). Veja abaixo.</p>`:''})()}${ofDiag()}${OFE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(OFE)}</p>`:''}${OFW&&!OFE?`<p class="dn" style="margin:0 0 10px">${esc(OFW)}</p>`:''}
  ${!c.it.length||V.ofe?`${ofItHelp()}<label class="f"><span>Id das conexões (um por banco)</span><textarea id="ofit" rows="2" spellcheck="false" autocapitalize="off" placeholder="1a2b3c4d-…">${esc(c.it.join('\n'))}</textarea></label><div class="row nw2" style="margin-bottom:10px"><button class="p g" onclick="ofSetIds()"${OFB?' disabled':''}>${ic('bolt')}${OFB?'Buscando…':'Guardar e buscar'}</button>${c.it.length?`<button onclick="V.ofe=0;render()">Cancelar</button>`:''}</div>`:`<p class="mut" style="margin:0 0 10px">${c.it.length} ${c.it.length===1?'conexão':'conexões'} · <button class="q" style="padding:0;min-height:0;display:inline" onclick="V.ofe=1;render()">editar ids</button></p>`}
  <div class="row"><button class="p g" onclick="ofSync(true)"${OFB||!c.it.length?' disabled':''}>${ic('repeat')}${OFB?'Atualizando…':'Atualizar agora'}</button><button class="dg" onclick="ofOff()">${V.cf==='of'?'Toque de novo para desconectar':'Desconectar'}</button></div>`
- :`<p class="mut" style="margin:0 0 8px">Liga o app aos seus bancos pelo Open Finance, de graça, com a Pluggy (empresa autorizada que faz a ponte). Você nunca digita senha de banco aqui. Faça uma vez:</p>
+ :`<p class="mut" style="margin:0 0 8px">Liga o app aos seus bancos pelo Open Finance, de graça, com a Pluggy (empresa autorizada que faz a ponte). Você nunca digita senha de banco aqui. Faça uma vez em cada aparelho:</p>
  <ol class="stp" style="margin:0 0 8px"><li>Crie a conta no <b>Meu Pluggy</b> e conecte seus bancos lá (Open Finance).</li><li>Crie a conta de desenvolvedor no <b>painel da Pluggy</b>, adicione o conector <b>MeuPluggy</b> e crie uma <b>Development Application</b>: ela mostra o Client ID e o Client Secret.</li><li>No painel, abra a aplicação › <b>Demo</b> › <b>Connect Account</b> › <b>MeuPluggy</b> e entre com sua conta do Meu Pluggy. Cada banco vira uma conexão.</li><li>Cole aqui o Client ID, o Client Secret e o id de cada conexão (em <b>Connected Items</b>, clique na conexão e copie o id).</li></ol>
  <div class="row" style="gap:4px;margin-bottom:6px"><a class="lnk" href="https://meu.pluggy.ai" target="_blank" rel="noopener noreferrer">${ic('ext')}<span>Meu Pluggy</span></a><a class="lnk" style="margin-left:12px" href="https://dashboard.pluggy.ai" target="_blank" rel="noopener noreferrer">${ic('ext')}<span>Painel da Pluggy</span></a></div>
  <p class="mut" style="margin:0 0 10px"><b>Não contrate plano pago</b> no painel. Estes códigos ficam só neste aparelho: não vão para a sua conta nem para a cópia de segurança.</p>
@@ -7632,7 +7668,7 @@ async function accOut(f){if(!f){if(V.cf==='outw')return;if(!['out','outn','outf'
  else if(V.cf!=='outf'){V.cf='outf';render();return}
  const falta=pendente();V.cf=null;FBU=null;accFlag(0);
  // aparelho emprestado ou de amigo: ao sair, nada fica aqui, nem nas outras abas abertas
- let vt=0;await trava(()=>mexeDono(()=>{[...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));vt=localVolta();novaEp();rele()}));limpaFB(1);V.acm='';go({pg:'home',sub:CONV()?'convite':null});toast(CL.ab?'Você saiu. Feche as outras abas do Life+ antes de outra pessoa entrar.':falta?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.')}
+ let vt=0;await trava(()=>mexeDono(()=>{[...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));vt=localVolta();novaEp();rele()}));limpaFB(1);V.acm='';go({pg:'home',sub:CONV()?'convite':null});tutInicio();render();toast(CL.ab?'Você saiu. Feche as outras abas do Life+ antes de outra pessoa entrar.':falta?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.')}
 const soAqui=()=>temCopia()&&CL.ready?achei().L:[];
 const outAviso=()=>V.cf==='outr'?`<div class="callout" role="alert" style="display:block;padding:10px 12px;margin-top:10px"><p style="margin:0 0 8px"><b>Há registros só neste aparelho:</b> ${emFrase(soAqui())}. Eles ainda não estão na sua conta, e sair apaga.</p><div class="row" style="gap:6px"><button class="p" onclick="V.cf=null;accRestore()">${ic('repeat')}Levar para a conta</button><button class="dg" onclick="V.osr=1;accOut()">Sair e apagar</button></div></div>`:['outn','outf'].includes(V.cf)?`<div class="callout" role="alert" style="display:block;padding:10px 12px;margin-top:10px"><p style="margin:0 0 8px"><b>Ainda não dá para sair sem perder dados.</b> Há mudanças feitas aqui que não chegaram à sua conta${CL.ro?' (a conta recusou o acesso)':navigator.onLine===false||CL.st==='slow'?' (sem conexão)':''}. Sair apaga os seus dados deste aparelho.</p><div class="row" style="gap:6px"><button class="p" onclick="accOut()">${ic('repeat')}Tentar salvar e sair</button><button onclick="dlBk()">${ic('download')}Baixar uma cópia</button><button class="dg" onclick="accOut(1)">${V.cf==='outf'?'Toque de novo: sair e perder essas mudanças':'Sair mesmo assim'}</button></div></div>`:'';
 // convite: o link termina em ?convite e abre direto na criação da conta. Não leva nada de quem convidou. 'life-conv' = convite ainda não respondido neste aparelho
@@ -7667,15 +7703,16 @@ if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slo
 
 /* ---- ajustes: IA e atualização ---- */
 const APPV='2026.12.30-2';
-function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Inteligência artificial</h2>${key?`<div class="pn"><p style="margin:0 0 6px">${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).</p><p class="mut" style="margin:0 0 8px">Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.</p><p class="mut" style="margin:0 0 4px">Junto da pergunta vão para o Google os dados daquela página: saldos, renda e gastos em Dinheiro; idade, altura, peso, comida e treino em Alimentação e Treino; nomes e prazos em Projetos. O que você escrever ou anexar vai como está.</p>${aiNvBox()}${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}`}
+function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Inteligência artificial</h2>${key?`<div class="pn"><p style="margin:0 0 6px">${aiFalta()?`${ic('alert','s')} <b>Chave guardada, falta testar.</b>`:`${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).`}</p><p class="mut" style="margin:0 0 8px">Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.</p><p class="mut" style="margin:0 0 4px">Junto da pergunta vão para o Google os dados daquela página: saldos, renda e gastos em Dinheiro; idade, altura, peso, comida e treino em Alimentação e Treino; nomes e prazos em Projetos. O que você escrever ou anexar vai como está.</p>${aiNvBox()}${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}`}
 const updCard=()=>`<h2 style="margin:26px 0 10px">Atualizar o app</h2><div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}try{const K=await caches.keys();await Promise.all(K.filter(k=>k.startsWith('lifeplus-')).map(k=>caches.delete(k)))}catch(e){}setTimeout(()=>location.reload(),400)}
 /* ================= navegação: histórico, subpáginas, menu e busca geral ================= */
 // O "voltar" do app e o do celular sobem para a página de cima (pai), não para a última tela visitada: Água → Alimentação → Início.
-const NK=['pg','tab','sub','lg','xm','xp','exn','day','dd','tw','edit','pj','novo','rid','rst','menu'];
+const NK=['tut','tug','pg','tab','sub','lg','xm','xp','exn','day','dd','tw','edit','pj','novo','rid','rst','menu'];
 const snap=()=>{const o={y:window.scrollY||0};NK.forEach(k=>{o[k]=V[k]});return o},NV0=snap();
 // página de cima de uma tela, na mesma ordem em que as telas são desenhadas; null no Início
 function pai(s){const m=x=>Object.assign({},s,x);
+ if(s.tug)return m({tug:null});if(s.tut){const Q=tutSeq(),i=Q.indexOf(s.tut);return i>0?m({tut:Q[i-1]}):V.tutr?m({tut:0}):null}
  if(s.menu)return m({menu:false});
  if(!AREAS[s.pg])return s.sub?m({sub:null}):null;
  if(s.pg==='saude'&&s.tab){const xd=s.xp&&String(s.xp).split('#')[0];
@@ -7698,7 +7735,7 @@ window.addEventListener('popstate',()=>{const lp=hLp(),meu=!!HS;clearTimeout(HS)
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{const on=scrollY>4;if(document.body.classList.contains('scr')!==on)document.body.classList.toggle('scr',on)},{passive:true});
 // nome de cada tela (usado no botão voltar)
-const SUBN={saude0:{sono:'Sono',agua:'Água',peso:'Peso',semana:'Últimos 7 dias',ideias:'Ideias para hoje',rec:'Receitas',myf:'Meus alimentos',mp:'Cardápio da semana',chat:'Nutricionista'},saude1:{lib:'Exercícios',ativ:'Outras atividades',cal:'Calendário de treinos',rec:'Recordes de carga',dicas:'Dicas de treino',chat:'Treinador'},fin0:{},fin2:{ext:'Extrato'},fin1:{cal:'Calendário do mês',metas:'Metas de economia',gastos:'Gastos do mês',proj:'Se continuar assim',dicas:'Dicas de dinheiro',chat:'Contador'},proj0:{tarefas:'Todas as tarefas',chat:'Assistente de projetos'},home0:{dados:'Ajustes',agenda:'Próximos 7 dias',ia:'Perguntar à IA',hab:'Hábitos do dia',sem:'Resumo da semana'}};
+const SUBN={saude0:{sono:'Sono',agua:'Água',peso:'Peso',semana:'Últimos 7 dias',ideias:'Ideias para hoje',rec:'Receitas',myf:'Meus alimentos',mp:'Cardápio da semana',chat:'Nutricionista'},saude1:{lib:'Exercícios',ativ:'Outras atividades',cal:'Calendário de treinos',rec:'Recordes de carga',dicas:'Dicas de treino',chat:'Treinador'},fin0:{},fin2:{ext:'Extrato'},fin1:{cal:'Calendário do mês',metas:'Metas de economia',gastos:'Gastos do mês',proj:'Se continuar assim',dicas:'Dicas de dinheiro',chat:'Contador'},proj0:{tarefas:'Todas as tarefas',chat:'Assistente de projetos'},home0:{dados:'Ajustes',agenda:'Próximos 7 dias',ia:'Perguntar à IA',hab:'Hábitos do dia',sem:'Resumo da semana',inst:'Pôr na tela inicial'}};
 function pgName(s){if(s.menu)return'Menu';const p=AREAS[s.pg]?s.pg:'home',t=s.tab||0;
  if(p==='saude'){if(s.exn)return s.exn;if(s.xp)return GR[s.lg]||LGN[s.lg]||'Exercícios';if(s.day)return DAYN[s.day]||'Treino';if(s.tw)return'Montar treino';if(s.edit)return'Minha meta';if(s.rid!=null&&RECS[s.rid])return s.rst!=null?'Passo a passo':RECS[s.rid].n;if(s.lg&&(GR[s.lg]||LGN[s.lg]))return s.lg==='todos'&&s.xm?cap1(musN(s.xm)):GR[s.lg]||LGN[s.lg]}
  if(p==='proj'){if(s.pj!=null&&S.proj[s.pj])return S.proj[s.pj].n||'Projeto';if(s.novo)return'Novo projeto'}
@@ -7962,6 +7999,87 @@ function urView(i){const r=S.ur[urI(i)];if(!r)return vrPage();const t=vTot(r),nv
  ${r.s.length?sec('book','Modo de preparo','',`<ol class="stp">${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`):''}
  <button class="q dn" style="margin-top:16px;padding-left:0" onclick="if(confirm('Apagar esta receita? Não dá para desfazer depois de sair da tela.'))urDel(${i})">${ic('trash','s')}Apagar receita</button>`}
 
+/* ================= tutorial do primeiro acesso =================
+   Uma ideia por tela: o que o app faz, as conexões (IA e bancos), pôr na tela inicial e a primeira ação. Abre sozinho só para quem é novo de verdade.
+   V.tut: nome da tela (0 = fechado) · V.tug: guia aberto dentro dele (ia, of) · V.tutc: abre quando a pessoa chegar ao Início (1) ou sair do convite (2) · V.tutr 1: a pessoa pediu para ver de novo · V.tutd 1: ligou o banco no meio dele
+   S.tut 1: já viu ou pulou. 'life-tut' (só neste aparelho e só desta pessoa, está em DONO): 'ok' ou {p: tela, g: guia, d}, para continuar de onde parou depois de recarregar */
+const APAR=()=>{const u=navigator.userAgent;return/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'and':'pc'};
+// no iPhone, o app da tela inicial não enxerga o que foi guardado pelo Safari: lá o tutorial manda instalar antes de ligar ou preencher algo
+const iosWeb=()=>APAR()==='ios'&&!wDone();
+const tutSeq=()=>['oi','comida','treino','din','proj','ia','of','inst','fim'].filter(k=>k!=='inst'||!wDone()&&!window.claude);
+const tutNova=()=>!S.tut&&S.demo&&!S.setup&&vazio(semExemplo(S));
+// nunca usou o app neste aparelho: nem dados, nem conta, nem chave guardada (na dúvida, não abre)
+function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst','life-conv'].includes(k))}catch(e){return false}}
+let TUG='';
+const tutLe=()=>{let o=null;try{o=JSON.parse(TUG||'null')}catch(e){}return ehO(o)&&tutSeq().includes(o.p)?o:null};
+function tutInicio(){TUG=lsG('life-tut')||'';if(WID||TUG==='ok')return;const o=tutLe();if(!(o?o.d===1||tutNova():tutVirgem()))return;
+ if(V.sub==='convite')V.tutc=1;else tutRetoma()}
+function tutRetoma(){TUG=lsG('life-tut')||'';const o=tutLe()||{};V.tutc=V.tutr=0;V.tutd=o.d===1?1:0;tutPoe(o.p||'oi');if(['ia','of'].includes(o.g))tutGuia(o.g)}
+// entrou numa conta ainda sem nada, e quem entrou não viu o tutorial neste aparelho (outra pessoa pode ter visto): começa do início, ou de onde parou
+function tutConta(){if(!V.tut&&!WID&&lsG('life-tut')!=='ok'&&tutNova()){V.tutc=2;setTimeout(render,0)}}
+function tutSave(){if(V.tutr||WID)return;const j=JSON.stringify({p:V.tut,g:V.tug||undefined,d:V.tutd||undefined});if(j!==TUG&&lsS('life-tut',j))TUG=j}
+// muda de tela sem redesenhar
+function tutPoe(k,g){const p=snap();V.tut=k;V.tug=g||null;navMudou(p);V._nav=1}
+function tutOk(){S.tut=1;V.tutr=V.tutd=0;TUG='ok';lsS('life-tut','ok');if(!S.demo)save()}
+// chamada a cada desenho: chegaram dados de verdade (conta, outra aba)? o tutorial some. O guia terminou? vai para a próxima tela
+function tutVe(){if(V.tut&&V.sub==='convite'){V.tut=0;V.tutc=1}
+ if(!V.tut&&V.tutc&&!tutNova())V.tutc=0;
+ if(!V.tut&&V.tutc&&V.pg==='home'&&!V.su&&!V.menu&&(V.tutc===2?V.sub!=='convite':!V.sub&&(CL.ready||!accFlag())))tutRetoma();
+ if(!V.tut)return false;const Q=tutSeq();
+ if(!V.tutr&&!V.tutd&&!tutNova()||!Q.includes(V.tut)){tutPoe(0);V.tutr=0;TUG='ok';lsS('life-tut','ok');return false}
+ const g=V.tug;if(g==='ia'&&V.tutn&&aiKey()||g==='of'&&V.tutn&&ofCred()&&!OFB&&!OFE&&ofLast())tutPoe(Q[Q.indexOf(V.tut)+1]);else if(g==='of'&&!V.ofo)tutPoe(V.tut);
+ tutSave();return true}
+function tutAbre(){V.tutr=1;go({tut:'oi',tug:null})}
+// a conta fica em Ajustes: se a pessoa voltar ao Início sem entrar, o tutorial continua
+function tutEntra(){V.tutc=V.tutr?0:1;go({pg:'home',sub:'dados',anc:'aj-conta'})}
+function tutVai(n){const Q=tutSeq(),k=Q[Q.indexOf(V.tut)+n];if(n<0){V.tutv=1;goBack();return}if(V.tut==='inst'&&!V.tutr&&!V.insk)lsS('life-inst','1');if(k)go({tut:k,tug:null})}
+const tutPula=()=>V.tutr?go({tut:0,tug:null}):go({tut:iosWeb()&&V.tut!=='inst'?'inst':'fim',tug:null});
+function tutGuia(k){V.tug=k;V.tutn=k==='ia'?!aiKey():k==='of'?!ofCred()||!ofLast():0;if(k==='of')V.ofo=1}
+function tutLiga(k){const p=snap();tutGuia(k);navMudou(p);V._nav=1;render();window.scrollTo(0,0)}
+// ligou o banco no tutorial: os exemplos saem antes, para não se misturarem com as contas de verdade
+function tutDados(){if(!V.tut||V.tutr)return;V.tutd=1;if(S.demo){tiraDemo();save()}tutSave()}
+// a primeira ação: tira os exemplos e abre a tela certa, já no campo
+function tutFaz(k){const novo=!V.tutr;if(novo){tutOk();if(S.demo&&k)tiraDemo();if(!S.demo)save()}V.tutr=0;
+ go(k==='comida'?{pg:'saude',tab:0,fmode:0,anc:'reg',focus:'fq'}:k==='treino'?{pg:'saude',tab:1,tw:true}:k==='gasto'?{pg:'home',qa:'g',focus:'qgt'}:k==='proj'?{pg:'proj',novo:true}:novo?{pg:'home'}:{tut:0,tug:null});
+ if(k==='gasto'&&$('qgt'))$('qgt').closest('.pn').scrollIntoView({block:'start'})}
+
+/* ---- prévias: os mesmos componentes do app, com números de exemplo ---- */
+const tutLi=(i,cls,t,s,v)=>`<div class="li"><span class="ico ${cls}">${ic(i)}</span><span class="g"><span class="t">${t}</span><span class="s">${s}</span></span>${v?`<span class="val">${v}</span>`:''}</div>`;
+const tutTd=(cls,t,s,on)=>`<div class="tdo ${cls}${on?' on':''}"><span class="tck">${on?ic('check','s'):''}</span><span class="g"><span class="t">${t}</span><span class="s">${s}</span></span></div>`;
+const TUT={
+ oi:['sa','Saúde, dinheiro e projetos juntos','O app pensa, você só faz.',()=>homeCross().split('</div>')[0]+'</div>'],
+ comida:['sa','Anote o que comeu','O app soma e diz quanto falta.',()=>`<div class="tcd"><div class="hero" style="margin:0 0 10px"><span class="big num">1.636</span><span class="unit">kcal restantes hoje</span></div>${meter(364,2000,{ok:1})}<div style="height:6px"></div>${tutLi('food','sa','Arroz e feijão','Almoço','205 kcal')}${tutLi('food','sa','Frango grelhado','32 g de proteína','159 kcal')}</div>`],
+ treino:['sa','Treino montado para você','Marque cada série com um toque.',()=>`<div class="tcd">${[['Supino reto','4 séries de 8',3],['Rosca direta','3 séries de 12',0]].map(([n,s,f])=>`<div class="li"><span class="xth">${thumb(n)}</span><span class="g"><span class="t">${n}</span><span class="s">${s}</span><span class="sets" style="margin-top:6px;gap:6px">${[1,2,3,4].slice(0,+s[0]).map(i=>`<span class="${i<=f?'on2':''}">${i<=f?ic('check','s'):i}</span>`).join('')}</span></span></div>`).join('')}</div>`],
+ din:['fi','Saiba quanto pode gastar hoje','Já descontando as contas do mês.',()=>`<div class="tcd"><p class="lead">Pode gastar hoje</p><p class="big num" style="margin:0 0 10px">R$ 64</p>${meter(36,100,{ok:1})}<div style="height:6px"></div>${tutLi('bolt','fi','Internet','Vence em 3 dias','R$ 99')}${tutLi('cart','fi','Mercado','Hoje','R$ 36')}</div>`],
+ proj:['pr','Seu dia já organizado','Tarefas, treino e contas numa lista só.',()=>`<div class="tcd"><div class="sh" style="margin:0 0 8px"><h2>Plano do dia</h2><span class="tag ok">1 de 3 feitas</span></div>${meter(1,3,{ok:1,th:1})}${tutTd('fi','Pagar a internet','Vence hoje',1)}${tutTd('pr','Estudar para a prova','Faculdade')}${tutTd('sa','Treino de hoje','2 exercícios')}</div>`],
+ ia:['sa','Conte para a IA, ela anota','Grátis. Só pede uma chave Google.',()=>`<div class="tbal">Comi 2 ovos e 1 pão francês</div><div class="tcd"><div class="aiwho">${ic('food','s')}Nutricionista</div><p style="margin:0 0 8px">Anotado! Cabe na sua meta.</p><ul class="aidone" style="margin:0;background:var(--panel)"><li>${ic('check','s')}<span>2 ovos cozidos: 146 kcal</span></li><li>${ic('check','s')}<span>1 pão francês: 150 kcal</span></li></ul></div>`],
+ of:['fi','Seus bancos atualizados sozinhos','Leva alguns minutos. Dá para fazer depois.',()=>`<div class="tln"><span class="ico">${ic('card','l')}</span><i></i><span class="ico">${LOGO}</span></div><div class="tcd">${tutLi('wallet','fi','Conta corrente','Atualizada agora','R$ 1.240')}${tutLi('card','fi','Cartão','Fatura do dia 10','R$ 380')}${tutLi('coins','fi','Poupança','Atualizada agora','R$ 3.000')}</div>`],
+ inst:['sa','Life+ na tela inicial','Abre com um toque, até sem internet.',()=>`<div class="tph">${'<i></i>'.repeat(4)}<span>${LOGO}</span>${'<i></i>'.repeat(7)}</div>`],
+ fim:['sa','O que quer fazer primeiro?','']};
+// como pôr na tela inicial quando o navegador não oferece o botão. Usado no tutorial e em Ajustes
+const instPassos=()=>{const p=(i,t,s)=>`<li><span class="ico">${i==='logo'?LOGO:ic(i)}</span><span>${t}${s?`<small>${s}</small>`:''}</span></li>`,a=APAR();
+ return`<ol class="tst">${a==='ios'?p('share','Toque em Compartilhar','No Safari, embaixo ou dentro de ⋯')+p('addsq','Adicionar à Tela de Início')+p('logo','Abra pelo ícone novo'):a==='and'?p('dots','Toque no menu ⋮','No alto do Chrome')+p('addsq','Adicionar à tela inicial'):p('download','Clique em instalar','No Chrome ou no Edge, no fim da barra de endereço')}</ol>`};
+const instBt=()=>`<button class="p w" onclick="instGo()">${ic('download')}Instalar</button>`;
+const instRow=()=>lrow('phone','Pôr na tela inicial','Abre como aplicativo, com um toque',"go({menu:false,pg:'home',sub:'inst'})"),tutRow=()=>lrow('play','Ver o tutorial de novo','Uma volta rápida pelo app','tutAbre()');
+function instPg(){const pronto=wDone()||V.insk;return`<div class="pn"><div inert aria-hidden="true" style="padding:10px 0 16px">${TUT.inst[3]()}</div>${pronto?`<p style="margin:0;text-align:center">${ic('check','s')} <b>O Life+ já está na tela inicial.</b></p>`:INST?instBt():instPassos()}</div>${!pronto&&iosWeb()&&!S.demo&&!FBU&&accOn()?`<div class="callout" style="display:block;padding:12px;margin-top:12px"><p style="margin:0 0 8px">No iPhone, o ícone guarda os dados à parte. Entre na sua conta aqui e nele para ver os mesmos dados. O banco é ligado de novo pelo ícone.</p><button onclick="go({pg:'home',sub:'dados',anc:'aj-conta'})">${ic('users','s')}Entrar na conta</button></div>`:''}`}
+function tutView(){const k=V.tut,g=V.tug,Q=tutSeq(),n=Q.indexOf(k),[cls,t,s,pv]=TUT[k],mv=V._nav?' mv'+(V.tutv?' vo':''):'';V.tutv=0;
+ const vol=`<button class="q" aria-label="Voltar" onclick="tutVai(-1)">${ic('left')}</button>`;
+ if(g)return`<section class="tut tut-g ${cls}" aria-label="Tutorial"><div class="tut-h">${vol}<h1>${g==='ia'?'Ligar a IA':'Ligar seus bancos'}</h1><span></span></div><div style="flex:1">${g==='ia'?aiKeyPanel():ofCard()}</div><div class="tut-a so"><button class="w" onclick="tutVai(1)">Continuar sem ligar</button></div></section>`;
+ const bt=(c,l,js)=>`<button class="${c} w" onclick="${js}">${l}</button>`,seg=(l='Continuar')=>bt('p',l,'tutVai(1)'),lig=k==='ia'?!!aiKey():!!ofCred(),conta=accOn()&&!FBU?'Já tenho conta':'',falta=k==='ia'&&aiFalta();
+ const A=k==='oi'?(wDone()&&APAR()==='ios'&&!V.tutr?bt('p','Já vi, ir para as conexões',"go({tut:'ia'})")+`<div class="row nw2" style="gap:8px">${bt('g','Começar','tutVai(1)')}${conta?bt('q g',`<span style="white-space:nowrap">${conta}</span>`,'tutEntra()'):''}</div>`:seg('Começar')+(conta?bt('q',conta,'tutEntra()'):''))
+  :k==='ia'||k==='of'?lig?seg():iosWeb()?seg('Ligar depois, no ícone novo')+bt('q','Ligar aqui mesmo assim',`tutLiga('${k}')`):bt('p',ic('bolt')+'Ligar agora',`tutLiga('${k}')`)+bt('q','Depois','tutVai(1)')
+  :k==='inst'?V.insk?seg():(INST?instBt():'')+bt(INST?'q':'','Agora não','tutVai(1)')
+  :k==='fim'?bt('q',V.tutr?'Fechar':S.demo?'Só olhar os exemplos':'Ir para o Início',"tutFaz('')"):seg();
+ const corpo=k==='fim'?`<div class="tgo">${[['comida','sa','food','Anotar comida'],['treino','sa','gym','Montar treino'],['gasto','fi','wallet','Anotar gasto'],['proj','pr','folder','Criar projeto']].map(([f,c,i,l])=>`<button class="${c}" onclick="tutFaz('${f}')"><span class="ico">${ic(i,'l')}</span>${l}</button>`).join('')}</div>`:'';
+ const man=k==='inst'&&!INST&&!V.insk;
+ return`<section class="tut ${cls}" aria-label="Tutorial"><div class="tut-b"><div class="tut-h">${n||V.tutr?vol:'<span></span>'}<div class="tut-d" role="img" aria-label="Tela ${n+1} de ${Q.length}">${Q.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>${k==='fim'?'<span></span>':`<button class="q" onclick="tutPula()">${V.tutr?'Fechar':'Pular'}</button>`}</div><div class="tut-p${mv}" inert aria-hidden="true">${pv?pv():`<div style="text-align:center">${LOGO.replace('class="logo"','class="logo" style="width:96px;height:96px"')}</div>`}</div></div>
+ <div class="tut-t${mv}${corpo||man?' so':''}"><h1>${t}</h1>${man||!s?'':`<p>${s}</p>`}</div>${corpo}${man?instPassos():''}${lig&&(k==='ia'||k==='of')?`<p style="text-align:center;margin:0 0 10px"><span class="tag${falta?'':' ok'}">${falta?ic('alert','s'):ic('check','s')}${falta?'Chave guardada, falta testar':k==='ia'?'IA ligada':'Bancos ligados'}</span></p>`:''}<div class="tut-a${corpo||man?' so':''}">${A}</div></section>`}
+// deslizar e setas do teclado
+let TUX=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];TUX=V.tut&&!V.tug&&e.touches.length===1?[t.clientX,t.clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!TUX||!V.tut||V.tug)return;const t=e.changedTouches[0],x=t.clientX-TUX[0],y=t.clientY-TUX[1];TUX=null;if(Math.abs(x)>56&&Math.abs(x)>1.6*Math.abs(y))tutVai(x<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(!V.tut||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;if(V.tug){if(e.key==='Escape'){e.preventDefault();tutVai(-1)}return}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tutVai(e.key==='ArrowRight'?1:-1)}});
+
 /* ================= widgets (tela inicial do celular) ================= */
 // Uma PWA não cria widget nativo. Cada widget é esta mesma página com ?w=ID: mostra só os blocos escolhidos,
 // usa os mesmos dados (S, localStorage 'life' e a conta) e faz as ações ali mesmo. Cada um tem manifesto próprio em widgets/ (ícone e nome na tela inicial).
@@ -8056,7 +8174,9 @@ function FN(){const nE=Object.keys(EX).length,nR=RECS.length;return[
   ['wallet','Contador (IA)','No topo de Dinheiro: anota gastos e ajuda a planejar',"aiDraft('fin','')",'chat ia gemini financas dinheiro conversar nota fiscal comprovante voz'],
   ['folder','Assistente de projetos (IA)','No topo de Projetos: cria projetos, tarefas e cronogramas',"aiDraft('proj','')",'chat ia deepseek organizar estudo conversar'],
   ['users','Conta e login','Use em vários aparelhos e convide amigos',"go({pg:'home',sub:'dados',anc:'aj-conta'})",'login entrar conta senha sincronizar celular computador amigos compartilhar convidar sair google email'],
-  ['gear','Ajustes','IA, modo escuro, cópia de segurança, planilhas e atualização do app',"go({pg:'home',sub:'dados'})",'modo escuro tema claro noite aparencia backup exportar csv planilha restaurar arquivo dados nuvem agenda ics calendario google lembrete alarme ia chave gemini apagar conversas atualizar versao']]],
+  ['gear','Ajustes','IA, modo escuro, cópia de segurança, planilhas e atualização do app',"go({pg:'home',sub:'dados'})",'modo escuro tema claro noite aparencia backup exportar csv planilha restaurar arquivo dados nuvem agenda ics calendario google lembrete alarme ia chave gemini apagar conversas atualizar versao'],
+  ['phone','Pôr na tela inicial','Abre como aplicativo, com um toque',"go({pg:'home',sub:'inst'})",'instalar baixar download app aplicativo tela inicial icone atalho celular android iphone'],
+  ['play','Ver o tutorial de novo','Uma volta rápida pelo app',"tutAbre()",'tutorial ajuda como usar aprender comecar inicio conhecer apresentacao']]],
  ['Alimentação','food','sa',[
   ['search','Registrar o que comi','Busque o alimento e toque na porção',"go({pg:'saude',tab:0,fmode:0,focus:'fq'})",'comida refeicao anotar calorias alimento'],
   ['edit','Escrever a refeição','Ex.: “comi 2 ovos e 1 pão”: o nutricionista (IA) registra',"aiDraft('nutri','Comi ')",'texto frase digitar'],
@@ -8124,8 +8244,8 @@ function menuView(){const k=aiKey(),aj=a=>`go({pg:'home',sub:'dados',anc:'${a}'}
  <h2 style="margin:4px 0 10px">Todas as funções</h2>
  <input id="mq" type="search" style="width:100%" aria-label="Buscar no app" placeholder="Buscar: função, exercício, receita, alimento, conta" value="${esc(V.mq||'')}" oninput="V.mq=this.value;$('mres').innerHTML=menuRes();fitFigs()">
  <div id="mres">${menuRes()}</div>
- <section class="sec" style="margin-top:26px"><div class="sh"><h2>${ic('phone')}Tela inicial do celular</h2></div><div class="lrs">${lrow('grid','Widgets','Água, gasto, tarefas e mais direto da tela inicial, sem abrir o app inteiro',"go({menu:false,pg:'home',sub:'wid'})")}</div></section>
- <section class="sec" style="margin-top:26px"><div class="sh"><h2>${ic('gear')}Ajustes</h2></div><div class="lrs">${window.claude?'':lrow('users','Conta e login',FBU?`Conectado: ${esc(FBU.email||'sua conta')}`:accOn()?'Entre para guardar seus dados e usar em vários aparelhos':'Ainda não disponível nesta versão',aj('aj-conta'))}${lrow('bolt','Inteligência artificial',k?'IA ligada (Gemini grátis)':'Ligue a IA grátis com sua chave do Gemini',aj('aj-ia'))}${lrow('moon','Modo escuro',TEMAS.find(x=>x[0]===temaV())[1],aj('aj-tema'))}${lrow('cloud','Cópia de segurança','Baixar, copiar ou restaurar seus dados',aj('aj-bk'))}${lrow('repeat','Atualizar o app',`Versão ${APPV}`,aj('aj-upd'))}</div></section>`}
+ <section class="sec" style="margin-top:26px"><div class="sh"><h2>${ic('phone')}Tela inicial do celular</h2></div><div class="lrs">${wDone()||window.claude?'':instRow()}${lrow('grid','Widgets','Água, gasto, tarefas e mais direto da tela inicial, sem abrir o app inteiro',"go({menu:false,pg:'home',sub:'wid'})")}</div></section>
+ <section class="sec" style="margin-top:26px"><div class="sh"><h2>${ic('gear')}Ajustes</h2></div><div class="lrs">${window.claude?'':lrow('users','Conta e login',FBU?`Conectado: ${esc(FBU.email||'sua conta')}`:accOn()?'Entre para guardar seus dados e usar em vários aparelhos':'Ainda não disponível nesta versão',aj('aj-conta'))}${lrow('bolt','Inteligência artificial',k?'IA ligada (Gemini grátis)':'Ligue a IA grátis com sua chave do Gemini',aj('aj-ia'))}${lrow('moon','Modo escuro',TEMAS.find(x=>x[0]===temaV())[1],aj('aj-tema'))}${lrow('cloud','Cópia de segurança','Baixar, copiar ou restaurar seus dados',aj('aj-bk'))}${tutRow()}${lrow('repeat','Atualizar o app',`Versão ${APPV}`,aj('aj-upd'))}</div></section>`}
 const menuBtn=()=>`<button class="ic2 q" aria-label="Menu: ajustes e todas as funções" onclick="go({menu:true})">${ic('menu')}</button>`;
 
 // Enter nos formulários (teclado do celular): vai para o próximo campo; no último, toca o botão principal do mesmo cartão.
@@ -8166,7 +8286,7 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();render();HL=hLp();navSync();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
+VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();tutInicio();render();HL=hLp();navSync();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
  try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
