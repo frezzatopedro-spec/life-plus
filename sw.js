@@ -21,3 +21,6 @@ async function mov(r){const c=await caches.open('lp-mov-3');let x=await c.match(
 
 // toque na notificação de hábito: abre (ou traz para a frente) o widget de hábitos
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||'./',self.registration.scope).href;e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if(c.url===u&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});
+
+// outra pessoa vai usar este aparelho: recarrega as outras abas e widgets (uma versão antiga aberta regravaria os dados da pessoa anterior). Responde quantas não recarregaram
+self.addEventListener('message',e=>{if(e.data!=='outras-abas')return;const p=e.ports[0],eu=e.source&&e.source.id;e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>Promise.all(L.filter(c=>c.id!==eu).map(c=>c.navigate(c.url).then(()=>0,()=>1)))).then(R=>p&&p.postMessage(R.reduce((a,b)=>a+b,0)),()=>p&&p.postMessage(1)))});

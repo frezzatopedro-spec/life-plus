@@ -14,8 +14,8 @@ function servidor(){return new Promise(ok=>{const s=http.createServer((q,r)=>{
 // Abre o app com os dados pedidos. dados: 'demo' (exemplo do app), 'vazio' (pessoa nova, sem dados), 'novo' (primeira abertura, depois de ver o tutorial), 'tutorial' (a primeira abertura de todas) ou um objeto S.
 // ua: navegador simulado; app: true = aberto pelo ícone da tela inicial.
 // A rede externa é bloqueada: o teste não depende de internet nem fala com serviços de verdade.
-async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',ua,app=false,movimento}={}){
-  const ctx=await nav.newContext({viewport:{width:largura,height:altura},colorScheme:tema,locale:'pt-BR',timezoneId:'America/Sao_Paulo',hasTouch:true,isMobile:true,serviceWorkers:'block',...(ua?{userAgent:ua}:{}),...(movimento?{reducedMotion:movimento}:{})});
+async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',sw=false,ua,app=false,movimento}={}){
+  const ctx=await nav.newContext({viewport:{width:largura,height:altura},colorScheme:tema,locale:'pt-BR',timezoneId:'America/Sao_Paulo',hasTouch:true,isMobile:true,serviceWorkers:sw?'allow':'block',...(ua?{userAgent:ua}:{}),...(movimento?{reducedMotion:movimento}:{})});
   const erros=[],page=await ctx.newPage();
   await ctx.route('**/*',r=>/^(http:\/\/localhost|data:|blob:)/.test(r.request().url())?r.continue():r.abort());
   page.on('pageerror',e=>erros.push('erro: '+e.message));
