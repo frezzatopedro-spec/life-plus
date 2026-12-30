@@ -17,6 +17,7 @@ O Life+ **toma conta do pensar**: decide, calcula, lembra e propõe; a pessoa s�
 - `S` são os dados salvos; `V` é o estado da tela; `go({...})` muda de tela; `render()` redesenha tudo; `act(fn,msg)` altera os dados com Desfazer; `save()` grava.
 - **Campo novo em `S`** entra em `blank()` e é validado em `normalize()`; a sincronização o leva sozinha na parte `core`. Se crescer com o tempo (um registro por dia), vai para a parte `reg` (veja `bodies()`), nunca para `core`.
 - **Sincronização**: `apply()` junta três versões (`junta3(base, minha, deles)`), nunca substitui. A base fica em `life-base`. A conta grava cada parte como texto em documentos `v4-…`, porque o Firestore recusa lista dentro de lista. Mudou algo aqui? Rode os testes "conta" de `logica.js`.
+- **Várias pessoas**: função que espera (rede, arquivo, microfone) e depois mexe em `S`, `V` ou no aparelho usa `const eu=deQuem()` antes e `if(!eu())return` depois. Memória fora de `S` e `V` é zerada em `zeraV()`. Rode os testes "duas pessoas".
 - `sw.js` guarda o app para uso sem internet. `mov/` tem os vídeos dos exercícios (não renomear sem mudar o nome no app). `widgets/` tem ícones e manifestos dos widgets (`?w=ID`).
 
 ## Regras
