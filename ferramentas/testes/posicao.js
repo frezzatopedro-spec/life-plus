@@ -10,16 +10,22 @@ const CASOS=['vazia','normal','cheia'],TELAS=[[390,844],[320,640]];
 // página: [comando, {alvo:[como achar, limite em 390 (vazia, normal, cheia), limite em 320]}]. '#id', 'topo' (onde começa o conteúdo), 'b:' botão, 't:' texto. '-' não existe nesse caso
 const PG={
  'Alimentação':["go({pg:'saude',tab:0,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'busca':['#fq',[560,560,560],[560,560,560]]}],
- 'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[300,300,300],[320,320,320]]}],
+ 'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[300,300,300],[325,325,325]]}],
  'Overview':["go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'anotar gasto':['b:^Anotar gasto$',['-',780,780],['-',780,780]]}],
  'Fluxo':["go({pg:'fin',tab:2,sub:null})",{'para onde foi':['t:^Para onde foi$',['-',400,440],['-',400,440]]}],
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
  'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[530,530,530],[560,560,560]]}],
- 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,700]]}],
- 'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{}]
+ 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
+ 'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}]
 };
 // ações que mudaram de propósito: [página, casos, como reconhecer, por quê]
-const SAIU=[];
+const SAIU=[
+ ['Alimentação',['vazia','normal','cheia'],/^go\(\{edit:true\}\).* Ajustar meta$/,'virou linha em Mais (o mesmo comando, com a meta ao lado)'],
+ ['Overview',['vazia'],/^V\.per=/,'sem conta não há gráfico para trocar de período'],
+ ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
+ ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
+// o que mudou de lugar com o mesmo comando tem de estar na página
+const VIROU=[['Alimentação','go({edit:true})']];
 // avisos que continuam à vista (se apareciam antes)
 const AVISOS=['A meta acima é um exemplo','Valores médios aproximados','já venceu','já venceram','contas atrasadas','conta atrasada','Seu total mudou','Nunca digite senha','não substitui','Nenhum pagamento é feito','Arquivado: não entra'];
 function monta(c){localStorage.setItem('life-gmk','AIza'+'x'.repeat(35));localStorage.setItem('life-ipv','nutri,treino,fin,proj');S.setup=true;if(c==='vazia')return render();S.demo=false;
@@ -46,6 +52,7 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     if(GRAVAR)continue;const O=BASE[k];if(!O){erros.push('sem base: '+k);continue}
     const ch=x=>x.slice(0,3).join('§'),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
+    for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
     for(const a of O.t)ok(txt.includes(a),`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
  if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(NOVA).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
