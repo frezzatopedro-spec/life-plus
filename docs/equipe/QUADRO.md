@@ -15,6 +15,7 @@ Registro 213 a 216: gasto anotado e vindo do banco, contas e entradas na virada 
 | P2 | "Sobram neste mês" soma o salário previsto e o que caiu antes da data, até a pessoa responder; salário de janeiro recebido em dezembro conta em dezembro |
 | P2 | "Pagamento recebido" no cartão até 10 dias antes do vencimento abate sempre a fatura nova (`pgFat`): fatura anterior paga com muito atraso faz o "Pode gastar" subir |
 | P3 | Meta sem entrada fixa: o número cai no dia 1º quando entra a parte do mês; "cartão consignado" à mão é lido como empréstimo (há aviso em "Ver a conta") |
+| P2 | Parcela lançada na própria dívida deixa de contar quando a dívida é desmarcada em "Ver a conta" (`noCart` em `pending`) |
 | P2 | Dois anotados sem id do banco em comum, editados em aparelhos sem internet, ficam repetidos sem aviso |
 | P3 | Conta paga não deixa rastro no gráfico de saldo no dia do pagamento; fatura em dólar lida como real; plano do dia ocupa quase duas telas em 320 px; tremoço para vegano sem soja (ver alergia cruzada) |
 
