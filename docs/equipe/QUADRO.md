@@ -2,22 +2,31 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 3 (29/12/2026): publicado na versão 2026.12.29-4
+## Ciclo 4 (30/12/2026): dinheiro
 
-Registro 207 a 212: modo escuro, botão voltar, importar arquivos, IA, receitas de vídeo e restrições, plano do dia.
+Registro 213 a 216: gasto anotado e vindo do banco, contas e entradas na virada do mês, "Pode gastar hoje", tofu e cardápio vegano.
 
 ### O que ficou para o próximo
 
 | Prioridade | Item |
 |---|---|
-| P2 | Gasto avulso anotado à mão e já pago, com nome diferente do que o banco manda, conta duas vezes: levar o "Você já anotou?" para o Open Finance |
-| P2 | Lançamento já casado que muda de nome ou dia no banco entra de novo: guardar o id do banco num campo próprio do anotado (não em `ik`), com `normalize()` e `delEv` |
-| P2 | Tofu com 13 g de proteína por 100 g sem fonte (a TACO do app diz 6,6 g): com 8 g o cardápio vegano cai para perto de 75% da meta. Achar a fonte ou baixar o valor |
-| P2 | Conferir no original as medidas caseiras (IBGE) |
-| P2 | Adiar tarefa que repete enquanto o outro aparelho está na versão anterior desloca a série um dia: a gravação da antiga apaga `sd` |
+| P2 | Compra das 21h às 23h59 pelo Open Finance pode cair no dia seguinte (a data vem em UTC): conferir numa resposta real do banco antes de mexer |
+| P2 | Conta de valor variável (luz) paga e vinda do banco com outro valor segue como atrasada por um mês: perguntar se é a mesma |
+| P2 | "Sobram neste mês" soma o salário previsto e o que caiu antes da data, até a pessoa responder; salário de janeiro recebido em dezembro conta em dezembro |
+| P2 | Dois anotados sem id do banco em comum, editados em aparelhos sem internet, ficam repetidos sem aviso |
+| P3 | Conta paga não deixa rastro no gráfico de saldo no dia do pagamento; fatura em dólar lida como real; plano do dia ocupa quase duas telas em 320 px; tremoço para vegano sem soja (ver alergia cruzada) |
+
+## Ciclo 3 (29/12/2026): publicado na versão 2026.12.29-4
+
+Registro 207 a 212: modo escuro, botão voltar, importar arquivos, IA, receitas de vídeo e restrições, plano do dia.
+
+### Defeitos conhecidos que ficaram
+
+| Prioridade | Defeito |
+|---|---|
+| P2 | Medidas caseiras não conferidas no original do IBGE (rede bloqueada); outras fontes divergem na xícara e na colher, ver pesquisa de 30/12 |
 | P2 | Adiar num aparelho sem internet e concluir no outro deixa a tarefa duas vezes (já era assim) |
-| P3 | Plano do dia ocupa quase duas telas em 320 px: avaliar "Depois" fechado, dois botões no pé em vez de quatro, e tirar motivos óbvios. O contador não inclui a vaga do momento |
-| P3 | Concluir pela IA tarefa que repete não conta no resumo da semana; "carboidrato" quebra no quadro de nutrientes; estorno "-100,00 D" em arquivo de positivos; repetido que a pessoa renomeou não é oferecido |
+| P3 | Concluir pela IA tarefa que repete não conta no resumo da semana |
 
 ## Ciclo 2 (29/12/2026): publicado na versão 2026.12.29-3
 
@@ -37,7 +46,6 @@ Registro 201 a 204 do `index.html`: conta e perda de dados; saúde e dinheiro; a
 |---|---|
 | P2 | Sair na versão nova com aba da versão antiga aberta, e outra pessoa entrando: a aba antiga envia dados da primeira |
 | P2 | Dois aparelhos sem internet: renomear a conta num e gastar no outro duplica a conta; "Guardei" nos dois soma só um; pagar num e mudar o valor no outro perde a marca de pago. Caminho: id fixo por conta, meta e lançamento, e somar diferenças de saldo |
-| P2 | Mudar a data de uma compra depois de digitar o saldo pode descontar de novo |
 | P3 | Compra levada a mais de 70 dias sai da dívida do cartão sem explicação |
 | P3 | Meta perto de 5.000 kcal não fecha com o cardápio |
 | P3 | Tarefa comprida cortada no campo de uma linha em 320 px |
@@ -50,7 +58,6 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 | Item | O que tira da cabeça da pessoa | Regra em | Esforço |
 |---|---|---|---|
 | Regra única de sugestão: valor, porquê, aceitar, mudar, travar; três recusas calam por 30 dias | Saber por que o app mudou algo | concorrentes | M |
-| "Pode gastar hoje", um número só no lugar de dois | Quanto dá para gastar | financas | M |
 | Contas de uma vez por ano (IPVA, IPTU, matrícula) | Quanto separar por mês | financas | M |
 | Treino perdido: fazer hoje ou remanejar | O que fazer depois de faltar | saude 4 | M |
 | Carga por dupla progressão, com toque de esforço | Quando subir o peso | saude 3 | M |
@@ -60,12 +67,10 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 | Primeira configuração mais curta, com passo guardado e sem dados de outra pessoa | Responder 21 campos | auditoria | M |
 | Revisão semanal com uma decisão por área | Rever a vida toda | concorrentes | M |
 
-## Suspeitas a verificar
+## Suspeitas verificadas no ciclo 4
 
-- Idade é número fixo e não aumenta com os anos (guardar o ano de nascimento).
-- Fator de atividade e "Outras atividades" podem contar o exercício duas vezes.
-- Conta fixa atrasada do mês anterior some para quem começou há pouco.
-- Em 31/12, "A receber" não mostra o salário de 01/01.
+- Idade é número fixo e não aumenta com os anos: **confirmado** (P3; 77 kcal a mais em 10 anos). Guardar o ano de nascimento.
+- Fator de atividade e "Outras atividades": **não é defeito**; as atividades não entram na meta.
 
 ## Decisões do dono
 
@@ -83,8 +88,8 @@ A rede bloqueou a abertura de páginas no ciclo 1: as fontes foram lidas pelo re
 | Área | Última auditoria | Tema de pesquisa | Última pesquisa |
 |---|---|---|---|
 | Dados, sincronização e segurança | ciclo 1 | Concorrentes e "pensar pela pessoa" | ciclo 1 |
-| Dinheiro | ciclo 1 | Finanças pessoais no Brasil | ciclo 1 |
-| Alimentação, água, sono e peso | ciclo 1 | Nutrição e dietas | ciclo 1 |
+| Dinheiro | ciclo 4 | Finanças pessoais no Brasil | ciclo 4 |
+| Alimentação, água, sono e peso | ciclo 1 (cardápio vegano: 4) | Nutrição e dietas | ciclo 1 (tofu: 4) |
 | Treino e exercícios | ciclo 1 | Treino, esporte e recuperação | ciclo 1 |
 | Início, projetos, hábitos e widgets | ciclo 1 | Hábitos e produtividade | ciclo 2 |
 | IA (conversas e ações) | ciclo 2 | Custo zero e privacidade da IA | nunca |
