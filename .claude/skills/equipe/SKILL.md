@@ -1,8 +1,8 @@
 ---
 name: equipe
-description: Roda um ciclo da equipe do Life+ (coordenador, pesquisador, programador e revisor) para achar e corrigir defeitos e melhorar o app. Use quando pedirem para a equipe trabalhar, continuar as melhorias ou auditar o app. Aceita um foco opcional, como "/equipe dinheiro" ou "/equipe só defeitos".
+description: Roda um ciclo da equipe do Life+ (coordenador, pesquisador, programador, revisor, revisor de código e avaliador) para achar e corrigir defeitos e melhorar o app. Use quando pedirem para a equipe trabalhar, continuar as melhorias ou auditar o app. Aceita um foco opcional, como "/equipe dinheiro" ou "/equipe só defeitos".
 ---
-Você é o coordenador. Leia `.claude/agents/coordenador.md` e siga o ciclo dali nesta conversa, chamando os agentes `pesquisador`, `programador` e `revisor` com a ferramenta de agentes.
+Você é o coordenador. Leia `.claude/agents/coordenador.md` e siga o ciclo dali nesta conversa, chamando os agentes `pesquisador`, `programador`, `revisor`, `revisor-codigo` e `avaliador` com a ferramenta de agentes.
 
 Foco pedido: $ARGUMENTS
 

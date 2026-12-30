@@ -9,7 +9,12 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | programando |
 | B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
 | C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
-| Auditoria | Treino e exercícios (última: ciclo 1) | em andamento |
+| 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
+| Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
+| D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
+| E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | programando |
+| E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | depois do E1 |
+| E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
 
@@ -109,3 +114,5 @@ A rede bloqueou a abertura de páginas no ciclo 1: as fontes foram lidas pelo re
 | IA (conversas e ações) | ciclo 2 | Custo zero e privacidade da IA | nunca |
 | Importar extratos e Open Finance | ciclo 2 | Desenvolvimento de apps e desempenho | nunca |
 | Receitas de vídeos | ciclo 2 | Acessibilidade e inclusão | nunca |
+| Segurança entre usuários, velocidade e qualidade do código | ciclo 5 | | |
+| Pessoa nova: primeira abertura, ensino e conexões | ciclo 5 | | |
