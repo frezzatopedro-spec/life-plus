@@ -667,8 +667,8 @@ const NOMES=new Set('marisa|melissa|tim|pandora|claro|ferreira costa|natura|rese
 const ehPessoa=o=>{if(o.doc==='pessoa')return true;if(!o.pix||o.emp||!/^[a-z]{2,}( [a-z]+){1,5}$/.test(o.k))return false;const d=dicio(o.p);return!d||NOMES.has(d.por)};
 // tudo o que se sabe só pelo texto, uma vez por texto (o Extrato tem milhares): d = marca ou ramo, g = é gente
 const LIDO=new Map();
-function le(t){let o=LIDO.get(t);if(o)return o;o=limpa(t);o.g=ehPessoa(o);o.d=o.g?null:dicio(o.p);if(o.d&&o.d.cf===3){const k=ALI[o.d.por]||(/^mercado ?livr/.test(o.d.por)?'mercadolivre':/^mc ?donald/.test(o.d.por)?'mcdonalds':o.d.por);const r=o.d.a==='delivery'?(' '+o.k+' ').replace(/ (ifood|ifd|rappi|99food|ze delivery|aiqfome|keeta|delivery|com|agencia|restaurantes?|servicos|pagamentos|club|br|brasil|sao paulo|osasco)(?= )/g,'').trim():'';o.k=k;o.n=(NBO[k]||nomeB(k,t))+(r.length>3?': '+nomeB(r,t):'')}o.so=!o.k||SOINT.test(o.k);if(o.so)o.k='';if(LIDO.size>20000)LIDO.clear();LIDO.set(t,o);return o}
-const chave=e=>{const o=le(e.t);return(e.v>0?'+':'-')+(o.k||'='+norm(e.t).trim())};
+function leT(t){let o=LIDO.get(t);if(o)return o;o=limpa(t);o.g=ehPessoa(o);o.d=o.g?null:dicio(o.p);if(o.d&&o.d.cf===3){const k=ALI[o.d.por]||(/^mercado ?livr/.test(o.d.por)?'mercadolivre':/^mc ?donald/.test(o.d.por)?'mcdonalds':o.d.por);const r=o.d.a==='delivery'?(' '+o.k+' ').replace(/ (ifood|ifd|rappi|99food|ze delivery|aiqfome|keeta|delivery|com|agencia|restaurantes?|servicos|pagamentos|club|br|brasil|sao paulo|osasco)(?= )/g,'').trim():'';o.k=k;o.n=(NBO[k]||nomeB(k,t))+(r.length>3?': '+nomeB(r,t):'')}o.so=!o.k||SOINT.test(o.k);if(o.so)o.k='';if(LIDO.size>20000)LIDO.clear();LIDO.set(t,o);return o}
+const chave=e=>{const o=leT(e.t);return(e.v>0?'+':'-')+(o.k||'='+norm(e.t).trim())};
 // assunto → categoria: a própria da pessoa que tem esse nome, ou a do app
 const catDo=a=>{const U=(S&&Array.isArray(S.cat)?S.cat:[]).filter(u=>u.n),de=x=>U.find(u=>(PROPRIA[x]||[]).includes(norm(u.n).trim())),u=de(a)||(['roupa','eletronico'].includes(a)?de('compras'):null);return u?u.k:ASS[a]};
 const CRG={L:null,M:null},regra=e=>{const L=S&&S.crg||[];if(CRG.L!==L||CRG.M.n!==L.length){CRG.L=L;CRG.M=new Map(L.map(r=>[r.k,r]));CRG.M.n=L.length}return CRG.M.size?CRG.M.get(chave(e)):undefined};
@@ -676,7 +676,7 @@ const CRG={L:null,M:null},regra=e=>{const L=S&&S.crg||[];if(CRG.L!==L||CRG.M.n!=
 const daPessoa=e=>!e.i||e.co==='p'||!e.co&&(!!e.kd||e.c!=='outros'&&e.c!==guessKW(e.t,e.v));
 const catHist=()=>{const M=new Map();(S&&Array.isArray(S.ev)?S.ev:[]).filter(e=>e.c&&!e.x&&(e.c!=='outros'&&e.c!=='cartao'||e.co==='p')&&daPessoa(e)).sort((a,b)=>a.d<b.d?1:-1).forEach(e=>{const k=chave(e),L=M.get(k);if(!L)M.set(k,[e.c]);else if(L.length<5)L.push(e.c)});return M};
 // → {c:categoria, co:quem decidiu, a:assunto, cf:confiança de 0 a 3, q:vale perguntar, o:o texto lido}
-function decide(t,v,H){const sg=v>0?1:-1,o=le(t),e={t,v:sg},ok=c=>(sg>0?CI:CO).some(x=>x[0]===c),r=regra(e);if(r&&r.c&&ok(r.c))return{c:r.c,co:'r',cf:3,q:false,o};
+function decide(t,v,H){const sg=v>0?1:-1,o=leT(t),e={t,v:sg},ok=c=>(sg>0?CI:CO).some(x=>x[0]===c),r=regra(e);if(r&&r.c&&ok(r.c))return{c:r.c,co:'r',cf:3,q:false,o};
  const h=(H&&H.get(chave(e))||[]).filter(ok);if(h.length&&!o.g){const n=h.filter(c=>c===h[0]).length/h.length>=.8;return{c:h[0],co:'d',cf:n?3:1,q:!n,o}}
  if(sg>0){const c=guessKW(t,1);return{c,co:'d',cf:c==='outros'?0:2,q:false,o}}
  for(const u of S&&Array.isArray(S.cat)?S.cat:[]){const n=norm(u.n).trim();if(n.length>2&&(' '+o.p+' ').includes(' '+n+' '))return{c:u.k,co:'d',cf:2,q:false,o}}
@@ -687,7 +687,7 @@ const guessCat=(t,sg,H)=>{const r=decide(t,sg,H);if(r.c!=='outros'||r.a||sg>0)re
 const learnCat=(t,sg,M)=>guessCat(t,sg,M||catHist());
 const sameName=e=>{const k=chave(e);return S.ev.filter(x=>x!==e&&(x.v>0)===(e.v>0)&&chave(x)===k)};
 // nome para mostrar: o que a pessoa deu, ou o do banco sem os códigos. O que ela escreveu ou editou aparece como está
-function nmEv(e){if(!e.i||e.x)return e.t;const r=regra(e);if(r&&r.n)return r.n;if(e.kd&&e.co!=='p'&&e.co!=='d')return e.t;const o=le(e.t);return o.n?(o.g&&o.pix?(e.v<0?'Pix para ':'Pix de '):'')+o.n+(o.parc?` · ${o.parc.replace('/',' de ')}`:''):e.t}
+function nmEv(e){if(!e.i||e.x)return e.t;const r=regra(e);if(r&&r.n)return r.n;if(e.kd&&e.co!=='p'&&e.co!=='d')return e.t;const o=leT(e.t);return o.n?(o.g&&o.pix?(e.v<0?'Pix para ':'Pix de '):'')+o.n+(o.parc?` · ${o.parc.replace('/',' de ')}`:''):e.t}
 const BK={h:'Título',p:'Texto',c:'Tarefa',l:'Lista',n:'Lista numerada',tb:'Tabela',tg:'Alternável',q:'Destaque',qt:'Citação',cd:'Código',lk:'Link',d:'Divisor'};
 
 const ic=(n,c)=>`<svg class="i${c?' i'+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
