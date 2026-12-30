@@ -2,7 +2,7 @@
 // node posicao.js            confere
 // node posicao.js --medir    só mostra as medidas (fundo de cada alvo, em px)
 // node posicao.js --fotos PASTA [--so NOME]   fotografa cada página
-// node posicao.js --gravar   grava em posicao-base.json as ações de hoje: só depois de conferir que o que saiu era mesmo para sair
+// node posicao.js --gravar [--so NOME]   grava em posicao-base.json as ações de hoje (de uma página ou de todas): só depois de conferir que o que saiu era mesmo para sair
 'use strict';
 const B=require('./base'),fs=require('fs'),path=require('path'),ARQ=path.join(__dirname,'posicao-base.json');
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]||''},MEDIR=arg('--medir')!==null,GRAVAR=arg('--gravar')!==null,FOTOS=arg('--fotos'),SO=arg('--so');
@@ -17,17 +17,21 @@ const PG={
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
  'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[530,530,530],[560,560,560]]}],
  'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
+ 'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'atualizar':['b:^Atualizar o app',[1120,1120,1120],[1165,1165,1165]]}],
+ 'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[880,880,880],[880,880,880]]}],
  'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}]
 };
 // ações que mudaram de propósito: [página, casos, como reconhecer, por quê]
 const SAIU=[
+ ['Início',['vazia','normal','cheia'],/^go\(\{pg:'home',sub:'dados'\}\).* (Conta e sincronização|Já tenho conta)/,'agora chega com a linha da conta aberta'],
+ ['Ajustes',['vazia','normal','cheia'],/^go\(\{pg:'home',sub:'dados'\}\).* Conta e sincronização/,'agora chega com a linha da conta aberta'],
  ['Planejar',['normal','cheia'],/scrollIntoView/,'levava ao cartão das contas vencidas, que está logo abaixo; volta quando o cartão espera outra pergunta'],
  ['Alimentação',['vazia','normal','cheia'],/^go\(\{edit:true\}\).* Ajustar meta$/,'virou linha em Mais (o mesmo comando, com a meta ao lado)'],
  ['Overview',['vazia'],/^V\.per=/,'sem conta não há gráfico para trocar de período'],
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
-const VIROU=[['Alimentação','go({edit:true})']];
+const VIROU=[['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
 // avisos que continuam à vista (se apareciam antes)
 const AVISOS=['A meta acima é um exemplo','Valores médios aproximados','já venceu','já venceram','contas atrasadas','conta atrasada','Seu total mudou','Nunca digite senha','não substitui','Nenhum pagamento é feito','Arquivado: não entra'];
 function monta(c){localStorage.setItem('life-gmk','AIza'+'x'.repeat(35));localStorage.setItem('life-ipv','nutri,treino,fin,proj');S.setup=true;if(c==='vazia')return render();S.demo=false;
@@ -41,7 +45,7 @@ function acha(a){const v=e=>{const b=e.getBoundingClientRect();return b.width&&b
 function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();document.querySelectorAll('#app details').forEach(d=>d.open=true);document.querySelectorAll('.aib').forEach(d=>d.classList.add('ab'));
  const R=[...document.querySelectorAll('#app button,#app a,#app input,#app select,#app textarea,#app summary')].map(e=>[e.tagName.toLowerCase(),['onclick','onchange','oninput','href','id'].map(k=>e.getAttribute(k)||'').join('|'),(e.getAttribute('aria-label')||h(e)||e.getAttribute('placeholder')||'').slice(0,80),e.checkVisibility&&!e.checkVisibility()?0:1]);
  return R}
-(async()=>{const s=await B.servidor(),nav=await B.playwright().chromium.launch(),erros=[],BASE=!GRAVAR&&fs.existsSync(ARQ)?JSON.parse(fs.readFileSync(ARQ,'utf8')):{},NOVA={};let n=0;
+(async()=>{const s=await B.servidor(),nav=await B.playwright().chromium.launch(),erros=[],BASE=(!GRAVAR||SO)&&fs.existsSync(ARQ)?JSON.parse(fs.readFileSync(ARQ,'utf8')):{},NOVA={};let n=0;
  const ok=(c,m)=>{n++;if(!c)erros.push(m)};
  try{for(const c of CASOS)for(const[w,h]of TELAS)for(const tema of FOTOS?['light','dark']:['light']){const{ctx,page,erros:E}=await B.abrir(nav,s.url,{dados:c==='vazia'?'vazio':'demo',largura:w,altura:h,tema,quando:'2026-12-30T10:00:00-03:00'});
    if(c==='cheia')await page.evaluate(B.pesado);await page.evaluate(monta,c);
@@ -59,6 +63,6 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
     for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
- if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(NOVA).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
+ if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(Object.assign(BASE,NOVA)).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
  }finally{await nav.close();s.fecha()}
  if(erros.length){erros.forEach(e=>console.log('✗ '+e));console.log(`${erros.length} problema(s) em ${n} conferências`);process.exit(1)}if(!GRAVAR&&!MEDIR&&!FOTOS)console.log(`✓ posição: ${n} conferências, 0 problemas`)})().catch(e=>{console.log(e.stack);process.exit(1)});
