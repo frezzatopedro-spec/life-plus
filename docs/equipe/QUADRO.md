@@ -2,7 +2,18 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
-## Ciclo 4 (30/12/2026): dinheiro
+## Ciclo 5 (começou em 30/12/2026): treino
+
+| Lote | Item | Situação |
+|---|---|---|
+| A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | programando |
+| B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
+| C | Carga por dupla progressão, com toque de esforço | regra em conferência; entra se couber |
+| Auditoria | Treino e exercícios (última: ciclo 1) | em andamento |
+
+## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
+
+Tema: dinheiro.
 
 Registro 213 a 216: gasto anotado e vindo do banco, contas e entradas na virada do mês, "Pode gastar hoje", tofu e cardápio vegano.
 
@@ -77,9 +88,9 @@ Nunca testado: Firebase de produção com login real, Safari e iPhone, leitor de
 
 ## Decisões do dono
 
-1. **Publicar** cada ciclo (levar para a `main`). Os ciclos 1, 2 e 3 foram autorizados e publicados em 29/12/2026.
+1. **Publicar** cada ciclo (levar para a `main`). Os ciclos 1 a 4 foram publicados. Em 30/12/2026, ao ser perguntado se podia publicar o ciclo 4, o dono respondeu: "Só faça os ciclos um seguido do outro sem me perguntar nada".
 2. **Perguntar sobre gravidez, rim, diabetes ou transtorno alimentar** para ajustar a meta. É dado sensível, que iria para a conta. Recomendação: por enquanto só um aviso fixo, sem guardar nada.
-3. **IA grava na hora conta fixa, parcelas e valores muito altos** (a regra atual só pede confirmação para planejamento). Recomendação: pedir confirmação nesses casos e em tudo que vier de arquivo anexado.
+3. **IA e confirmação:** sem resposta do dono em três pedidos; depois do "sem me perguntar nada", vale a recomendação, que segue a regra "a IA propõe e a pessoa confirma": conta fixa, parcelas, valor alto e tudo que vier de arquivo pedem confirmação. Entra no ciclo 5.
 4. **Plano do dia:** hábitos que não couberem ficam em "Depois". Recomendação: "Depois" aberto por padrão no começo.
 
 ## Pendências da pesquisa
