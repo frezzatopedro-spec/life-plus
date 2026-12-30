@@ -22,6 +22,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | V3 | Velocidade: `evOn` guardado por `render()`; `marcaT`; `dePartes` (sincronização, com cuidado) | idem; comparar 15 falhas de teste da cópia experimental com o original antes |
 | V4 | Código sem uso: `recArt`, `bandF`, `spark`, `exLabel`, `pjAI`, `aiCard`, `parseOFX`, `mealTxt`, `aiFocus`; três `hsh` | idem |
 | F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | lotes 1 a 4 programando |
+| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | pesquisando; programar depois do tutorial e dos blocos |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
