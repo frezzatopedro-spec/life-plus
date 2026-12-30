@@ -1814,7 +1814,7 @@ function planoGuarda(){if(PLU)return;if(S.demo){S.plw={};return}const t=w=>JSON.
 
 /* ================= conta: juntar, dividir em partes e sincronizar =================
    S é dividido em partes (bodies): core, proj, rec, reg-AAAA-MM (histórico por mês), food-AAAA-MM e ev-AAAA-MM. Na conta, cada parte é o documento
-   'v4-<parte>' = {v:4,p:1 (quem gravou conhece o plano do dia) ou 2 (e o valor de cada dia, pgd) ou 3 (e o plano de treino antigo, pl) ou 4 (e o treino que mudou de dia, wx),n:nº da versão,i:id da gravação,h:ids das anteriores,j:'<texto JSON>'}. O texto evita a recusa do Firestore a lista dentro de lista.
+   'v4-<parte>' = {v:4,p:1 (quem gravou conhece o plano do dia) ou 2 (e o valor de cada dia, pgd) ou 3 (e o plano de treino antigo, pl) ou 4 (e o treino que mudou de dia, wx, e como foi, esf),q:id da última gravação de um app antigo juntada ali (quem tem base mais velha que ela não toma como apagado o que o app antigo não conhece),n:nº da versão,i:id da gravação,h:ids das anteriores,j:'<texto JSON>'}. O texto evita a recusa do Firestore a lista dentro de lista.
    Os documentos antigos ('core', 'proj', 'ev-...') só são lidos na primeira vez e ficam na conta sem ser tocados: um aparelho com o app antigo ainda aberto não atrapalha.
    CL.b (guardado em 'life-base') é a última versão de cada parte que a conta confirmou (c) e as enviadas ainda sem resposta (e).
    O que chega é sempre JUNTADO: base + aparelho + conta (junta3). Nada é substituído. */
@@ -1905,11 +1905,11 @@ function baseG(j){if(!CL.b)return true;j=j||JSON.stringify(S);
  // 'life' não coube: ao reabrir, os dados daqui serão velhos. 'cheio' = a conta já tem tudo; 'falta' = ainda não tinha
  if(CL.nl){CL.bt=null;return lsS('life-base',null)&&lsS('life-base',JSON.stringify({uid:CL.b.uid,m:CL.b.m&&CL.b.m!=='cheio'?CL.b.m:difs().length?'falta':'cheio',mg:CL.b.mg,p:{}}))}const T=textos(S),g=k=>/^(proj|rec)/.test(k)?k.slice(0,3):k,suja=new Set(),L=r=>[r.c,...(r.e||[])].filter(Boolean),P=CL.b.p;
  for(const k in P)for(const v of L(P[k]))if(v.j!==(T[k]||VAZIO(k)))suja.add(g(k));
- const mk=so=>{const o={uid:CL.b.uid,f,t:CL.mt[1],p:{}};if(CL.b.m)o.m=CL.b.m==='cheio'?'falta':CL.b.m;if(CL.b.mg)o.mg=CL.b.mg;for(const k in P){const x=v=>[v.n,v.i,v.h,v.ok?1:0,suja.has(g(k))?v.j:0];o.p[k]={c:P[k].c?x(P[k].c):0};if((P[k].e||[]).length&&!so)o.p[k].e=P[k].e.map(x)}return JSON.stringify(o)};
+ const mk=so=>{const o={uid:CL.b.uid,f,t:CL.mt[1],p:{}};if(CL.b.m)o.m=CL.b.m==='cheio'?'falta':CL.b.m;if(CL.b.mg)o.mg=CL.b.mg;for(const k in P){const x=v=>[v.n,v.i,v.h,v.ok?1:0,suja.has(g(k))?v.j:0,...(v.q?[v.q]:[])];o.p[k]={c:P[k].c?x(P[k].c):0};if((P[k].e||[]).length&&!so)o.p[k].e=P[k].e.map(x)}return JSON.stringify(o)};
  const t=mk();if(t===CL.bt&&lsG('life-base')===t)return true;if(lsS('life-base',t)){CL.bt=t;return true}CL.bt=null;
  // não coube: tira os textos já enviados; se ainda não couber, fica só de quem é a conta (ao reabrir, junta sem apagar nada e, na dúvida, vale o aparelho)
  return lsS('life-base',mk(1))||(lsS('life-base',null),lsS('life-base',JSON.stringify({uid:CL.b.uid,m:CL.b.m,mg:CL.b.mg,p:{}})))}
-function baseL(o,v,j){let b=null;try{b=JSON.parse(lsG('life-base')||'null')}catch(e){}if(!ehO(b)||!b.uid||!ehO(b.p))return null;const T=textos(o),x=(k,v)=>({n:v[0],i:v[1],h:v[2],ok:v[3],j:v[4]||T[k]||VAZIO(k)}),r={uid:b.uid,p:{}};if(b.m)r.m=b.m;if(b.mg)r.mg=b.mg;if(!r.m&&!nossa(v,j)){r.m='velha';return r}/* quem gravou 'life' por último foi uma página antiga do app */if(b.f&&b.f!==v||b.t&&b.t!==marcaT(j)){r.z=1;return r}// é de outro 'life': fica só de quem é, e a próxima resposta da conta é juntada sem apagar nada
+function baseL(o,v,j){let b=null;try{b=JSON.parse(lsG('life-base')||'null')}catch(e){}if(!ehO(b)||!b.uid||!ehO(b.p))return null;const T=textos(o),x=(k,v)=>({n:v[0],i:v[1],h:v[2],ok:v[3],j:v[4]||T[k]||VAZIO(k),...(v[5]?{q:v[5]}:{})}),r={uid:b.uid,p:{}};if(b.m)r.m=b.m;if(b.mg)r.mg=b.mg;if(!r.m&&!nossa(v,j)){r.m='velha';return r}/* quem gravou 'life' por último foi uma página antiga do app */if(b.f&&b.f!==v||b.t&&b.t!==marcaT(j)){r.z=1;return r}// é de outro 'life': fica só de quem é, e a próxima resposta da conta é juntada sem apagar nada
  for(const k in b.p)r.p[k]={c:b.p[k].c?x(k,b.p[k].c):null,e:(b.p[k].e||[]).map(v=>x(k,v))};return r}
 function lifeG(j){j=j||JSON.stringify(S);if(j===CL.lt&&!CL.nl&&CL.raw!==null&&lsG('life')===CL.raw)return true;const nl=CL.nl,id=CL.px&&CL.px[1]===j?CL.px[0]:idDe(j),va=ids(40,id,CL.va),raw='{"_v":"'+va+'",'+j.slice(1);let k=lsS('life',raw);
  // 'life' tem prioridade sobre as cópias e sobre a base, e a base só vale junto com o 'life' que está gravado
@@ -1957,14 +1957,14 @@ async function flush(){clearTimeout(CL.tmr);CL.tmr=0;if(velha()||!CL.col||CL.ro|
  // primeiro a cópia dos documentos antigos: é a base dos aparelhos que ainda não atualizaram
  if(CL.vA){const w=CL.wr={};salvando();const er=await gravaCopia(CL.vA);if(CL.wr!==w)return;CL.wr=null;if(!er||er.code==='mudou'){CL.vA=null;delete CL.b.mg;baseG()}if(er){fail(er);return}}
  clearTimeout(CL.rtm);CL.mais=0;const L=[],G=[];
- for(const [k,j,v] of difs()){const d={v:4,p:4,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
+ for(const [k,j,v] of difs()){const d={v:4,p:4,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j,...(v&&v.q?{q:v.q}:{})},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
  if(G.length&&G.join()!==CL.gr.join())avisa('Uma parte dos dados ficou grande demais para a conta e está só neste aparelho. Baixe uma cópia no menu ☰ > Cópia de segurança.');CL.gr=G;
  if(!L.length){estado();return}
  // 'core' por último: ela diz que a conta já está completa no formato novo
  const pe=x=>x.k==='core'?2:x.k==='proj'||x.k==='rec'?1:0;L.sort((a,b)=>pe(a)-pe(b));
  const Q=[[]];let n=0;L.forEach(x=>{const u=Q[Q.length-1];if(u.length&&(u.length>=100||n+x.z>3e6)){Q.push([]);n=0}Q[Q.length-1].push(x);n+=x.z});
  const w=CL.wr={};salvando();const lento=setTimeout(()=>{if(CL.wr===w)setSt('slow')},10000);let er=null;
- for(const q of Q){q.forEach(({k,d})=>{const r=CL.b.p[k]=CL.b.p[k]||{c:null,e:[]};r.e=(r.e||[]).concat({n:d.n,i:d.i,h:d.h,j:d.j}).slice(-4)});baseG();
+ for(const q of Q){q.forEach(({k,d})=>{const r=CL.b.p[k]=CL.b.p[k]||{c:null,e:[]};r.e=(r.e||[]).concat({n:d.n,i:d.i,h:d.h,j:d.j,...(d.q?{q:d.q}:{})}).slice(-4)});baseG();
   const F=await manda(q);if(CL.wr!==w){clearTimeout(lento);return}
   q.forEach(({k,d},i)=>{const r=CL.b.p[k],e=F[i];if(!r)return;if(!e)firme(r,d.i);else{er=er||e;if(!DUVIDA.has(e.code))r.e=r.e.filter(x=>x.i!==d.i)}});baseG();if(er)break}
  clearTimeout(lento);CL.wr=null;if(er)fail(er);else{CL.nt=0;CL.off=false;if(CL.mais||difs().some(x=>!CL.gr.includes(x[0])))agenda(50);else estado()}}
@@ -1997,14 +1997,14 @@ function forma(P,T,X){const quais=(O,g)=>Object.keys(O).filter(k=>k.startsWith(g
  for(const k in P){const v=VC(P[k]);if(v&&T[k]!==undefined&&v.j===T[k]&&!(/^(proj|rec)/.test(k)&&quais(X,k.slice(0,3))!==quais(T,k.slice(0,3))))v.j=X[k]||VAZIO(k)}}
 // parte gravada por uma versão do app que não conhece o plano do dia (sem p): o que ela não sabe guardar não foi apagado nem mudado pela pessoa. b: o texto da base
 const PVE={pln:1,pgd:2,pl:3,wx:4,esf:4};// campo de cada dia → a versão (p) que passou a conhecê-lo
-function deVelha(k,j,b,p){p=p||0;const X=Object.keys(PVE).filter(f=>p<PVE[f]);if(k==='core'&&X.some(f=>j.includes(`"${f}":`))){/* o app antigo guarda aqui o que recebeu na parte do mês e não conhece: vale o de lá */const o=JSON.parse(j);X.forEach(f=>{delete o[f]});return JSON.stringify(o)}if(!b||!/^(reg-|proj)/.test(k)||p&&k[0]==='p'||!/"(pln|pgd|pl|wx|esf|sd|dd|ad)":/.test(b))return j;const o=JSON.parse(j),B=JSON.parse(b);if(k[0]==='r'){for(const f of X)if(!o[f]&&B[f])o[f]=B[f];return JSON.stringify(o)}
+function deVelha(k,j,b,p){p=p||0;const X=Object.keys(PVE).filter(f=>p<PVE[f]);if(k==='core'&&X.some(f=>j.includes(`"${f}":`))){/* o app antigo guarda aqui o que recebeu na parte do mês e não conhece: vale o de lá */const o=JSON.parse(j);X.forEach(f=>{delete o[f]});return JSON.stringify(o)}if(!b||!/^(reg-|proj)/.test(k)||p&&k[0]==='p'||!/"(pln|pgd|pl|wx|esf|sd|dd|ad)":/.test(b))return j;const o=JSON.parse(j),B=JSON.parse(b);if(k[0]==='r'){for(const f of X)if(B[f]){const N=o[f]||(o[f]={});for(const d in B[f])if(N[d]===undefined)N[d]=B[f][d];else if(ehO(N[d])&&ehO(B[f][d]))N[d]={...B[f][d],...N[d]}}return JSON.stringify(o)}
  const nu=x=>{const y=Object.assign({},x);delete y.sd;delete y.dd;delete y.ad;return canon(y)};(o.proj||[]).forEach(p=>{const q=(B.proj||[]).find(q=>q.n===p.n),M=new Map();if(!q)return;q.b.forEach(x=>{if(x.sd||x.dd||x.ad)M.set(nu(x),(M.get(nu(x))||[]).concat(x))});if(M.size)p.b=p.b.map(x=>(M.get(nu(x))||[]).shift()||x)});return JSON.stringify(o)}
 // o app anterior a p:3 refaz o diário do dia só com o plano atual: o exercício feito que saiu do plano some do diário, mas continua em S.sets. b: a base, se houver
 function curaTlog(t,b){for(const k in t.sets){const p=k.split('|'),d=p[0],e=p.slice(2).join('|'),n=exName(e),v=t.sets[k]===true?exParse(e).n:+t.sets[k]||0;if(!(v>0)||!diaOk(d)||wdD(d)!==p[1]||(t.tlog[d]||[]).some(x=>x[0]===n))continue;
   const a=((b&&b.tlog[d])||[]).find(x=>x[0]===n),r=a&&a[4]||(t.rps[d]||{})[n],y=[n,v,Math.max(v,exParse(e).n),String(a&&a[3]||(t.lh[n]||{})[d]||'')];if(r)y.push(r);(t.tlog[d]=t.tlog[d]||[]).push(y)}return t}
 // o que a conta tem (docs = {id do documento: conteúdo}) → aparelho. Devolve se mudou alguma coisa em S
 function apply(docs){const N={},A={};let fut=0;
- for(const id in docs){const d=docs[id];if(/^m4/.test(id))continue;if(!id.startsWith('v4-')){A[id]=d;continue}if(!d||typeof d.j!=='string'||d.v!==4){if(d&&d.v>4)fut=1;continue}N[id.slice(3)]={n:+d.n||0,i:String(d.i),h:String(d.h||''),j:d.j,p:d.p}}
+ for(const id in docs){const d=docs[id];if(/^m4/.test(id))continue;if(!id.startsWith('v4-')){A[id]=d;continue}if(!d||typeof d.j!=='string'||d.v!==4){if(d&&d.v>4)fut=1;continue}N[id.slice(3)]={n:+d.n||0,i:String(d.i),h:String(d.h||''),j:d.j,p:d.p,...(typeof d.q==='string'?{q:d.q}:{})}}
  // conta gravada por uma versão mais nova do app: não mexe
  if(fut){CL.ro=true;setSt('local');avisa('Sua conta foi atualizada por uma versão mais nova do Life+. Feche e abra o app para atualizar.');return false}
  baseZ();if(!CL.b)CL.b={uid:'',p:{},m:'reab'};const antes=JSON.stringify(S);if(!CL.b.m)traz();/* outra aba pode ter acabado de gravar */const P=CL.b.p;
@@ -2047,10 +2047,10 @@ function apply(docs){const N={},A={};let fut=0;
    const E=(r&&r.e)||[],H=' '+t.h+' ',viu=i=>t.i===i||H.includes(' '+i+' '),q=E.map(x=>viu(x.i)).lastIndexOf(true);
    if(q<0&&v&&(' '+v.h+' ').includes(' '+t.i+' ')&&!(r.c&&t.i===r.c.i&&v!==r.c&&!CL.tx)){B[k]=T[k]=v.j;continue}/* chegou atrasada: já passei por ela */
    const b=q>=0?E[q]:r&&r.c&&(CL.tx&&t.n>r.c.n||viu(r.c.i))?r.c:null;if(q>=0&&t.i===E[q].i){/* é o que eu mesmo mandei */if(CL.tx){r.c=E[q];r.e=E.slice(q+1)}else{E[q].ok=1;r.e=E.slice(q)}B[k]=T[k]=E[q].j;continue}
-   if(b)B[k]=b.j;else if(!v&&!VC(P.core)&&docs.m4){/* dois aparelhos mudando a conta de formato ao mesmo tempo: este ainda não tinha visto a conta nova (pode até ter tentado enviar) */if(!bv){const W=leCopia(docs);bv=W?textos(normal(lido(W.A))):{}}if(bv[k])B[k]=bv[k]}T[k]=t.p>3?t.j:deVelha(k,t.j,B[k],t.p);mu=true;if(!(t.p>2)&&/^reg-/.test(k))vl=true;nv[k]={c:{n:Math.max(t.n,v?v.n:0),i:t.i,h:ids(CL.tx?12:60,t.h,...(r?[r.c,...E].filter(Boolean).flatMap(x=>[x.i,x.h]):[])),j:t.j},e:E.slice(q+1).filter(x=>!x.ok)}}
+   if(b)B[k]=b.j;else if(!v&&!VC(P.core)&&docs.m4){/* dois aparelhos mudando a conta de formato ao mesmo tempo: este ainda não tinha visto a conta nova (pode até ter tentado enviar) */if(!bv){const W=leCopia(docs);bv=W?textos(normal(lido(W.A))):{}}if(bv[k])B[k]=bv[k]}const vq=t.p>3?t.q:t.i;/* passou por uma versão antiga depois da minha base */T[k]=t.p>3&&!(t.q&&t.q!==(b&&b.q))?t.j:deVelha(k,t.j,B[k],Math.min(t.p||0,3));mu=true;if(!(t.p>2)&&/^reg-/.test(k))vl=true;nv[k]={c:{n:Math.max(t.n,v?v.n:0),i:t.i,h:ids(CL.tx?12:60,t.h,...(r?[r.c,...E].filter(Boolean).flatMap(x=>[x.i,x.h]):[])),j:t.j,...(vq?{q:vq}:{})},e:E.slice(q+1).filter(x=>!x.ok)}}
   // a gravação em andamento já apareceu na conta: não precisa esperar a resposta
   if(CL.wr&&Object.values(P).every(r=>!(r.e||[]).some(x=>!x.ok)))CL.wr=null;
-  if(mu){marcaU();normalize();const b=normal(lido(B)),t=normal(lido(T)),X=textos(t);S=juntaS(b,S,vl?curaTlog(t,b):t);normalize();
+  if(mu){/* core gravada por app antigo traz de carona campos da parte do mês: aqui não valem, nem na base */for(const X of[B,T])if(X.core)X.core=deVelha('core',X.core);marcaU();normalize();const b=normal(lido(B)),t=normal(lido(T)),X=textos(t);S=juntaS(b,S,vl?curaTlog(t,b):t);normalize();
    for(const k in nv)P[k]=nv[k];forma(P,T,X)}}
  if(difs().length&&!S.demo)histG();
  if(!(S.demo&&CL.vazia)&&lifeG())baseG(); // 'life' antes: se o app fechar no meio, a base antiga continua valendo
