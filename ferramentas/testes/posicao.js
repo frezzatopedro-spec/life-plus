@@ -9,6 +9,7 @@ const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]|
 const CASOS=['vazia','normal','cheia'],TELAS=[[390,844],[320,640]];
 // página: [comando, {alvo:[como achar, limite em 390 (vazia, normal, cheia), limite em 320]}]. '#id', 'topo' (onde começa o conteúdo), 'b:' botão, 't:' texto. '-' não existe nesse caso
 const PG={
+ 'Início':["go({pg:'home',sub:null})",{'cruz':['.crz',[472,472,472],[421,421,421]],'água':['b:^Mais 100 ml de água$',[880,1115,2055],[875,1135,2350]],'gasto':['b:^Anotar um gasto$',[1020,1250,2190],[1010,1270,2495]]}],
  'Alimentação':["go({pg:'saude',tab:0,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'busca':['#fq',[560,560,560],[560,560,560]]}],
  'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[300,300,300],[325,325,325]]}],
  'Overview':["go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'anotar gasto':['b:^Anotar gasto$',['-',780,780],['-',780,780]]}],
@@ -20,6 +21,7 @@ const PG={
 };
 // ações que mudaram de propósito: [página, casos, como reconhecer, por quê]
 const SAIU=[
+ ['Planejar',['normal','cheia'],/scrollIntoView/,'levava ao cartão das contas vencidas, que está logo abaixo; volta quando o cartão espera outra pergunta'],
  ['Alimentação',['vazia','normal','cheia'],/^go\(\{edit:true\}\).* Ajustar meta$/,'virou linha em Mais (o mesmo comando, com a meta ao lado)'],
  ['Overview',['vazia'],/^V\.per=/,'sem conta não há gráfico para trocar de período'],
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
@@ -48,12 +50,14 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     const L=[];for(const a in A){const[q,l3,l2]=A[a],lim=(w===390?l3:l2)[CASOS.indexOf(c)],v=await page.evaluate(acha,q);L.push(`${a} ${v}`);if(!MEDIR&&!GRAVAR)ok(lim==='-'?true:v!=='-'&&v<=lim,`${p}, ${c}, ${w} px: ${a} em ${v}, limite ${lim}`)}
     if(MEDIR){console.log(`${w} ${c} ${p}: altura ${await page.evaluate(()=>document.documentElement.scrollHeight)} | ${L.join(' | ')}`);continue}
     if(w!==390)continue;
-    const txt=await page.evaluate(()=>$('app').innerText.replace(/\s+/g,' ')),X=await page.evaluate(acoes),k=c+' '+p;NOVA[k]={a:X,t:AVISOS.filter(a=>txt.includes(a))};
+    const txt=await page.evaluate(()=>$('app').innerText.replace(/\s+/g,' ')),X=await page.evaluate(acoes),k=c+' '+p;
+    // Início: o que aparece ao tocar em “Mostrar mais” e em “…” também conta
+    if(p==='Início'&&!GRAVAR)for(const m of await page.evaluate(()=>{V.plt=1;const P=planoDia();return[...P.L,...P.dep].map(x=>x.k)}))X.push(...(await page.evaluate(m=>{V.plm=m;render()},m),await page.evaluate(acoes)));NOVA[k]={a:X,t:AVISOS.filter(a=>txt.includes(a))};
     if(GRAVAR)continue;const O=BASE[k];if(!O){erros.push('sem base: '+k);continue}
     const ch=x=>x.slice(0,3).join('§'),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
     for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
-    for(const a of O.t)ok(txt.includes(a),`${k}: o aviso “${a}” não está à vista`)}
+    for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
  if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(NOVA).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
  }finally{await nav.close();s.fecha()}
