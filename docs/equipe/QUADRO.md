@@ -2,13 +2,24 @@
 
 Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira uma linha no registro do fim do `index.html`.
 
+## Ciclo 6 (começou em 31/12/2026): alimentação e o que falta na conta
+
+| Lote | Item | Situação |
+|---|---|---|
+| 1 | **Prioridade do dono, vem do 0c:** terminar a limpeza se o app fechar logo após Sair; voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | em programação |
+| 2 | Abrir com a rede muda e "Atualizar o app" sem perder a cópia (V2 do ciclo 5); versão só dela | em programação |
+| 3 | Velocidade (V1 e V3 do ciclo 5) e dois reforços contra cópia adulterada | em programação |
+| Auditoria | Alimentação, água, sono e peso (última: ciclo 1) | em andamento |
+| Pesquisa | Gasto calórico aprendido com o peso e a comida | em andamento |
+| Fila | "Não enviar meus valores" também esconde a meta de calorias e vale em "Copiar resumo"; sem transação (só em claude.ai), "Apagar tudo" junto com edição em outro aparelho pode falhar: ler de novo depois de gravar | |
+
 ## Ciclo 5 (começou em 30/12/2026): treino
 
 | Lote | Item | Situação |
 |---|---|---|
 | A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | feito, 2026.12.30-4 |
-| B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | feito e aprovado; sai na 2026.12.31-2 |
-| C | Carga por dupla progressão, com toque de esforço | feito e aprovado; sai na 2026.12.31-2 |
+| B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | feito e aprovado; publicado na 2026.12.31-2 |
+| C | Carga por dupla progressão, com toque de esforço | feito e aprovado; publicado na 2026.12.31-2 |
 | 0c | Depois desta versão: terminar a limpeza se o app fechar logo após Sair; botão para voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | fila, primeiro |
 | 0b | **Pedido do dono:** a ligação do Open Finance fica só no aparelho, nunca na conta; "Esqueci a senha" por e-mail. Não cifrar a conta inteira (impediria recuperar pela senha nova) | feito, 2026.12.30-2 |
 | 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito, 2026.12.30-2 |
@@ -21,8 +32,8 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | V2 | Velocidade: com a rede muda, `sw.js` deve abrir a cópia guardada em 2,5 s (hoje espera sem limite); criar teste do `sw.js` antes | idem |
 | V3 | Velocidade: `evOn` guardado por `render()`; `marcaT`; `dePartes` (sincronização, com cuidado) | idem; comparar 15 falhas de teste da cópia experimental com o original antes |
 | V4 | Código sem uso: `recArt`, `bandF`, `spark`, `exLabel`, `pjAI`, `aiCard`, `parseOFX`, `mealTxt`, `aiFocus`; três `hsh` | idem |
-| F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | feito e aprovado; sai na 2026.12.31-2. Fica: mudar a ordem à mão |
-| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | lotes 1 a 6 e 8 aprovados (`pesquisa/2026-12-30-categorias.md`); saem na 2026.12.31-2. Ficam 7 (dados do banco) e 9 (IA opcional) |
+| F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | feito e aprovado; publicado na 2026.12.31-2. Fica: mudar a ordem à mão |
+| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | lotes 1 a 6 e 8 aprovados (`pesquisa/2026-12-30-categorias.md`); publicados na 2026.12.31-2. Ficam 7 (dados do banco) e 9 (IA opcional) |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
