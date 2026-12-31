@@ -2050,6 +2050,18 @@ AL('Desfazer de quem chama gravação no meio da ação volta a ação inteira',
 O('Desfazer depois da busca: tira o que o banco trouxe, fica o que a pessoa anotou em seguida',async()=>{zera([ID]);G.acc[ID]=[bk('a','Alfa',1000)];G.tx.a=[tx('1','2026-12-20','Luz',-9)];G.inv[ID]=[inv('CDB',300)];await ofSync(false);ok(total()===1305-5&&S.ev.length===1,ve());addWater(1);setSleep(7);undo();ok(!S.banks.length&&!S.ev.length&&S.water[today]===100&&S.sleep[today]===7,ve()+JSON.stringify([S.water,S.sleep]));
  // e a ação de antes da busca, desfeita depois dela, não leva o que chegou
  zera([ID]);await ofSync(false);act(()=>{S.wt[today]=70},'x');S.ev.push({d:today,t:'Do banco',v:-1,r:false,c:'outros'});save();undo();ok(!S.wt[today]&&S.ev.length===1,JSON.stringify([S.wt,S.ev]))});
+AL('chegou à meta de peso ou passou um pouco: oferece manter, nunca engordar nem emagrecer mais',()=>{Object.assign(S.goal,{idade:30,peso:75,alt:175,sexo:'M',ativ:1.375,prot:1.8,gord:.9});S.setup=true;const tx=()=>$('app').innerText.replace(/\s+/g,' '),b=re=>[...document.querySelectorAll('#app .callout button')].find(x=>re.test(x.innerText)),
+  poe=(w,al,aj,ini)=>{S.wt={};[28,21,14,7,0].forEach((i,k)=>{S.wt[addDays(today,-i)]=Math.round((ini+(w-ini)*k/4)*10)/10});Object.assign(S.goal,{peso:w,alvo:al,aj});delete S.goal.an;delete S.goal.mk;normalize();go({pg:'saude',tab:0,sub:'peso'})};
+ for(const[w,al,aj,ini]of[[70,70,-300,71],[69.6,70,-300,70.6],[68,70,-300,70.5],[70.4,70,300,69.5],[72,70,300,69.9]]){poe(w,al,aj,ini);const k=meta().k,q=w+' '+aj;ok(alvoAjuste()===0&&/Você chegou\./.test(tx())&&!/Faltam|não combina|Quero (ganhar|perder)/.test(tx())&&S.goal.aj===aj&&meta().k===k,q+': '+tx().slice(0,900));const m=b(/Passar para manter o peso/);ok(m,q+' sem botão');if(!m)continue;m.click();ok(S.goal.aj===0&&!b(/./)&&!/Faltam|para ganhar|para perder/.test(tx()),q+' depois: '+tx().slice(0,900));undo();ok(S.goal.aj===aj&&meta().k===k,q+' desfazer')}
+ poe(67,70,-300,69.8);ok(/Você está 3 kg abaixo da meta de peso/.test(tx())&&b(/manter o peso/)&&b(/novo alvo/)&&!b(/Quero ganhar/)&&S.goal.aj===-300,'passou: '+tx().slice(0,900));b(/novo alvo/).click();ok(document.activeElement.id==='alv'&&S.goal.aj===-300,'novo alvo');
+ // o peso nunca esteve do outro lado: não "chegou"; ganhar aparece só como escolha dela
+ poe(60,70,-300,60.5);ok(/10 kg abaixo/.test(tx())&&b(/Quero ganhar peso/),'contrário: '+tx().slice(0,900));b(/Quero ganhar peso/).click();ok(S.goal.aj===300&&/Faltam 10 kg para ganhar/.test(tx()),'escolheu ganhar');
+ // meta de calorias digitada à mão não é trocada
+ poe(69.5,70,-300,71);S.goal.mk=2000;render();ok(/Você chegou\./.test(tx())&&!b(/manter o peso/)&&/que você digitou/.test(tx()),'mk');
+ // mudou para manter em Ajustar meta: também não é mandado para o outro lado
+ poe(69,70,0,71);ok(!b(/./)&&/Você escolheu manter o peso. Está 1 kg abaixo/.test(tx())&&!/Faltam/.test(tx()),'manter: '+tx().slice(0,900));
+ // quem ainda não chegou continua igual; o alerta de ritmo rápido não some por ter chegado
+ poe(72,70,-300,73);ok(/Faltam 2 kg para perder/.test(tx())&&!b(/./),'a caminho');poe(69,70,-300,76);ok(/rápido demais/.test(tx())&&/Você chegou/.test(tx()),'alerta sumiu')});
 
 // --parte 2/3 roda só um terço dos testes, para dividir em processos; --tempo mostra os mais demorados
 (async()=>{const A=process.argv.slice(2),ip=A.indexOf('--parte'),[pa,de]=ip<0?[1,1]:A.splice(ip,2)[1].split('/').map(Number),it=A.indexOf('--tempo'),TP=[];if(it>=0)A.splice(it,1);const so=A[0],sv=await servidor(),nav=await playwright().chromium.launch();let mal=0,n=0;
