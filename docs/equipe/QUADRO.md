@@ -9,9 +9,10 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | 1 | **Prioridade do dono, vem do 0c:** terminar a limpeza se o app fechar logo após Sair; voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | em programação |
 | 2 | Abrir com a rede muda e "Atualizar o app" sem perder a cópia (V2 do ciclo 5); versão só dela | em programação |
 | 3 | Velocidade (V1 e V3 do ciclo 5) e dois reforços contra cópia adulterada | em programação |
-| Auditoria | Alimentação, água, sono e peso (última: ciclo 1) | em andamento |
+| Auditoria | Alimentação, água, sono e peso (última: ciclo 1) | feita: 2 P1, 6 P2, 3 P3 |
+| 4 | Alimentação: Desfazer só desfaz o que a pessoa desfez; chegou na meta de peso oferece manter; médias sem o dia de hoje; elogio só perto da meta; refeição pronta e alimento criado não se perdem; ritmo de peso com 3 semanas; "Comi" volta ao apagar; peso digitado errado pergunta; madrugada; um limite só para "dentro da meta" | em programação |
 | Pesquisa | Gasto calórico aprendido com o peso e a comida | em andamento |
-| Fila | "Não enviar meus valores" também esconde a meta de calorias e vale em "Copiar resumo"; sem transação (só em claude.ai), "Apagar tudo" junto com edição em outro aparelho pode falhar: ler de novo depois de gravar | |
+| Fila | "Não enviar meus valores" também esconde a meta de calorias e vale em "Copiar resumo"; sem transação (só em claude.ai), "Apagar tudo" junto com edição em outro aparelho pode falhar: ler de novo depois de gravar; água anotada em dois aparelhos sem internet: somar as diferenças | |
 
 ## Ciclo 5 (começou em 30/12/2026): treino
 
