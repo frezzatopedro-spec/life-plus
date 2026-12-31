@@ -2098,11 +2098,13 @@ function baseG(j){if(!CL.b)return true;j=j||JSON.stringify(S);
  // 'life' não coube: ao reabrir, os dados daqui serão velhos. 'cheio' = a conta já tem tudo; 'falta' = ainda não tinha
  if(CL.nl){CL.bt=null;return lsS('life-base',null)&&lsS('life-base',JSON.stringify({uid:CL.b.uid,m:CL.b.m&&CL.b.m!=='cheio'?CL.b.m:difs().length?'falta':'cheio',mg:CL.b.mg,p:{}}))}const T=textos(S),g=k=>/^(proj|rec)/.test(k)?k.slice(0,3):k,suja=new Set(),L=r=>[r.c,...(r.e||[])].filter(Boolean),P=CL.b.p;
  for(const k in P)for(const v of L(P[k]))if(v.j!==(T[k]||VAZIO(k)))suja.add(g(k));
- const mk=so=>{const o={uid:CL.b.uid,f,t:CL.mt[1],p:{}};if(CL.b.m)o.m=CL.b.m==='cheio'?'falta':CL.b.m;if(CL.b.mg)o.mg=CL.b.mg;for(const k in P){const x=v=>[v.n,v.i,v.h,v.ok?1:0,suja.has(g(k))?v.j:0];o.p[k]={c:P[k].c?x(P[k].c):0};if((P[k].e||[]).length&&!so)o.p[k].e=P[k].e.map(x)}return JSON.stringify(o)};
+ const mk=so=>{const o={uid:CL.b.uid,...(CL.b.va?{}:{pv:PV}),f,t:CL.mt[1],p:{}};if(CL.b.m)o.m=CL.b.m==='cheio'?'falta':CL.b.m;if(CL.b.mg)o.mg=CL.b.mg;for(const k in P){const x=v=>[v.n,v.i,v.h,v.ok?1:0,suja.has(g(k))?v.j:0];o.p[k]={c:P[k].c?x(P[k].c):0};if((P[k].e||[]).length&&!so)o.p[k].e=P[k].e.map(x)}return JSON.stringify(o)};
  const t=mk();if(t===CL.bt&&lsG('life-base')===t)return true;if(lsS('life-base',t)){CL.bt=t;return true}CL.bt=null;
  // não coube: tira os textos já enviados; se ainda não couber, fica só de quem é a conta (ao reabrir, junta sem apagar nada e, na dúvida, vale o aparelho)
  return lsS('life-base',mk(1))||(lsS('life-base',null),lsS('life-base',JSON.stringify({uid:CL.b.uid,m:CL.b.m,mg:CL.b.mg,p:{}})))}
-function baseL(o,v,j){let b=null;try{b=JSON.parse(lsG('life-base')||'null')}catch(e){}if(!ehO(b)||!b.uid||!ehO(b.p))return null;const T=textos(o),x=(k,v)=>({n:v[0],i:v[1],h:v[2],ok:v[3],j:v[4]||T[k]||VAZIO(k)}),r={uid:b.uid,p:{}};if(b.m)r.m=b.m;if(b.mg)r.mg=b.mg;if(!r.m&&!nossa(v,j)){r.m='velha';return r}/* quem gravou 'life' por último foi uma página antiga do app */if(b.f&&b.f!==v||b.t&&b.t!==marcaT(j)){r.z=1;return r}// é de outro 'life': fica só de quem é, e a próxima resposta da conta é juntada sem apagar nada
+// PV: sobe a cada campo novo guardado na conta. A base diz qual versão do app a gravou; se foi uma mais antiga, ela leu as partes sem os campos que não conhecia
+const PV=3;
+function baseL(o,v,j){let b=null;try{b=JSON.parse(lsG('life-base')||'null')}catch(e){}if(!ehO(b)||!b.uid||!ehO(b.p))return null;const T=textos(o),x=(k,v)=>({n:v[0],i:v[1],h:v[2],ok:v[3],j:v[4]||T[k]||VAZIO(k)}),r={uid:b.uid,p:{}};if(b.m)r.m=b.m;if(b.mg)r.mg=b.mg;if(!(b.pv>=PV))r.va=1+(+b.pv||0);if(!r.m&&!nossa(v,j)){r.m='velha';return r}/* quem gravou 'life' por último foi uma página antiga do app */if(b.f&&b.f!==v||b.t&&b.t!==marcaT(j)){r.z=1;return r}// é de outro 'life': fica só de quem é, e a próxima resposta da conta é juntada sem apagar nada
  for(const k in b.p)r.p[k]={c:b.p[k].c?x(k,b.p[k].c):null,e:(b.p[k].e||[]).map(v=>x(k,v))};return r}
 function lifeG(j){j=j||JSON.stringify(S);if(j===CL.lt&&!CL.nl&&CL.raw!==null&&lsG('life')===CL.raw)return true;const nl=CL.nl,id=CL.px&&CL.px[1]===j?CL.px[0]:idDe(j),va=ids(40,id,CL.va),raw='{"_v":"'+va+'",'+j.slice(1);let k=lsS('life',raw);
  // 'life' tem prioridade sobre as cópias e sobre a base, e a base só vale junto com o 'life' que está gravado
@@ -2150,7 +2152,7 @@ async function flush(){clearTimeout(CL.tmr);CL.tmr=0;if(velha()||!CL.col||CL.ro|
  // primeiro a cópia dos documentos antigos: é a base dos aparelhos que ainda não atualizaram
  if(CL.vA){const w=CL.wr={};salvando();const er=await gravaCopia(CL.vA);if(CL.wr!==w)return;CL.wr=null;if(!er||er.code==='mudou'){CL.vA=null;delete CL.b.mg;baseG()}if(er){fail(er);return}}
  clearTimeout(CL.rtm);CL.mais=0;const L=[],G=[];
- for(const [k,j,v] of difs()){const d={v:4,p:3,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
+ for(const [k,j,v] of difs()){const d={v:4,p:PV,n:(v?v.n:0)+1,i:novoId(),h:v?ids(CL.tx?12:60,v.i,v.h):'',j},z=CL.tx?j.length<3e5?j.length:bytes(j):j.length<6e4?j.length:bytes(JSON.stringify(d));if(z>(CL.tx?900000:240000))G.push(k);else L.push({k,d,z,v:v?v.i:undefined})}
  if(G.length&&G.join()!==CL.gr.join())avisa('Uma parte dos dados ficou grande demais para a conta e está só neste aparelho. Baixe uma cópia no menu ☰ > Cópia de segurança.');CL.gr=G;
  if(!L.length){estado();return}
  // 'core' por último: ela diz que a conta já está completa no formato novo
@@ -2231,11 +2233,11 @@ function apply(docs){const N={},A={};let fut=0;
    normalize();for(const k in N)P[k]={c:N[k],e:[]};if(N.core)forma(P,j,textos(c));if(!S.demo&&Object.keys(N).some(k=>/^reg-/.test(k)&&!(N[k].p>2)))curaTlog(S);CL.fa=CL.fv=null}
   if(juntou&&mA&&!S.demo&&!(W&&W.x===mA)){CL.b.mg=mA;CL.vA=A}
   if(CL.cj&&cheia&&!S.demo)valAnota(m);
-  delete CL.b.m;CL.s0=null;CL.vazia=!cheia;if(CL.vazia)tutConta()}
+  delete CL.b.m;delete CL.b.va;CL.s0=null;CL.vazia=!cheia;if(CL.vazia)tutConta()}
  else{const B={},T={};let mu=false,bv=null,vl=false;const nv={};
   for(const k of new Set([...Object.keys(P),...Object.keys(N)])){const r=P[k],t=N[k],v=VC(r);
    if(!t){if(v)B[k]=T[k]=v.j;continue}
-   if(v&&t.i===v.i){B[k]=T[k]=v.j;continue}
+   if(v&&t.i===v.i){B[k]=T[k]=v.j;/* este aparelho acabou de se atualizar: lê de novo o mês gravado por um app mais novo que o anterior daqui (va), para não tomar por apagado o que o anterior não conhecia */if(CL.b.va&&/^reg-/.test(k)&&t.p>=CL.b.va&&t.j!==v.j){T[k]=t.j;mu=true;nv[k]={c:{...v,j:t.j},e:((r&&r.e)||[]).filter(x=>x!==v)}}continue}
    const E=(r&&r.e)||[],H=' '+t.h+' ',viu=i=>t.i===i||H.includes(' '+i+' '),q=E.map(x=>viu(x.i)).lastIndexOf(true);
    if(q<0&&v&&(' '+v.h+' ').includes(' '+t.i+' ')&&!(r.c&&t.i===r.c.i&&v!==r.c&&!CL.tx)){B[k]=T[k]=v.j;continue}/* chegou atrasada: já passei por ela */
    const b=q>=0?E[q]:r&&r.c&&(CL.tx&&t.n>r.c.n||viu(r.c.i))?r.c:null;if(q>=0&&t.i===E[q].i){/* é o que eu mesmo mandei */if(CL.tx){r.c=E[q];r.e=E.slice(q+1)}else{E[q].ok=1;r.e=E.slice(q)}B[k]=T[k]=E[q].j;continue}
@@ -2243,7 +2245,7 @@ function apply(docs){const N={},A={};let fut=0;
   // a gravação em andamento já apareceu na conta: não precisa esperar a resposta
   if(CL.wr&&Object.values(P).every(r=>!(r.e||[]).some(x=>!x.ok)))CL.wr=null;
   if(mu){marcaU();normalize();const b=normal(lido(B)),t=normal(lido(T)),X=textos(t);S=juntaS(b,S,vl?curaTlog(t,b):t);normalize();
-   for(const k in nv)P[k]=nv[k];forma(P,T,X)}}
+   for(const k in nv)P[k]=nv[k];forma(P,T,X)}delete CL.b.va}
  if(difs().length&&!S.demo)histG();
  if(!(S.demo&&CL.vazia)&&lifeG())baseG(); // 'life' antes: se o app fechar no meio, a base antiga continua valendo
  return JSON.stringify(S)!==antes}
@@ -7995,7 +7997,7 @@ function accDe(x){const k=V.acq;V.acl=x;accGo(k)}
 if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slow')),50)}
 
 /* ---- ajustes: IA e atualização ---- */
-const APPV='2026.12.30-4';
+const APPV='2026.12.31-1';
 function aiCfg(){const key=aiKey();return`<h2 style="margin:8px 0 10px">Inteligência artificial</h2>${key&&!V.aitr?`<div class="pn"><p style="margin:0 0 6px">${aiFalta()?`${ic('alert','s')} <b>Chave guardada, falta testar.</b>`:`${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).`}</p><p class="mut" style="margin:0 0 8px">Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.</p><p class="mut" style="margin:0 0 4px">Junto da pergunta vão para o Google os dados daquela página: saldos, renda e gastos em Dinheiro; idade, altura, peso, comida e treino em Alimentação e Treino; nomes e prazos em Projetos. O que você escrever ou anexar vai como está.</p>${aiNvBox()}${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="V.aitr=1;aiPasso(0)">${ic('repeat')}Trocar a chave</button><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}`}
 const updCard=()=>`<h2 style="margin:26px 0 10px">Atualizar o app</h2><div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}try{const K=await caches.keys();await Promise.all(K.filter(k=>k.startsWith('lifeplus-')).map(k=>caches.delete(k)))}catch(e){}setTimeout(()=>location.reload(),400)}
@@ -8713,4 +8715,5 @@ CONCLUÍDO 189) Widget combinado que não existe no aparelho explica como montar
 222) Open Finance (pedido do dono): Client ID, Client Secret e conexões ficam só no aparelho; o app não os manda mais para a conta e apaga os que versões anteriores mandaram (keysPull guarda aqui antes). Saldos e lançamentos continuam sincronizados. "Esqueci a senha" manda o link por e-mail, em português, e diz o que fazer; "Trocar a senha" também para quem já entrou. Sair avisa quando há registros só no aparelho e oferece levar para a conta.
 223) Tutorial de primeiro acesso (pedido do dono): 9 telas com prévias do próprio app (funções, IA, Open Finance, instalar, o que fazer primeiro), até 12 palavras cada, com Pular e Voltar; rever em Ajustes. S.tut vai com a conta; 'life-tut' guarda onde parou e some ao sair. No convite, a conta vem antes. Página "Pôr na tela inicial". Chave da IA sem teste aparece como "falta testar" ('life-gmt'). Registrar comida sem quantidade anota 1 porção.
 224) Compra no cartão de débito vinda de extrato ou do banco virava "Cartão de crédito" e sumia dos gastos do mês (tratada como pagamento de fatura). cpaCart separa compra de pagamento; o que já foi importado é acertado uma vez (S.xm=6), sem mexer no que a pessoa editou.
+225) Aparelho com versão antiga na mesma conta: depois de se atualizar, ele tomava por apagado o que a versão antiga não conhecia no mês (S.pl) e apagava da conta na primeira anotação. life-base diz a versão que a gravou (pv, constante PV) e, se for antiga, o mês é lido de novo. Campo novo em reg: subir PV.
 -->
