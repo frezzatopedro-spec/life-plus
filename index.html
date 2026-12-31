@@ -8274,7 +8274,8 @@ function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.
 // encerra a sessão que não chegou a ligar nada neste aparelho. Com a marca 'f', se o app fechar antes, ela é encerrada na próxima abertura
 function fechaSes(){FBU=null;SAIT=0;accFlag(0);lsS('life-sai','f');if(FB)limpaFB(1);else saiFB().catch(()=>{})}
 // fecha o Firebase e apaga a cópia que ele guarda no aparelho; o próximo login começa do zero
-function limpaFB(sai){const F=FB;if(!F)return;FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
+// sair desliga a conta antes de deixar a marca 'f'; se o aparelho está ligado a uma conta, ela é de quem entrou depois, e a sessão não se encerra. Com 'c', só falta a cópia
+function limpaFB(sai){const F=FB;if(!F)return;if(accFlag()&&lsG('life-sai')==='f')lsS('life-sai','c');sai=sai&&!accFlag()&&lsG('life-sai')!=='c';FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
 async function accOut(f){if(!FBU)return;const uid=FBU.uid;if(!f){if(V.cf==='outw')return;if(!['out','outn','outf','outr'].includes(V.cf)){V.cf='out';V.osr=0;render();return}
   // cópia guardada que ainda não foi para a conta: sair apagaria
   if(!V.osr&&soAqui().length){V.cf='outr';render();return}
