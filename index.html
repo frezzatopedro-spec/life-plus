@@ -20,23 +20,23 @@ try{temaPoe(localStorage.getItem("life-tema"))}catch(e){}</script>
    TYPE Schibsted Grotesk 800 em títulos e números, 400 a 600 no texto
    LAYOUT celular primeiro: barra do app, faixa colorida com número e gráfico, depois seções; coluna de 520px em telas grandes */
 :root{color-scheme:light;--bg:#ffffff;--panel:#f2f6f4;--ink:#10201a;--mut:#56665e;--line:#dfe7e2;--grid:#e9efeb;--fig:#2f443a;--eq:#b3c0b9;--eqd:#5d7066;--mus:#e5484d;--mus2:#f4a6a9;--fig2:#8a9b93;--warn:#fff1cc;
---sa:#00a86b;--sa-ink:#00744a;--sa-t:#e1f5ec;--sa-btn:#00744a;--sa-on:#ffffff;--ctl:#74867d;/* borda de campo e de caixa: 3:1 sobre a página, o cartão e os tons claros */
---fi:#e3a008;--fi-ink:#865b00;--fi-t:#fcf0d2;--fi-btn:#f2b300;--fi-on:#10201a;
---pr:#e0457b;--pr-ink:#b3245a;--pr-t:#fde4ee;--pr-btn:#c22a63;--pr-on:#ffffff;
+--sa:#00a86b;--sa-ink:#00744a;--sa-t:#e1f5ec;--sa-btn:#00744a;--sa-on:#ffffff;--page:#f2f6f4;--card:#ffffff;--sa-g1:#00744a;--sa-g2:#005a55;--sa-gt:#ffffff;--sa-gb:#ffffff;--sa-gc:#00744a;--ctl:#74867d;/* page: fundo do app; card: cartão; g1 a gc: Destaque (gradiente, letra, botão e letra do botão). ctl: borda de campo e de caixa: 3:1 sobre a página, o cartão e os tons claros */
+--fi:#e3a008;--fi-ink:#865b00;--fi-t:#fcf0d2;--fi-btn:#f2b300;--fi-on:#10201a;--fi-g1:#f2b300;--fi-g2:#ffcf4d;--fi-gt:#10201a;--fi-gb:#10201a;--fi-gc:#ffffff;
+--pr:#e0457b;--pr-ink:#b3245a;--pr-t:#fde4ee;--pr-btn:#c22a63;--pr-on:#ffffff;--pr-g1:#c22a63;--pr-g2:#8f2470;--pr-gt:#ffffff;--pr-gb:#ffffff;--pr-gc:#b3245a;
 --bad:#c4312b;--good:#00744a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--artbg:#16261e;--bg:#07130e;--panel:#0f1f18;--ink:#e6f0eb;--mut:#9cb2a7;--line:#21362c;--grid:#17291f;--fig:#c7dacf;--eq:#3f5449;--eqd:#93aa9e;--mus:#ff6b6b;--mus2:#a8474b;--fig2:#6c8076;--warn:#2e2614;
---sa:#16b277;--sa-ink:#5ce0a7;--sa-t:#0e2a1e;--sa-btn:#2fd18f;--sa-on:#04140d;--ctl:#688477;
---fi:#c88a0c;--fi-ink:#f5cf62;--fi-t:#2a2210;--fi-btn:#f2c443;--fi-on:#10201a;
---pr:#ff7aa8;--pr-ink:#ff92b8;--pr-t:#301623;--pr-btn:#ff7aa8;--pr-on:#10201a;
+--sa:#16b277;--sa-ink:#5ce0a7;--sa-t:#0e2a1e;--sa-btn:#2fd18f;--sa-on:#04140d;--page:#07130e;--card:#0f1f18;--sa-g1:#0c5a3e;--sa-g2:#0a3f3c;--sa-gt:#ffffff;--sa-gb:#2fd18f;--sa-gc:#04140d;--ctl:#688477;
+--fi:#c88a0c;--fi-ink:#f5cf62;--fi-t:#2a2210;--fi-btn:#f2c443;--fi-on:#10201a;--fi-g1:#6b4c00;--fi-g2:#453400;--fi-gt:#ffffff;--fi-gb:#f2c443;--fi-gc:#10201a;
+--pr:#ff7aa8;--pr-ink:#ff92b8;--pr-t:#301623;--pr-btn:#ff7aa8;--pr-on:#10201a;--pr-g1:#85234d;--pr-g2:#561f4c;--pr-gt:#ffffff;--pr-gb:#ff7aa8;--pr-gc:#10201a;
 --bad:#ff6b63;--good:#5ce0a7}}
 :root[data-theme=dark]{color-scheme:dark;--artbg:#16261e;--bg:#07130e;--panel:#0f1f18;--ink:#e6f0eb;--mut:#9cb2a7;--line:#21362c;--grid:#17291f;--fig:#c7dacf;--eq:#3f5449;--eqd:#93aa9e;--mus:#ff6b6b;--mus2:#a8474b;--fig2:#6c8076;--warn:#2e2614;
---sa:#16b277;--sa-ink:#5ce0a7;--sa-t:#0e2a1e;--sa-btn:#2fd18f;--sa-on:#04140d;--ctl:#688477;
---fi:#c88a0c;--fi-ink:#f5cf62;--fi-t:#2a2210;--fi-btn:#f2c443;--fi-on:#10201a;
---pr:#ff7aa8;--pr-ink:#ff92b8;--pr-t:#301623;--pr-btn:#ff7aa8;--pr-on:#10201a;
+--sa:#16b277;--sa-ink:#5ce0a7;--sa-t:#0e2a1e;--sa-btn:#2fd18f;--sa-on:#04140d;--page:#07130e;--card:#0f1f18;--sa-g1:#0c5a3e;--sa-g2:#0a3f3c;--sa-gt:#ffffff;--sa-gb:#2fd18f;--sa-gc:#04140d;--ctl:#688477;
+--fi:#c88a0c;--fi-ink:#f5cf62;--fi-t:#2a2210;--fi-btn:#f2c443;--fi-on:#10201a;--fi-g1:#6b4c00;--fi-g2:#453400;--fi-gt:#ffffff;--fi-gb:#f2c443;--fi-gc:#10201a;
+--pr:#ff7aa8;--pr-ink:#ff92b8;--pr-t:#301623;--pr-btn:#ff7aa8;--pr-on:#10201a;--pr-g1:#85234d;--pr-g2:#561f4c;--pr-gt:#ffffff;--pr-gb:#ff7aa8;--pr-gc:#10201a;
 --bad:#ff6b63;--good:#5ce0a7}
-body,.sa{--ac:var(--sa);--ac-ink:var(--sa-ink);--ac-t:var(--sa-t);--ac-btn:var(--sa-btn);--ac-on:var(--sa-on)}
-.fi{--ac:var(--fi);--ac-ink:var(--fi-ink);--ac-t:var(--fi-t);--ac-btn:var(--fi-btn);--ac-on:var(--fi-on)}
-.pr{--ac:var(--pr);--ac-ink:var(--pr-ink);--ac-t:var(--pr-t);--ac-btn:var(--pr-btn);--ac-on:var(--pr-on)}
+body,.sa{--ac:var(--sa);--ac-ink:var(--sa-ink);--ac-t:var(--sa-t);--ac-btn:var(--sa-btn);--ac-on:var(--sa-on);--ac-g1:var(--sa-g1);--ac-g2:var(--sa-g2);--ac-gt:var(--sa-gt);--ac-gb:var(--sa-gb);--ac-gc:var(--sa-gc)}
+.fi{--ac:var(--fi);--ac-ink:var(--fi-ink);--ac-t:var(--fi-t);--ac-btn:var(--fi-btn);--ac-on:var(--fi-on);--ac-g1:var(--fi-g1);--ac-g2:var(--fi-g2);--ac-gt:var(--fi-gt);--ac-gb:var(--fi-gb);--ac-gc:var(--fi-gc)}
+.pr{--ac:var(--pr);--ac-ink:var(--pr-ink);--ac-t:var(--pr-t);--ac-btn:var(--pr-btn);--ac-on:var(--pr-on);--ac-g1:var(--pr-g1);--ac-g2:var(--pr-g2);--ac-gt:var(--pr-gt);--ac-gb:var(--pr-gb);--ac-gc:var(--pr-gc)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;overflow-wrap:break-word}
@@ -100,8 +100,8 @@ input.ck:active{transform:scale(.85)}input.ck:checked{background:var(--ac-ink) v
 .big{font-size:clamp(42px,13vw,56px);font-weight:800;line-height:1;letter-spacing:-.035em}
 .unit{font-size:17px;font-weight:600;color:var(--mut)}
 .lead{font-size:15px;font-weight:600;margin:0 0 2px;color:var(--ink)}
-.mt{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 22%,var(--surf,var(--bg)));overflow:hidden}
-.mt>i{display:block;height:100%;border-radius:99px;background:var(--ac)}
+.mt{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ac-ink) 18%,var(--surf,var(--bg)));overflow:hidden}
+.mt>i{display:block;height:100%;border-radius:99px;background:var(--ac-ink)}
 .mt.th{height:6px}.mt.bad>i{background:var(--bad)}
 .ml{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:12px 0 5px}.ml b{font-variant-numeric:tabular-nums}
 .li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -127,7 +127,7 @@ nav button.on .i{stroke-width:2.4}
 #toast button{background:var(--bg);color:var(--ink);border:0;min-height:38px}
 #timer{position:fixed;left:16px;right:16px;bottom:78px;max-width:488px;margin:auto;background:var(--bg);border:2px solid var(--sa);border-radius:16px;padding:10px 12px;z-index:8;display:none}
 #timer b{font-size:18px;font-variant-numeric:tabular-nums}
-.tb{height:8px;border-radius:99px;background:var(--sa-t);overflow:hidden;margin-top:8px}.tb i{display:block;height:100%;background:var(--sa)}
+.tb{height:8px;border-radius:99px;background:var(--sa-t);overflow:hidden;margin-top:8px}.tb i{display:block;height:100%;background:var(--sa-ink)}
 body.tmr #toast{bottom:160px}body.tmr #app{padding-bottom:210px}html:has(body.tmr){scroll-padding-bottom:170px}#timer .mut,#timer button{white-space:nowrap}
 .ch{position:relative;touch-action:pan-y;outline:none;margin-top:6px}
 .ch svg{display:block;width:100%;height:auto;overflow:visible}
@@ -168,7 +168,7 @@ body.tmr #toast{bottom:160px}body.tmr #app{padding-bottom:210px}html:has(body.tm
 .chbox{--surf:var(--bg);background:var(--bg);border-radius:14px;padding:4px 10px 2px;margin-top:12px}
 .vc{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.vc small{font-size:13px}
 .demo{background:var(--warn);border-radius:16px;padding:14px;margin-bottom:6px}
-.steps{display:flex;gap:6px;margin:4px 0 18px}.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}.steps i.on{background:var(--ac)}
+.steps{display:flex;gap:6px;margin:4px 0 18px}.steps i{flex:1;height:6px;border-radius:99px;background:var(--line)}.steps i.on{background:var(--ac-ink)}
 details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:0 6px 0 auto;transition:transform .15s}
@@ -257,7 +257,7 @@ button.dsp{position:absolute;top:6px;right:6px;width:40px;min-height:40px;paddin
 .plr{border-top:1px solid var(--line)}.plr:first-child{border-top:0}.plh{display:flex;align-items:center;gap:4px}.plh>.tdo{flex:1;min-width:0;border:0}.plh .plb{font-size:22px;font-weight:800;line-height:1;color:var(--mut);padding-bottom:10px}.plh .ico{width:30px;height:30px;border-radius:9px}.plh .ico .i{width:18px;height:18px}
 .plr .w{display:block;font-size:13px;color:var(--mut);overflow-wrap:anywhere}.plr .w .i{vertical-align:-2px;margin-right:2px}.plj:before{content:"· "}.plr.ag .w{font-size:15px;color:var(--ink)}.plr.ag .tag{margin-bottom:2px}.pla{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px 44px}.pla .chip{background:var(--bg)}
 .pln{border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 6px}.pln p{margin:0 0 8px}.band .pln{border:0;padding-bottom:0;margin-bottom:0}.pld{border-top:1px solid var(--line);margin-top:10px}
-.ofg{min-height:calc(100vh - 160px)}#aj-conta,#aj-ia,#aj-tema,#aj-bk,#aj-upd{scroll-margin-top:12px}
+.ofg{min-height:calc(100vh - 160px)}#aj-conta,#aj-ia,#aj-tema,#aj-exp,#aj-bk,#aj-upd{scroll-margin-top:12px}
 .qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .qa button{flex-direction:column;gap:4px;min-height:64px;border-radius:14px;border:0;font-size:14px;background:var(--ac-t);color:var(--ac-ink)}
 .qa button.sa{background:var(--sa-t);color:var(--sa-ink)}.qa button.fi{background:var(--fi-t);color:var(--fi-ink)}.qa button.pr{background:var(--pr-t);color:var(--pr-ink)}
@@ -397,6 +397,63 @@ button.wks{align-items:stretch;justify-content:flex-start;text-align:left;border
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .strk .chip.on .mut{color:var(--ink)}
 
+/* ===== peças do visual novo: Destaque, Lista, Medida, Gráfico, Balão, faixa da semana e folha do mês ===== */
+/* a página que já tem um Destaque ganha o fundo --page; os cartões antigos dela viram brancos, para não sumirem no fundo */
+body:has(#app .dq){background:var(--page)}body:has(#app .dq) .bar0{background:var(--page)}body:has(#app .dq) nav{background:var(--card)}
+body:has(#app .dq) #app .pn:not(.dq){--surf:var(--card);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+/* Destaque: um por página. A cor da letra é uma só; alerta vai na pílula .dq-a, nunca direto na cor */
+.dq{--surf:var(--ac-g1);background:linear-gradient(135deg,var(--ac-g1),var(--ac-g2));color:var(--ac-gt);border-radius:24px;padding:18px;margin:12px 0}
+.dq-n{margin:0;font-size:48px;font-weight:800;line-height:1.08;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.dq-n.m{font-size:36px}.dq-n.s{font-size:28px;letter-spacing:-.02em}
+.dq-l{display:flex;align-items:center;gap:2px;min-height:32px;margin-top:2px;font-size:16px;font-weight:600;line-height:1.3}
+.dq-b{height:10px;border-radius:99px;margin-top:10px;overflow:hidden;background:color-mix(in srgb,var(--ac-gt) 25%,transparent)}.dq-b>i{display:block;height:100%;border-radius:99px;background:var(--ac-gt)}
+.dq-a{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:5px 12px 5px 9px;border-radius:99px;background:var(--card);color:var(--bad);font-size:14px;font-weight:600;line-height:1.3}
+.dq-p{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dq .dq-p button{border:0;border-radius:14px;min-height:46px;padding:8px 18px;background:var(--ac-gb);color:var(--ac-gc)}.dq .dq-p button.q{background:transparent;color:var(--ac-gt);box-shadow:inset 0 0 0 2px var(--ac-gt)}
+.dq button:hover{filter:brightness(1.04)}.dq button:focus-visible{outline-color:var(--ac-gt)}
+/* "?" com 24 px à vista e 44 de toque */
+button.pq{flex:none;width:44px;height:44px;min-height:44px;margin:-8px 0;padding:0;border:0;border-radius:50%;background:transparent;color:inherit}button.pq:hover{background:transparent}
+button.pq>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;font-size:14px;font-weight:800;line-height:1}
+button.pq[aria-expanded=true]>span{background:currentColor}button.pq[aria-expanded=true] b{color:var(--ink)}
+button.pq b{font-weight:800}.dq button.pq[aria-expanded=true] b{color:var(--ac-g1)}:not(.dq-l)>button.pq{color:var(--ac-ink)}:not(.dq-l)>button.pq[aria-expanded=true] b{color:var(--card)}
+/* Balão: abre no lugar, logo abaixo do "?", e empurra o resto. --bx: onde fica a ponta (fitBal) */
+.bal{position:relative;background:var(--ink);color:var(--page);border-radius:16px;padding:12px 16px;margin:12px 0;font-size:15px;line-height:1.45}
+.bal::before{content:"";position:absolute;top:-7px;left:calc(var(--bx,28px) - 8px);border:8px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.bal p{margin:0}.bal p+p{margin-top:6px}
+.bal.es{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}.bal.es::before{display:none}.bal .bal-i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--ac-t);color:var(--ac-ink)}
+.bal .bal-q{font-size:14px;font-weight:700;margin-bottom:1px}.bal-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bal .bal-p button{min-height:44px;border:0;border-radius:14px;background:var(--page);color:var(--ink)}.bal .bal-p button.q{background:transparent;color:var(--page);box-shadow:inset 0 0 0 2px var(--page)}.bal button:focus-visible{outline-color:var(--page)}
+/* título de seção, Lista, Medida e Gráfico: cartão com borda, sem sombra */
+.st2{display:flex;align-items:center;gap:2px;min-height:32px;margin:24px 0 8px}.st2 h2{margin:0}.st2 .mut{margin-left:auto}
+.cd{--surf:var(--card);background:var(--card);border:1px solid var(--line);border-radius:20px}
+.lt{padding:4px 16px}.lt-r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:left;justify-content:flex-start;font-weight:400}
+.lt>:first-child,.lt>:first-child>.lt-r{border-top:0}button.lt-r:hover{background:transparent}.lt-x{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}.lt-x>.g{flex:1 1 auto}/* sem espaço, o valor desce para baixo do nome */.lt-r .t{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.lt-r .s{display:block;font-size:14px;color:var(--mut);line-height:1.35}
+.lt-r .v{flex:0 1 auto;overflow-wrap:anywhere;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}.lt-r .v.fo{font-size:16px;font-weight:700;color:var(--ink)}.lt-r>.i{color:var(--mut)}.lt-r .ico.ok{background:var(--ac-ink);color:var(--card)}
+.lt .tds{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--ac-ink);min-height:48px}
+.mds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:12px}.mdd.gde{grid-column:1/-1}/* dense: o balão aberto não separa o par */.mdd{position:relative;display:flex}.mdd-c{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;padding:14px 16px;text-align:left;font-weight:400}button.mdd-c:hover{background:var(--card);border-color:var(--ctl)}
+.mdd-t{display:block;font-size:14px;color:var(--mut);line-height:1.35}.mdd-n{display:block;font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.mdd .mt{margin-top:8px}.mdd .pq{position:absolute;top:10px;right:4px}.mdd:has(.pq) .mdd-t{padding-right:30px}
+.mds>.bal{grid-column:1/-1;margin:0}
+.gf{padding:14px 16px}.gf-h{display:flex;align-items:flex-start;gap:2px}.gf-h h3{flex:1;margin:0;font-size:17px;font-weight:700;color:var(--ink);line-height:1.3}.gf-h .pq{margin:-11px -10px -11px 0}.gf .bal{margin:10px 0}body:has(#app .dq) #app .gf .pn{background:none;box-shadow:none;padding:0;margin:10px 0 0}.gf,.lt,.mds{margin:0 0 12px}
+/* faixa da semana: 7 colunas iguais, sem vão. Feito: círculo claro e ✓; hoje: círculo cheio; escolhido: contorno */
+.fx{margin:4px 0 12px;touch-action:pan-y}.fx-h{display:flex;align-items:center;gap:8px;min-height:44px}
+.fx-h .fx-m{border:0;background:transparent;padding:0 4px 0 0;font-size:17px;font-weight:700;text-align:left;justify-content:flex-start}.fx .fx-m:focus-visible,.fx .q:focus-visible{outline-offset:-3px}.dd:focus-visible{outline-offset:-2px}.fx-h .q{margin-left:auto;padding:0 4px;font-size:15px}
+.fx-s{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}.fx-s:focus-visible{position:static;width:44px;height:44px;clip-path:none}
+.fx-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:100%;min-height:66px;padding:2px 0;border:0;border-radius:12px;background:transparent;font-weight:400;line-height:1.2}button.dd:hover{background:transparent}.dd:disabled{cursor:default}
+.dd small{font-size:12px;font-weight:600;color:var(--mut)}.dd b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.dd i{font-style:normal;font-size:12px;font-weight:800;line-height:14px;min-height:14px;color:var(--ac-ink)}.dd i .in{color:var(--good)}.dd i .out{color:var(--bad)}
+.dd.on b{background:var(--ac-t);color:var(--ac-ink);font-weight:700}.dd.hj b{background:var(--ac-ink);color:var(--card);font-weight:700}.dd.es:not(.hj) b{box-shadow:0 0 0 2px var(--fs,var(--page)),0 0 0 4px var(--ink)}
+body:not(:has(#app .dq)) .fx{--fs:var(--bg)}
+/* folha do mês: <dialog> fora de #app, porque render() redesenha tudo lá dentro */
+html:has(#folha[open]){overflow:hidden}
+#folha{position:fixed;inset:auto 0 0;width:100%;max-width:520px;max-height:92vh;margin:0 auto;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);--fs:var(--card);overflow:auto;box-shadow:0 -12px 40px -12px rgba(0,0,0,.4)}
+#folha::backdrop{background:rgba(4,20,13,.5)}#folha[open]{animation:folha .2s ease-out}@keyframes folha{from{transform:translateY(40px);opacity:.4}}
+.fl{padding:8px 16px calc(16px + env(safe-area-inset-bottom))}.fl::before{content:"";display:block;width:40px;height:4px;border-radius:9px;background:var(--ctl);margin:2px auto 6px}
+.fl-h{display:flex;align-items:center}.fl-h h2{flex:1}.fl-m{display:flex;align-items:center;justify-content:space-between;margin:2px -8px 4px}.fl-m b{font-size:16px}
+.fl-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.fl-g .wd{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding-bottom:4px}.fl-g .dd{min-height:52px}.fl-g .dd:disabled b{color:var(--mut)}
+.fl-f{margin-top:12px}.fl-l{margin:10px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:359px){.dq{padding:16px}.dq .dq-p button{padding:8px 14px}.dq-n{font-size:40px}.dq-n.m{font-size:32px}.dq-n.s{font-size:26px}.lt{padding:4px 12px}.mdd-c,.gf{padding:12px}.mdd.gde{grid-column:auto}.mdd.gdp{grid-column:1/-1}.bal .bal-p button{padding:8px 12px}.dd b{width:32px;height:32px}}
+@media(forced-colors:active){.dq{background:Canvas;color:CanvasText;border:2px solid CanvasText}.dq-b,.mt{border:1px solid CanvasText}.dq-b>i,.mt>i{background:Highlight}.bal{border:1px solid CanvasText}.dd.hj b,.dd.on b{border:2px solid CanvasText}}
+
 /* widgets: a página ?w= e as prévias na tela Widgets */
 a.btn{font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 a.btn.p{background:var(--ac-btn);border-color:var(--ac-btn);color:var(--ac-on)}
@@ -503,7 +560,7 @@ body:has(#app.tmode) #toast{bottom:auto;top:calc(58px + env(safe-area-inset-top)
 <symbol id="i-rule" viewBox="0 0 24 24"><path d="M3.5 12h17"/></symbol>
 <symbol id="i-glass" viewBox="0 0 24 32"><path d="M3 3h18l-2.6 25.5a2 2 0 0 1-2 1.5H7.6a2 2 0 0 1-2-1.5z"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17M3.5 15h17M8 5v4M16 5v4M8 15v4M16 15v4"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L9.1 18.3zM13.5 7l3.5 3.5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5L19.5 6 17 8.5M19.5 6H8.5a4 4 0 0 0-4 4v1M7 20.5L4.5 18 7 15.5M4.5 18h11a4 4 0 0 0 4-4v-1"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 6.5C7 7.3 5 9.6 5 13v4.5h5V13H7.2M19 6.5c-3 .8-5 3.1-5 6.5v4.5h5V13h-2.8"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1.41 1.41M13.5 10.5a4 4 0 0 0-5.66 0l-2.83 2.83a4 4 0 0 0 5.66 5.66l1.41-1.41"/></symbol><symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="9.75" y="4.5" width="4.5" height="10" rx="1.5"/><rect x="16" y="4.5" width="4.5" height="6.5" rx="1.5"/></symbol><symbol id="i-page" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5zM13.5 3.5V8h4M9 12.5h6M9 16h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.5 6-5.9 0-3.7-2.7-5.5-3.8-8.8-.5 2-1.4 3.1-2.7 3.6-.4-2.4-1.6-4.9-3.6-6.4.3 3.7-1.9 5.6-1.9 9.6C6 18.5 8.4 21 12 21z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4.5h8V10a4 4 0 0 1-8 0zM8 6.5H5V8a3 3 0 0 0 3 3M16 6.5h3V8a3 3 0 0 1-3 3M12 14v3.5M8.5 20.5h7M10 17.5h4"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 5.6a3.2 3.2 0 0 1 0 6M17.2 13.7A5.5 5.5 0 0 1 20.5 19"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.2-8.2a3.3 3.3 0 0 1 4.7 4.7l-8.1 8.1a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19.5V5M6 11l6-6 6 6"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/></symbol></defs></svg>
-<main id="app"></main><div id="timer" role="timer"></div><div id="toast" role="status"><span></span><button id="undo" onclick="undo()">Desfazer</button></div>
+<main id="app"></main><div id="timer" role="timer"></div><div id="toast" role="status"><span></span><button id="undo" onclick="undo()">Desfazer</button></div><dialog id="folha" aria-labelledby="fl-t"></dialog>
 <script>
 
 'use strict';
@@ -2479,7 +2536,7 @@ const deOutro=()=>{try{return Object.keys(localStorage).some(k=>/^life.*@/.test(
 // Toda função que espera e depois mexe em S, V ou no que está guardado precisa disto
 const deQuem=()=>{const e=CL.ep;return()=>CL.ep===e&&!velha()&&CL.ep===e};
 // a memória da aba volta ao que era ao abrir o app: campos, conversas, anexos, receita lida, senha de PDF, cronômetro
-function zeraV(){ACB=0;const dd=V.pg==='home'&&['dados','convite'].includes(V.sub)&&V.sub;if(VQS.ab)try{VQS.ab.abort()}catch(e){}if(CHS2.ctl)try{CHS2.ctl.abort()}catch(e){}CHS2.busy=CHS2.ctl=null;const vx=VOX;VOX=null;if(vx)try{vx.stop()}catch(e){}aiStopSay();
+function zeraV(){ACB=0;folhaFecha(true);for(const k in FXC)delete FXC[k];const dd=V.pg==='home'&&['dados','convite'].includes(V.sub)&&V.sub;if(VQS.ab)try{VQS.ab.abort()}catch(e){}if(CHS2.ctl)try{CHS2.ctl.abort()}catch(e){}CHS2.busy=CHS2.ctl=null;const vx=VOX;VOX=null;if(vx)try{vx.stop()}catch(e){}aiStopSay();
  if(V.timer){clearInterval(TI);TI=0;const el=$('timer');el.style.display='none';el.innerHTML='';document.body.classList.remove('tmr')}
  for(const k in V)delete V[k];Object.assign(V,JSON.parse(VZ));if(dd)V.sub=dd;if(dd==='dados')V.ajo={conta:1};LIDO.clear();CRG.L=CRG.M=null;CH=null;OFB=0;OFE=OFW='';OFN=null;OFF={q:'',st:'',L:[]};AKE='';AKB=0;ACE='';AIE='';aiSD=[];AIU=AIPJ=null;SUG='';TUG='';TUX=null;DIA=null;NCZ=null;NCO.clear();NCN.clear();clearTimeout(tm);$('toast').firstChild.textContent='';$('toast').style.display='none'}
 // esquece o que está na memória e lê de novo o que está no aparelho
@@ -2544,7 +2601,7 @@ function colSVG(D,o,W){const H=o.h||176,Rm=4,T=22,B=28,mx=Math.max(o.goal||0,...
  tk.forEach((v,i)=>{const y=f1(Y(v));if(v)s+=`<line x1="${L}" x2="${W-Rm}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`;s+=`<text x="${L-8}" y="${f1(Y(v)+4.5)}" text-anchor="end">${esc(lb[i])}</text>`});
  s+=`<line x1="${L}" x2="${W-Rm}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>`;
  const xs=[],ys=[];D.forEach((d,i)=>{const cx=L+band*(i+.5),y=Y(Math.max(0,d.v)),h=H-B-y,x=cx-bw/2,r=Math.min(4,h);xs.push(cx);ys.push(y);
-  if(h>.5)s+=`<path class="b" d="M${f1(x)} ${H-B}V${f1(y+r)}Q${f1(x)} ${f1(y)} ${f1(x+r)} ${f1(y)}H${f1(x+bw-r)}Q${f1(x+bw)} ${f1(y)} ${f1(x+bw)} ${f1(y+r)}V${H-B}Z" fill="${d.bad?'var(--bad)':'var(--ac)'}" opacity="${d.hl?1:.55}"/>`;
+  if(h>.5)s+=`<path class="b" d="M${f1(x)} ${H-B}V${f1(y+r)}Q${f1(x)} ${f1(y)} ${f1(x+r)} ${f1(y)}H${f1(x+bw-r)}Q${f1(x+bw)} ${f1(y)} ${f1(x+bw)} ${f1(y+r)}V${H-B}Z" fill="${d.bad?'var(--bad)':'var(--ac-ink)'}" opacity="${d.hl?1:.75}"/>`;
   s+=`<text x="${f1(cx)}" y="${H-8}" text-anchor="middle"${d.hl?' class="v"':''}>${esc(d.l)}</text>`;
   if(d.hl&&d.v>0){const lw=tw(o.fmt(d.v))*1.15/2,lx=Math.max(L+lw,Math.min(W-Rm-lw,cx));s+=`<text class="v" x="${f1(lx)}" y="${f1(y-7)}" text-anchor="middle">${esc(o.fmt(d.v))}</text>`}});
  if(o.goal){const y=Y(o.goal),hi=D.findIndex(d=>d.hl),lf=hi>=D.length-2;s+=`<line x1="${L}" x2="${W-Rm}" y1="${f1(y)}" y2="${f1(y)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/><text x="${lf?L+4:W-Rm}" y="${f1(y-6)}" text-anchor="${lf?'start':'end'}">${esc(o.gl)}</text>`}
@@ -7083,11 +7140,12 @@ const ruimGet=()=>{try{return localStorage.getItem('life-ilegivel')||''}catch(e)
 const ruimBtn=()=>ruimGet()?`<div class="callout" style="display:block;padding:10px 12px;margin-bottom:12px"><p style="margin:0 0 8px">Há dados antigos que o app não conseguiu ler. Mostre o texto, copie e guarde antes de descartar.</p><div class="row" style="gap:6px"><button onclick="$('bk').value=ruimGet();$('bk').select()">Mostrar o texto</button><button class="q" onclick="try{localStorage.removeItem('life-ilegivel')}catch(e){}render()">Descartar</button></div></div>`:'';
 const bkHTML=cloud=>`<p class="mut" style="margin:0 0 12px">${FBU?'Seus dados ficam salvos na sua conta do Life+ e aparecem em todos os aparelhos em que você entrar. A cópia abaixo é uma garantia extra.':cloud?'Seus dados ficam salvos na sua conta do Claude, numa área privada, e aparecem no celular e no computador. A cópia abaixo é uma garantia extra.':`Seus dados ficam só neste aparelho${accOn()?' (entre na conta, acima, para guardá-los na nuvem)':''}. ${temArq()?'Baixe o arquivo e guarde num lugar seguro; para restaurar, escolha o arquivo ou cole o texto aqui.':'Copie o texto e guarde num lugar seguro; para restaurar, cole aqui e toque em Restaurar.'}`}</p>${DL?`<div class="row" style="margin:4px 0 12px"><button class="p" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button><button onclick="dlCsv()">${ic('download')}Lançamentos (.csv)</button><button onclick="dlFood()">${ic('download')}Alimentação (.csv)</button><button onclick="dlBody()">${ic('download')}Água, peso e sono (.csv)</button><button onclick="dlIcs()">${ic('cal')}Agenda do celular (.ics)</button></div><p class="mut" style="margin:-4px 0 12px;font-size:14px">Agenda: contas a pagar, tarefas e prazos dos próximos 12 meses, com lembrete às 9h. Abra o arquivo no celular para juntar à sua agenda.</p>`:temArq()?`<button class="p" style="margin:4px 0 12px" onclick="dlBk()">${ic('download')}Baixar cópia (.json)</button>`:''}${ruimBtn()}<textarea id="bk" rows="3" aria-label="Cópia dos dados"></textarea><div class="row" style="margin-top:8px"><button class="${temArq()?'':'p'}" onclick="copyBk()">Copiar meus dados</button><button onclick="restore()">Restaurar o texto colado</button></div><label class="fbtn" style="margin-top:12px">${ic('upload')}<span>Restaurar de um arquivo .json</span><input type="file" accept=".json,application/json,.txt" onchange="restoreFile(this)"></label><p id="bkm" class="mut" role="status"></p>`;
 const apHTML=cloud=>`<div id="aj-ap" style="margin-top:22px"><button class="dg" style="padding-left:0;text-align:left" onclick="if(V.cf!=='all'){V.cf='all';render();return}V.cf=null;apagaTudo()">${ic('trash')}${V.cf==='all'?'Toque de novo para apagar tudo':'Apagar tudo e começar do zero'}</button>${V.cf==='all'?`<p class="dn" role="alert" style="margin:4px 0 0">Isso apaga saúde, dinheiro, projetos, as conversas com a IA e os registros guardados neste aparelho para recuperar.${cloud?' Os seus outros aparelhos ligados à conta também ficam vazios.'+(Object.keys(CL.docs||{}).some(k=>!k.startsWith('v4-'))?' Uma cópia feita por versões antigas do app continua guardada na sua conta, sem aparecer aqui.':''):''} Faça uma cópia antes, se quiser guardar.</p>`:''}</div>`;
-// Ajustes: uma linha por assunto, na mesma ordem e com os mesmos nomes do Menu. V.ajo guarda as abertas; quem chega por anc:'aj-…' encontra a sua aberta.
+// Ajustes: uma linha por assunto, na mesma ordem e com os mesmos nomes do Menu (Explicações só aqui e na busca do Menu, para o Menu não crescer). V.ajo guarda as abertas; quem chega por anc:'aj-…' encontra a sua aberta.
 // [chave, ícone, nome, situação, conteúdo, abre sozinha (aviso ou pergunta esperando resposta)]
 function ajL(){const k=aiKey(),R=recBtn(),cloud=['ok','saving','conn'].includes(CL.st);return[...(window.claude&&!R?[]:[['conta','users','Conta e login',FBU?`Conectado: ${esc(FBU.email||'sua conta')}`:accOn()?'Entre para guardar seus dados e usar em vários aparelhos':'Ainda não disponível nesta versão',()=>accCard(R),R||/^out/.test(V.cf||'')||ACE||ACB||V.acr||V.acq]]),
  ['ia','bolt','Inteligência artificial',!k?lig().a?'Falta terminar de ligar':'Ligue a IA grátis com sua chave do Gemini':aiFalta()?'Chave guardada, falta testar':'IA ligada (Gemini grátis)',aiCfg,AKE||AKB||V.cf==='key'||V.aitr||!k&&lig().a],
  ['tema','moon','Modo escuro',TEMAS.find(x=>x[0]===temaV())[1],temaCard],
+ ['exp','bulb','Explicações',expOn()?'Sempre abertas':'Só no “?”',expCard],
  ['bk','cloud','Cópia de segurança','Baixar, copiar ou restaurar seus dados',()=>`<div class="pn">${bkHTML(cloud)}</div>`,ruimGet()],
  ...(wDone()||window.claude?[]:[['',instRow()]]),['',tutRow()],
  ['upd','repeat','Atualizar o app',`Versão ${APPV}`,updCard]]}
@@ -7120,7 +7178,7 @@ function setupView(){const s=V.su;let b;
 /* ================= navegação ================= */
 const V={att:{},cmo:{},aik:null,org:false,su:0,timer:null,wedit:false,ct:0,ab:0,fo:0,pg:'home',tab:0,day:null,dd:null,cpa:{},rpo:null,hxe:null,hxn:6,trn:8,rcn:6,exn:null,tq:null,tw:false,edit:false,pj:null,novo:false,per:'Mês',hz:'Ano',fq:'',fsel:null,rq:'',rt:null,cd:null,mo:0,ob:null,focus:null,fd:null,fe:null,fmode:0,mt:'',mp:null,mu:null,mm:null,imp:0,ir:null,imf:null,ofo:0,ic:false,ie:'',bl:0,dtb:null,tgo:{},lke:null,ps:'',pst:0,qa:null,sub:null,lg:null,lq:'',lk:null,xm:null,xp:null,xn:30,xs:'3x10',ee:null,ba:0,eq:'',gm:0,cs:null,sl:null,po:false,ai:'tudo',aq:null,mh:6,cf:null,pp:null,rv:null,tf:0,rid:null,rst:null,menu:false,mq:'',nf:0,rn:24,sv:null,tut:0,tug:null,tutr:0,tutd:0,tutn:0,tutc:0,lig:null,aiok:0,aitr:0,oftr:0,gui:0,oep:0,gx:null,gxd:'',gq:null,gsR:0,gsN:0,gb:null,gv:0,gvN:{},gvK:[],cof:null,cdl:null};
 let VZ='{}'; // V como é ao abrir o app (guardado na partida, com o que as outras seções acrescentam)
-function go(o){const prev=snap();if(!('dd' in o)&&('day' in o||'pg' in o||'tab' in o))V.dd=null;Object.assign(V,{gx:null,gsR:0,gsN:0,gb:null,gv:0,gvN:{},cof:null,cdl:null,rpo:null,hxe:null,hxn:6,trn:8,rcn:6,wxo:false,pzo:false,dmo:null,efq:null});V.pgl='';V.cf=null;V.pp=null;V.rv=null;V.qm=0;V.qs={};if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,aix:null,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,pgc:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false,tut:0,tug:null,aiok:0,aitr:0,oftr:0,gui:0});
+function go(o){folhaFecha();const prev=snap();if(!('dd' in o)&&('day' in o||'pg' in o||'tab' in o))V.dd=null;Object.assign(V,{gx:null,gsR:0,gsN:0,gb:null,gv:0,gvN:{},cof:null,cdl:null,rpo:null,hxe:null,hxn:6,trn:8,rcn:6,wxo:false,pzo:false,dmo:null,efq:null,bal:null,balf:{},lva:{},fxo:{}});V.pgl='';V.cf=null;V.pp=null;V.rv=null;V.qm=0;V.qs={};if('pg' in o)Object.assign(V,{tab:0,day:null,exn:null,tw:false,edit:false,pj:null,novo:false,fsel:null,cd:null,mo:0,ob:null,wedit:false,ab:0,fo:0,fd:null,fe:null,mp:null,mu:null,imp:0,ir:null,imf:null,ofo:0,bl:0,qa:null,sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,nf:0,aix:null,twn:null,plm:null,plq:null,plp:null,pld:false,plt:0,pla:false,sv:null,tdd:null,ee:null,ba:0,pgc:0,gm:0,sl:null,eq:'',tf:0,po:false,cs:null,aq:null,nc:false,tut:0,tug:null,aiok:0,aitr:0,oftr:0,gui:0});
  if('tab' in o&&!('sub' in o))Object.assign(V,{sub:null,lg:null,xm:null,xp:null,rid:null,rst:null,day:null,exn:null,tw:false,edit:false,fsel:null,wedit:false,ab:0,fo:0,nc:false,aix:null,qa:null});
  if(!('menu' in o))V.menu=false;if('pj' in o||'pg' in o){V.org=V.obl=false;V.dtb=null;V.lke=null}if('pg' in o||'sub' in o)V.ajo={};Object.assign(V,o);if(/^aj-/.test(V.anc||''))V.ajo={[V.anc.slice(3)]:1};
  if(NK.some(k=>prev[k]!==V[k]))navMudou(prev);V._nav=NK.some(k=>prev[k]!==V[k])?1:0;$('toast').style.display='none';render();window.scrollTo(0,0);if(V.anc){const e=$(V.anc);V.anc=null;if(e)e.scrollIntoView({block:'start'})}
@@ -7142,7 +7200,7 @@ function render(){PGM=null;today=iso(new Date());if(V.sub==='chat')V.sub=null;if
   html=`<div class="bar0"><button class="ic2 q" aria-label="Início" onclick="go({pg:'home'})">${ic('home')}</button><h1><span class="ico">${ic(A[1])}</span>${A[2]}</h1><span class="st c" title="${ST[CL.st][1]}">${stTxt()}</span>${menuBtn()}</div>${topo}${body}${A[3]?`<nav aria-label="${A[2]}"><div class="in">${A[3].map(([i,n,jj],j0)=>{const j=jj===undefined?j0:jj;return`<button class="${V.tab===j?'on':''}" aria-current="${V.tab===j&&!V.sub&&!V.day&&!V.exn&&!V.tw&&!V.edit&&V.rid==null?'page':'false'}" onclick="go({tab:${j}})">${ic(i,'l')}${n}</button>`}).join('')}</div></nav>`:''}`}
  const fk=focKey(app),nav=V._nav;V._nav=0;
  if(V.ofv&&guiaDe()!=='p')V.ofv=null;if(GN!==null&&GN!==guiaN()){GN=guiaN();navSync()}
- PGM=undefined;app.innerHTML=html;fitCharts();fitFigs();
+ PGM=undefined;app.innerHTML=html;fitCharts();fitFigs();fitBal();folhaDes();
  if($('figg'))startAnim();xPlay();xWatch();
  if(V.focus){const el=$(V.focus);V.focus=null;if(el)el.focus()}else focBack(app,fk,nav)}
 // teclado e leitor de tela: depois de redesenhar, o foco volta ao mesmo controle; ao trocar de tela, vai para o título
@@ -7702,10 +7760,70 @@ function aiBar(k){const P=PERS[k],L=chLoad()[k],key=aiKey(),A=V.att[k]||[],bz=CH
  ${ans}
  ${!ans&&!bz&&!lis&&!L.length&&!has?`<div class="chips aimx" role="group" aria-label="Exemplos para o ${nm}">${P.q.map(q=>`<button class="chip" onclick="aiGo('${k}',this.textContent)">${esc(q)}</button>`).join('')}</div>`:''}</section>`}
 
+/* ===== peças do visual novo ===== */
+// Todo texto que chega às peças é texto comum: elas passam por esc(). Só "js" (código do próprio app, com índice, nunca texto da pessoa), "x" (gráfico pronto) e "mk" (marca do dia) entram como estão.
+// Botão: [texto, js, ícone]. k: chave do balão, uma por explicação ('kcal', 'conta'…)
+const balK=k=>String(k).replace(/[^\w-]/g,'_');
+// explicações sempre abertas: escolha do aparelho, como o modo escuro; aí o "?" fecha e abre uma a uma
+const expOn=()=>lsG('life-exp')==='1',balOn=k=>expOn()?!V.balf[k]:V.bal===k;
+function expSet(on){const ok=lsS('life-exp',on?'1':null);V.bal=null;V.balf={};render();if(!ok)toast('Mudou agora, mas este aparelho não deixou guardar a escolha.')}
+const expCard=()=>`<div class="pn"><div class="seg" role="group" aria-label="Mostrar explicações abertas">${[[0,'Só no “?”'],[1,'Sempre abertas']].map(([v,n])=>`<button class="${expOn()===!!v?'on':''}" aria-pressed="${expOn()===!!v}" onclick="expSet(${v})">${n}</button>`).join('')}</div><p class="mut" style="margin:10px 0 0">Vale só neste aparelho.</p></div>`;
+function bal(k){if(expOn()){if(V.balf[k])delete V.balf[k];else V.balf[k]=1}else V.bal=V.bal===k?null:k;render()}
+// o "?" e o balão dele. O balão vem logo depois do bloco do "?" (no código e na tela). quem: do que é a explicação, para o leitor de tela
+const porq=(k,quem)=>{k=balK(k);return`<button class="pq" id="bq-${k}" aria-expanded="${balOn(k)}" aria-controls="bl-${k}" aria-label="Por quê? ${esc(quem||'')}" onclick="bal('${k}')"><span aria-hidden="true"><b>?</b></span></button>`};
+const balB=(B,p)=>B&&B.length?`<div class="${p}">${B.map(([t,js,i],j)=>`<button${j?' class="q"':''} onclick="${js}">${i?ic(i,'s'):''}${esc(t)}</button>`).join('')}</div>`:'';
+const balao=(k,t,B)=>{k=balK(k);return`<div class="bal" id="bl-${k}"${balOn(k)?'':' hidden'}>${[].concat(t).map(x=>`<p>${esc(x)}</p>`).join('')}${balB(B,'bal-p')}</div>`};
+// uma proposta do especialista por página: já aberta, porque pede resposta. i: ícone; quem: 'Nutricionista'
+const balaoEsp=(i,quem,t,B)=>`<div class="bal es" role="group" aria-label="${esc(quem)}"><span class="bal-i">${ic(i)}</span><div><p class="bal-q">${esc(quem)}</p><p>${esc(t)}</p>${balB(B,'bal-p')}</div></div>`;
+// a ponta do balão embaixo do "?" que o abriu
+function fitBal(){document.querySelectorAll('#app .bal[id]:not([hidden])').forEach(b=>{const q=$('bq-'+b.id.slice(3));if(!q)return;const r=b.getBoundingClientRect(),p=q.getBoundingClientRect();b.style.setProperty('--bx',Math.max(24,Math.min(r.width-24,p.left+p.width/2-r.left))+'px')})}
+addEventListener('resize',fitBal);
+// 1. Destaque: a resposta do dia, um por página. n: número; l: legenda; p: [quanto, de quanto] da barra; a: alerta (pílula); b: botões (o 1º cheio); k e e: chave e texto da explicação; eb: botões do balão
+const blDest=o=>{const n=String(o.n??''),L=n.length;return`<section class="dq"><p class="dq-n${L>12?' s':L>8?' m':''}"${o.k?` onclick="bal('${balK(o.k)}')"`:''}>${esc(n)}</p><div class="dq-l"><span>${esc(o.l)}</span>${o.k?porq(o.k,n+' '+o.l):''}</div>${o.p?`<div class="dq-b"><i style="width:${pc(o.p[0],o.p[1]).toFixed(1)}%"></i></div>`:''}${o.a?`<p class="dq-a">${ic('alert','s')}${esc(o.a)}</p>`:''}${balB(o.b,'dq-p')}</section>${o.k?balao(o.k,o.e,o.eb):''}`};
+// título de seção, com número ou "?" opcional
+const blTit=(t,o)=>{o=o||{};return`<div class="st2"><h2>${esc(t)}</h2>${o.k?porq(o.k,t):''}${o.d?`<span class="mut">${esc(o.d)}</span>`:''}</div>${o.k?balao(o.k,o.e,o.eb):''}`};
+// 2. Lista: {i: ícone, t: nome, s: apoio (só dado vivo), v: valor, f: valor forte, js, ok: feito}. Mostra 5 e "Ver todos"; k: nome desta lista
+const blLista=(L,k,max)=>{max=max||5;k=balK(k);const ab=V.lva[k],M=ab||L.length<=max+1?L:L.slice(0,max);return`<div class="cd lt">${M.map(x=>{const h=`${x.i||x.ok?`<span class="ico${x.ok?' ok':''}">${ic(x.ok?'check':x.i)}</span>`:''}<span class="lt-x"><span class="g"><span class="t">${esc(x.t)}${x.ok?'<span class="sr"> (feito)</span>':''}</span>${x.s?`<span class="s">${esc(x.s)}</span>`:''}</span>${x.v!=null&&x.v!==''?`<span class="v${x.f?' fo':''}">${esc(x.v)}</span>`:''}</span>`;return x.js?`<button class="lt-r" onclick="${x.js}">${h}${ic('right','s')}</button>`:`<div class="lt-r">${h}</div>`}).join('')}${L.length>max+1?`<button class="tds" aria-expanded="${!!ab}" onclick="V.lva['${k}']=${ab?0:1};render()">${ab?'Ver menos':`Ver todos (${L.length})`}</button>`:''}</div>`};
+// 3. Medida: um número para acompanhar, 2 por linha. {t, n, s, p: [quanto, de quanto], js, k, e}
+// valor comprido, ou o que ficaria sozinho, ocupa a linha: gde em qualquer tela, gdp só abaixo de 360 px
+const medL=(L,mx)=>{const r=L.map(x=>String(x.n??'').length>mx);for(let i=0;i<L.length;i++)if(!r[i]){if(i+1<L.length&&!r[i+1])i++;else r[i]=true}return r};
+const blMed=L=>{const G=medL(L,10),P=medL(L,8);return`<div class="mds">${L.map((x,i)=>{const n=String(x.n??''),g=x.js?'button':'div';return`<div class="mdd${G[i]?' gde':''}${P[i]?' gdp':''}"><${g} class="cd mdd-c"${x.js?` onclick="${x.js}"`:''}><span class="mdd-t">${esc(x.t)}</span><span class="mdd-n">${esc(n)}</span>${x.s?`<span class="mdd-t">${esc(x.s)}</span>`:''}${x.p?meter(x.p[0],x.p[1],{ok:1,th:1}):''}</${g}>${x.k?porq(x.k,x.t):''}</div>${x.k?balao(x.k,x.e,x.eb):''}`}).join('')}</div>`};
+// 4. Gráfico ou calendário: o título já é a conclusão ("Subiu R$ 65 no mês"). x: o gráfico pronto (lineChart, colChart, monthGrid…)
+const blGraf=o=>`<section class="cd gf"><div class="gf-h"><h3>${esc(o.t)}</h3>${o.k?porq(o.k,o.t):''}</div>${o.k?balao(o.k,o.e,o.eb):''}${o.s?`<p class="mut" style="margin:2px 0 0">${esc(o.s)}</p>`:''}${o.x}</section>`;
+
+// 5. Faixa da semana e folha do mês. Os dias, as marcas e o que o toque faz vêm de stripFor (k: 'nutri', 'treino', 'fin' ou 'proj'): a regra fica num lugar só
+let CAPS=null,CAPM=null,FLH=null,FXM='✓';/* marca do dia feito; na comida o ✓ já quer dizer "dentro da meta" */const FXC={};Object.assign(V,{bal:null,balf:{},lva:{},fxo:{}});
+function fxDe(k){let c=null,m=null;CAPS=x=>{c=x};try{stripFor(k);if(!c)return null;CAPM=x=>{m=x};c.month()}finally{CAPS=CAPM=null}return{st:c.st,dia:c.day,pick:c.pick,mes:m.f,leg:String(m.leg||'').replace(/^Dias cheios:/,'Círculo:'),ok:k==='nutri'?'•':'✓'}}
+const fxDt=d=>`${d===today?'Hoje, ':d===addDays(today,-1)?'Ontem, ':d===addDays(today,1)?'Amanhã, ':cap1(DAYN[WK[(new Date(d+'T12:00:00').getDay()+6)%7]].slice(0,3))+', '}${+d.slice(8)} de ${new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'long'})}${d.slice(0,4)!==today.slice(0,4)?' de '+d.slice(0,4):''}`;
+const fxDia=(d,x,js,sel,cab)=>`<button class="dd${x.on?' on':''}${d===today?' hj':''}${d===sel?' es':''}"${js?` onclick="${js}"`:' disabled'}${d===today?' aria-current="date"':''}${sel?` aria-pressed="${d===sel}"`:''} data-d="${d}" aria-label="${cab?DAYN[cab]+', ':''}${+d.slice(8)} de ${MES[+d.slice(5,7)-1]}: ${esc(x.lab)}">${cab?`<small aria-hidden="true">${cab.slice(0,1)}</small>`:''}<b aria-hidden="true">${+d.slice(8)}</b><i aria-hidden="true">${x.mk||(x.on&&d!==today?FXM:'')}</i></button>`;
+// o: {sel: dia aberto na página (ou nada), c: configuração própria no lugar de fxDe(k)}
+function faixaSem(k,o){o=o||{};const c=o.c||fxDe(k);if(!c)return'';FXM=c.ok||'✓';c.sel=o.sel||null;FXC[k]=c;const w=V.fxo[k]||0,b=c.sel||today,g=(new Date(b+'T12:00:00').getDay()+6)%7,D=[0,1,2,3,4,5,6].map(i=>addDays(b,i-g+7*w));
+ const tit=w?`${+D[0].slice(8)}${D[0].slice(5,7)===D[6].slice(5,7)?'':' de '+MES[+D[0].slice(5,7)-1]} a ${+D[6].slice(8)} de ${MES[+D[6].slice(5,7)-1]}`:fxDt(b),fora=w||c.sel&&c.sel!==today;
+ return`<section class="fx" data-k="${k}" aria-label="Dias da semana"><div class="fx-h"><button class="fx-m" id="fxb-${k}" aria-haspopup="dialog" aria-label="${esc(tit)}: abrir o mês" onclick="folhaAbre('${k}')">${esc(tit)}${ic('down','s')}</button><button class="fx-s" aria-label="Semana anterior" onclick="fxNav('${k}',-1)">${ic('left')}</button><button class="fx-s" aria-label="Próxima semana" onclick="fxNav('${k}',1)">${ic('right')}</button>${fora?`<button class="q" onclick="${fxHoje(k,c)}">Voltar para hoje</button>`:''}</div><div class="fx-d" role="group" aria-label="${esc(tit)}">${D.map((d,i)=>fxDia(d,c.dia(d),c.pick(d),c.sel,WK[i])).join('')}</div></section>`}
+const fxNav=(k,n)=>{V.fxo[k]=Math.max(-104,Math.min(52,(V.fxo[k]||0)+n));render()};
+// código do toque num dia: volta a faixa para a semana dele e faz o que a página faz
+const fxPeg=(k,js)=>js?`V.fxo['${k}']=0;${js}`:'';
+const fxHoje=(k,c)=>c.sel&&c.sel!==today?fxPeg(k,c.pick(today)):`V.fxo['${k}']=0;render()`;
+// deslizar a faixa troca a semana
+{let p=null;document.addEventListener('touchstart',e=>{const f=e.target.closest&&e.target.closest('.fx'),t=e.touches[0];p=f&&e.touches.length===1?[f.dataset.k,t.clientX,t.clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!p)return;const[k,x,y]=p,t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;p=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){if(e.cancelable)e.preventDefault();fxNav(k,dx<0?1:-1)}})}
+const folhaMes=n=>{const[y,m]=today.split('-').map(Number);return(y*12+m-1)+n};
+function folhaAbre(k){const c=FXC[k],d=$('folha');if(!c||velha())return;const s=V.fxo[k]?addDays(c.sel||today,7*V.fxo[k]):c.sel||today;FLH={k,m:+s.slice(0,4)*12+ +s.slice(5,7)-1};folhaDes(c.sel||today);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}folhaFoco(c.sel||today);navSync()}
+function folhaDes(){if(!FLH)return;FXM=FXC[FLH.k].ok||'✓';const at=document.activeElement&&document.activeElement.dataset.d,c=FXC[FLH.k],y=Math.floor(FLH.m/12),m=FLH.m%12,nd=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,lim=n=>FLH.m+n<folhaMes(-36)||FLH.m+n>folhaMes(24);
+ let g=WK.map(w=>`<span class="wd" aria-hidden="true">${w.slice(0,1)}</span>`).join('')+'<span></span>'.repeat(off);for(let i=1;i<=nd;i++){const d=iso(new Date(y,m,i)),js=c.pick(d);g+=fxDia(d,(c.mes||c.dia)(d),js&&'folhaFecha();'+fxPeg(FLH.k,js),c.sel)}
+ $('folha').className=$('app').className;$('folha').innerHTML=`<div class="fl"><div class="fl-h"><h2 id="fl-t">Escolher o dia</h2><button class="ic2 q" aria-label="Fechar" onclick="folhaFecha()">${ic('x')}</button></div><div class="fl-m"><button class="ic2 q" aria-label="Mês anterior"${lim(-1)?' disabled':''} onclick="folhaNav(-1)">${ic('left')}</button><b aria-live="polite">${cap1(new Date(y,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</b><button class="ic2 q" aria-label="Próximo mês"${lim(1)?' disabled':''} onclick="folhaNav(1)">${ic('right')}</button></div><div class="fl-g">${g}</div>${c.sel&&c.sel!==today?`<button class="w fl-f" onclick="folhaFecha();${fxHoje(FLH.k,c)}">Voltar para hoje</button>`:''}${c.leg?`<p class="fl-l">${c.leg}</p>`:''}</div>`;if(at){const b=$('folha').querySelector(`[data-d="${at}"]`);if(b)b.focus()}}
+function folhaNav(n){FLH.m+=n;folhaDes();const b=$('folha').querySelector(`[aria-label="${n<0?'Mês anterior':'Próximo mês'}"]`);(b.disabled?$('folha').querySelector('[aria-label="Fechar"]'):b).focus()}
+const folhaFoco=d=>{const b=$('folha').querySelector(`[data-d="${d}"]:not(:disabled)`)||$('folha').querySelector('.dd:not(:disabled)');if(b)b.focus()};
+// fecha; quieto: sem mexer no histórico nem no foco (troca de pessoa). Devolve se estava aberta
+function folhaFecha(quieto){if(!FLH)return false;const k=FLH.k,d=$('folha');FLH=null;if(d.open){if(d.close)d.close();else d.removeAttribute('open')}d.innerHTML='';if(!quieto){navSync();const b=$('fxb-'+k);if(b)b.focus({preventScroll:true})}return true}
+{const d=$('folha');d.addEventListener('cancel',e=>{e.preventDefault();folhaFecha()});d.addEventListener('close',()=>{if(!d.open)folhaFecha()}/* o aviso chega depois: a folha já pode ter aberto de novo */);d.addEventListener('click',e=>{if(e.target===d)folhaFecha()});
+// setas andam pelos dias, também de um mês para o outro
+d.addEventListener('keydown',e=>{const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key],b=document.activeElement;if(!n||!FLH||!b||!b.dataset.d)return;e.preventDefault();const x=addDays(b.dataset.d,n),m=+x.slice(0,4)*12+ +x.slice(5,7)-1;if(m!==FLH.m){if(m<folhaMes(-36)||m>folhaMes(24))return;FLH.m=m;folhaDes()}const q=d.querySelector(`[data-d="${x}"]`);if(q&&!q.disabled)q.focus()})}
+
 /* ================= sequências e calendários (no topo das páginas, abaixo da IA) ================= */
 const wkMon=()=>addDays(today,-((new Date(today+'T12:00:00').getDay()+6)%7));
 const runBack=(f,max)=>{let n=0,d=f(today)?today:addDays(today,-1);for(let i=0;i<(max||4000)&&f(d);i++){n++;d=addDays(d,-1)}return n};
-function monthGrid(f,click,leg,key){key=key||MGK||'x';const mg=V.mgo[key]||0,t0=new Date(),n=new Date(t0.getFullYear(),t0.getMonth()+mg,1),y=n.getFullYear(),mo=n.getMonth(),nd=new Date(y,mo+1,0).getDate(),off=new Date(y,mo,1).getDay();
+function monthGrid(f,click,leg,key){if(CAPM){CAPM({f,leg});return''}key=key||MGK||'x';const mg=V.mgo[key]||0,t0=new Date(),n=new Date(t0.getFullYear(),t0.getMonth()+mg,1),y=n.getFullYear(),mo=n.getMonth(),nd=new Date(y,mo+1,0).getDate(),off=new Date(y,mo,1).getDay();
  let c=['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd" aria-hidden="true">${x}</span>`).join('')+'<span></span>'.repeat(off);
  for(let d=1;d<=nd;d++){const k=iso(new Date(y,mo,d)),x=f(k),js=click(k);c+=`<button class="${x.on?'fd':''}${k===today?' td':''}" aria-label="Dia ${d}: ${x.lab}"${js?` onclick="${js}"`:' disabled'}>${d}${x.mk?`<span class="dt">${x.mk}</span>`:''}</button>`}
  return`<div class="pn mg"><div class="row nw2" style="margin-bottom:6px"><button class="ic2 q" aria-label="Mês anterior" onclick="mgNav('${key}',-1)">${ic('left')}</button><b class="mgt g" style="text-align:center;margin:0">${cap1(n.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</b><button class="ic2 q" aria-label="Próximo mês" onclick="mgNav('${key}',1)">${ic('right')}</button></div><div class="cal">${c}</div>${leg?`<p class="mut" style="margin:8px 0 0">${leg}</p>`:''}</div>`}
@@ -7714,7 +7832,7 @@ const wkNav=(k,d)=>{V.wko[k]=Math.max(-104,Math.min(52,(V.wko[k]||0)+d));render(
 const mgNav=(k,d)=>{V.mgo[k]=Math.max(-36,Math.min(24,(V.mgo[k]||0)+d));render()};
 // situação da página (sequência, atrasadas, contas em dia): o topo guarda em V.stk e a página põe no lugar dela
 const stkP=()=>V.stk?`<p class="stk" style="margin:10px 0 0">${V.stk}</p>`:'';
-function strip(k,st,day,month,pick){V.stk=st;if(k==='fin'&&V.pg==='fin'&&!V.tab){MGK=k;return`<section class="strk ov">${month()}</section>`}const wo=V.wko[k]||0,mon=addDays(wkMon(),7*wo),D=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)),op=!!V.cmo[k];MGK=k;
+function strip(k,st,day,month,pick){if(CAPS){CAPS({st,day,month,pick});return''}V.stk=st;if(k==='fin'&&V.pg==='fin'&&!V.tab){MGK=k;return`<section class="strk ov">${month()}</section>`}const wo=V.wko[k]||0,mon=addDays(wkMon(),7*wo),D=[0,1,2,3,4,5,6].map(i=>addDays(mon,i)),op=!!V.cmo[k];MGK=k;
  const wl=wo===0?'Esta semana':wo===-1?'Semana passada':wo===1?'Próxima semana':`${dm(D[0])} a ${dm(D[6])}`;
  return`<section class="strk"><div class="wkn"><button class="ic2 q" aria-label="Semana anterior" onclick="wkNav('${k}',-1)">${ic('left')}</button><span class="g">${wl}${wo?` · <button class="q" style="padding:0;min-height:0;display:inline" onclick="V.wko['${k}']=0;render()">hoje</button>`:''}</span><button class="ic2 q" aria-label="Próxima semana" onclick="wkNav('${k}',1)">${ic('right')}</button><button class="chip" aria-expanded="${op}" onclick="V.cmo['${k}']=!V.cmo['${k}'];render()">${ic('cal','s')}${op?'Fechar mês':'Ver mês'}</button></div><div class="wk" role="group" aria-label="${wl}">${D.map((d,i)=>{const x=day(d),js=pick?pick(d):'';return`<${js?'button':'span'} class="${x.on?'on':''}${d===today?' td':''}${d>today?' fu':''}${V.sdy[k]===d?' sel':''}"${js?` onclick="${js}"`:''}><small aria-hidden="true">${WK[i].slice(0,1)}</small><b aria-hidden="true">${+d.slice(8)}</b><i aria-hidden="true">${x.mk||''}</i><span class="sr">${DAYN[WK[i]]}, ${dm(d)}: ${x.lab}</span></${js?'button':'span'}>`}).join('')}</div>${op?(MGK=k,month()):''}${V.sdy[k]&&SDP[k]?SDP[k](V.sdy[k]):''}</section>`}
 // dia escolhido na faixa (treino e projetos): painel logo abaixo; tocar de novo no mesmo dia fecha
@@ -8231,11 +8349,11 @@ const linhagem=s=>{const L=[];for(let p=pai(s);p&&L.length<12;p=pai(p))L.push(p)
 let NY={},NUP=false;
 function navMudou(prev){if(!NUP){const K=new Set([prev,...linhagem(prev)].map(navK));NY[navK(prev)]=prev.y;linhagem(snap()).forEach(p=>{const k=navK(p);if(!K.has(k))delete NY[k]})}navSync()}
 function voltaPara(o){const p=Object.assign({},o);delete p.y;NUP=true;try{go(p)}finally{NUP=false}window.scrollTo(0,NY[navK(snap())]||0)}
-const voltar=()=>guiaVolta()||goBack();
+const voltar=()=>folhaFecha()||guiaVolta()||goBack();
 function goBack(fb){const p=pai(snap());if(p)voltaPara(p);else if(fb)fb();return!!p}
 // o histórico do navegador tem uma entrada por nível acima da tela: assim o voltar do celular sobe um nível e, no Início, sai do app
 let HL=0,HS=0,GN=null;const hLp=()=>{try{return+(history.state&&history.state.lp)||0}catch(e){return 0}};
-function navSync(){if(HS||WID)return;const d=linhagem(snap()).length+guiaN();try{if(d<HL){const n=HL-d;HL=d;HS=setTimeout(()=>{HS=0;HL=hLp()},600);history.go(-n)}else while(HL<d){history.pushState({lp:HL+1},'');HL++}}catch(e){clearTimeout(HS);HS=0;HL=d}}
+function navSync(){if(HS||WID)return;const d=linhagem(snap()).length+guiaN()+(FLH?1:0);try{if(d<HL){const n=HL-d;HL=d;HS=setTimeout(()=>{HS=0;HL=hLp()},600);history.go(-n)}else while(HL<d){history.pushState({lp:HL+1},'');HL++}}catch(e){clearTimeout(HS);HS=0;HL=d}}
 window.addEventListener('popstate',()=>{const lp=hLp(),meu=!!HS;clearTimeout(HS);HS=0;const sobe=!meu&&lp<HL;HL=lp;if(!sobe||!voltar())navSync()});
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{const on=scrollY>4;if(document.body.classList.contains('scr')!==on)document.body.classList.toggle('scr',on)},{passive:true});
@@ -8514,7 +8632,7 @@ const iosWeb=()=>APAR()==='ios'&&!wDone();
 const tutSeq=()=>['oi','comida','treino','din','proj','ia','of','inst','fim'].filter(k=>k!=='inst'||!wDone()&&!window.claude);
 const tutNova=()=>!S.tut&&S.demo&&!S.setup&&vazio(semExemplo(S));
 // nunca usou o app neste aparelho: nem dados, nem conta, nem chave guardada (na dúvida, não abre)
-function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst','life-conv','life-ord'].includes(k))}catch(e){return false}}
+function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst','life-conv','life-ord','life-exp'].includes(k))}catch(e){return false}}
 let TUG='';
 const tutLe=()=>{let o=null;try{o=JSON.parse(TUG||'null')}catch(e){}return ehO(o)&&tutSeq().includes(o.p)?o:null};
 function tutInicio(){TUG=lsG('life-tut')||'';if(WID||TUG==='ok')return;const o=tutLe();if(!(o?o.d===1||tutNova():tutVirgem()))return;
@@ -8732,6 +8850,7 @@ const fnRow=([i,t,s,js],cls)=>lrow(i,t,s,js,'',cls);
 // só na busca do Menu: cada assunto de Ajustes e o que fica dentro de outra página. Vêm antes das outras no empate; a linha geral “Ajustes” vem por último
 const FNB=()=>{const aj=a=>`go({pg:'home',sub:'dados',anc:'aj-${a}'})`;return[
  ['moon','Modo escuro','Ligado, desligado ou automático',aj('tema'),'tema claro noite aparencia'],
+ ['bulb','Explicações','Só no “?” ou sempre abertas',aj('exp'),'mostrar explicacoes abertas balao ajuda porque texto'],
  ['cloud','Cópia de segurança','Baixar, copiar ou restaurar seus dados',aj('bk'),'backup exportar csv planilha restaurar arquivo json nuvem ics'],
  ['repeat','Atualizar o app',`Versão ${APPV}`,aj('upd'),'versao atualizacao nova'],
  ['trash','Apagar tudo e começar do zero','Pede para confirmar antes',aj('ap'),'apagar dados zerar limpar excluir'],
@@ -8788,7 +8907,9 @@ const numMO=new MutationObserver(M=>{for(const m of M)m.addedNodes.forEach(n=>{i
 numMO.observe(document.body,{childList:true,subtree:true});
 
 // Esc fecha o que estiver aberto por cima (anotar rápido, Paguei/Recebi, edição de lançamento, data da tarefa, menu)
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;const K=['qa','pp','rv','ee','cs','dtb','lke'].filter(k=>V[k]!=null&&V[k]!==false);if(K.length){K.forEach(k=>{V[k]=null});e.preventDefault();render();return}if(V.menu){e.preventDefault();goBack(()=>go({menu:false}))}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||FLH)return;
+ {const a=document.activeElement,q=a&&a.closest&&a.closest('.bal[id],.pq'),k=V.bal||(q&&expOn()&&balOn(q.id.slice(3))?q.id.slice(3):null);if(k){e.preventDefault();bal(k);const b=$('bq-'+k);if(b)b.focus();return}}
+ const K=['qa','pp','rv','ee','cs','dtb','lke'].filter(k=>V[k]!=null&&V[k]!==false);if(K.length){K.forEach(k=>{V[k]=null});e.preventDefault();render();return}if(V.menu){e.preventDefault();goBack(()=>go({menu:false}))}});
 let S=null,hadLocal=false,RUIM=null;
 try{const s=abreLife();if(s){RUIM=s;S=JSON.parse(s);if(S)delete S._v;hadLocal=true;leVersao(s)}}catch(e){S=null}
 if(!S||typeof S!=='object'||Array.isArray(S)){S=demo();hadLocal=false}else RUIM=null;
@@ -8811,7 +8932,7 @@ if(RUIM)setTimeout(()=>toast('Não consegui ler os dados salvos. Eles foram guar
 const keep=()=>{try{if(CL.st==='local'&&!S.demo&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}};
 setTimeout(keep,1500);
 // app aberto em duas abas ou janelas: a que ficou para trás recarrega o que a outra salvou, para não gravar dados velhos por cima
-window.addEventListener('storage',e=>{if(e.key==='life-chat'){if(!CHS2.busy){CH=null;if(aiPageK())softRender()}return}if(e.key==='life-gmk'){softRender();return}if(e.key==='life-tema'){temaPoe(e.newValue);softRender();return}
+window.addEventListener('storage',e=>{if(e.key==='life-chat'){if(!CHS2.busy){CH=null;if(aiPageK())softRender()}return}if(e.key==='life-gmk'){softRender();return}if(e.key==='life-exp'){softRender();return}if(e.key==='life-tema'){temaPoe(e.newValue);softRender();return}
  if(e.key==='life-ep'){velha();return}if(e.key!=='life'||!e.newValue||!traz())return;if(CL.col&&CL.ready)agenda(CL.avp?600:4000);/* a página antiga não envia no formato novo */softRender()});
 </script><script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>
