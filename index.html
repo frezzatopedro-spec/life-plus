@@ -2055,13 +2055,13 @@ function junta3(b,m,t,K){if(igual(m,t)||igual(b,m))return t;if(igual(b,t))return
  const L=x=>x===undefined||Array.isArray(x);
  if(L(m)&&L(t)){const r=juntaL(Array.isArray(b)?b:[],m||[],t||[],K);return r.length||m&&t?r:undefined}
  return m===undefined?t:m}
-function juntaL(b,m,t,K){const al=K&&K.id?new Map():null;if(al)[b,m,t].forEach(L=>L.forEach(x=>{if(ehO(x)&&x[K.id])al.set(x[K.n],al.has(x[K.n])&&al.get(x[K.n])!==x[K.id]?'':x[K.id])}));
+function juntaL(b,m,t,K,J=junta3){const al=K&&K.id?new Map():null;if(al)[b,m,t].forEach(L=>L.forEach(x=>{if(ehO(x)&&x[K.id])al.set(x[K.n],al.has(x[K.n])&&al.get(x[K.n])!==x[K.id]?'':x[K.id])}));
  // K.id: o que tem o mesmo id é o mesmo item, mesmo com outro nome; quem ainda não tem o id é reconhecido pelo nome
  const nome=L=>{const M=new Map();for(const x of L){const q=al&&ehO(x)&&(x[K.id]||al.get(x[K.n])),n=q?'#'+q:ehO(x)?x[K.n]:undefined;if(n===undefined||n===''||M.has(n))return null;M.set(n,x)}return M},
   tx=o=>o&&typeof o==='object'?JSON.stringify(o,(k,v)=>ehO(v)?Object.keys(v).sort().reduce((r,q)=>(r[q]=v[q],r),{}):v):typeof o+o,
   cont=L=>{const M=new Map(),N={};for(const x of L){const s=tx(x),q=N['$'+s]=(N['$'+s]||0)+1;M.set(s+'#'+q,x)}return M};
  let B=K&&K.n&&nome(b),A=B&&nome(m),C=A&&nome(t);const por=!!C;if(!por){B=cont(b);A=cont(m);C=cont(t)}
- const R=new Map();for(const n of new Set([...C.keys(),...A.keys()])){if(por){const v=junta3(B.get(n),A.get(n),C.get(n),{d:K.d});if(v!==undefined)R.set(n,v)}else if(A.has(n)&&C.has(n)||!B.has(n))R.set(n,C.has(n)?C.get(n):A.get(n))}
+ const R=new Map();for(const n of new Set([...C.keys(),...A.keys()])){if(por){const v=J(B.get(n),A.get(n),C.get(n),{d:K.d});if(v!==undefined)R.set(n,v)}else if(A.has(n)&&C.has(n)||!B.has(n))R.set(n,C.has(n)?C.get(n):A.get(n))}
  // ordem: se ninguém trocou os itens de lugar, cada novo fica no vão em que foi posto (os deles antes dos meus). Se um lado reordenou, vale a ordem dele (os dois: a deles) e o que só o outro tem entra depois do vizinho que tinha
  const cv=(X,Y)=>[...X.keys()].filter(k=>Y.has(k)),mA=!igual(cv(B,A),cv(A,B)),mC=!igual(cv(B,C),cv(C,B)),sai=L=>L.filter(k=>R.has(k)).map(k=>R.get(k));
  if(!mA&&!mC){const N=[...B.keys()],ix=new Map(N.map((k,i)=>[k,i])),V=N.map(()=>[]).concat([[]]),ja=new Set();for(const X of [C,A]){let f=[];for(const k of X.keys())if(ix.has(k)){V[ix.get(k)].push(...f);f=[]}else if(!ja.has(k)){ja.add(k);f.push(k)}V[N.length].push(...f)}return sai(V.flatMap((v,i)=>i<N.length?[...v,N[i]]:v))}
@@ -2071,15 +2071,15 @@ const JK={banks:{n:'n',id:'of',d:{a:{n:'n'}}},goals:{n:'n'},proj:{n:'n'},combo:{
 // lançamentos: junta mês a mês; mês que a conta não mudou fica como está aqui, na mesma ordem
 // kd = a pessoa mudou algo nele. o lançamento do banco com o mesmo id (e.k) nos dois lados é um só, mesmo que a pessoa tenha mudado nome, categoria ou data num deles
 // o anotado à mão não tem id: é o mesmo se está igual em dia, nome e valor, ou se tem a mesma marca do banco (e.ik), e os dois lados partiram do mesmo. Assim o app guardar o id do banco num aparelho não repete o que a pessoa editou no outro
-function casaEv(b,m,t){const R=new Map(),ps=(ch,so)=>{const I=L=>{const M=new Map();(L||[]).forEach(e=>{const k=e&&!R.has(e)&&ch(e);if(k)M.set(k,M.has(k)?null:e)});return M},A=I(m),C=I(t);if(!A.size||!C.size)return;const B=I(b);
-  A.forEach((e,k)=>{const f=C.get(k);if(!e||!f||igual(e,f))return;const p=B.get(k);if(!p&&!so(e,f))return;const r=junta3(p||undefined,e,f),v=!p&&!!e.kd!==!!f.kd?Object.assign({},e.kd?e:f):r;
+function casaEv(b,m,t,J=junta3){const R=new Map(),ps=(ch,so)=>{const I=L=>{const M=new Map();(L||[]).forEach(e=>{const k=e&&!R.has(e)&&ch(e);if(k)M.set(k,M.has(k)?null:e)});return M},A=I(m),C=I(t);if(!A.size||!C.size)return;const B=I(b);
+  A.forEach((e,k)=>{const f=C.get(k);if(!e||!f||igual(e,f))return;const p=B.get(k);if(!p&&!so(e,f))return;const r=J(p||undefined,e,f),v=!p&&!!e.kd!==!!f.kd?Object.assign({},e.kd?e:f):r;
    // a resposta “São dois gastos” dada no outro lado vem junto
    if(!p&&(e.ig||f.ig)){v.ig=e.ig===1||f.ig===1?1:2;const N=[...new Set([...(e.nj||[]),...(f.nj||[])])].sort().slice(-24);if(N.length)v.nj=N}[p,e,f].forEach(x=>x&&R.set(x,v))})},ik0=e=>!e.i&&Array.isArray(e.ik)&&e.ik[0]||'';
  ps(e=>e.k,()=>true);ps(e=>!e.i&&pk(e),(e,f)=>!!ik0(e)&&ik0(e)===ik0(f));ps(ik0,()=>false);
  const tr=L=>(L||[]).map(e=>R.get(e)||e);return R.size?[tr(b),tr(m),tr(t)]:[b,m,t]}
 // e.co que falta num dos lados (versão do app que não o conhece): se dia, texto, valor e categoria são os mesmos, é o mesmo lançamento, e a marca volta
 function casaCo(...A){const N=new Map(),k=e=>pk(e)+'|'+e.c+'|'+(e.k||'');let f=0;A.forEach(L=>(L||[]).forEach(e=>{if(!e||!e.i)return;if(!e.co)f=1;else if(N.get(k(e))!=='p')N.set(k(e),e.co)}));return f&&N.size?A.map(L=>(L||[]).map(e=>{const c=e&&e.i&&!e.co&&N.get(k(e));return c?Object.assign({},e,{co:c}):e})):A}
-function juntaEv(b,m,t){[b,m,t]=casaCo(b,m,t);[b,m,t]=casaEv(b,m,t);const G=L=>{const M=new Map();(L||[]).forEach(e=>{const k=String(e.d).slice(0,7);M.has(k)?M.get(k).push(e):M.set(k,[e])});return M},B=G(b),A=G(m),C=G(t),o=[];
+function juntaEv(b,m,t,J=junta3){[b,m,t]=casaCo(b,m,t);[b,m,t]=casaEv(b,m,t,J);const G=L=>{const M=new Map();(L||[]).forEach(e=>{const k=String(e.d).slice(0,7);M.has(k)?M.get(k).push(e):M.set(k,[e])});return M},B=G(b),A=G(m),C=G(t),o=[];
  for(const k of new Set([...A.keys(),...[...C.keys()].sort()]))o.push([k,A.has(k)&&igual(A.get(k),C.get(k))?A.get(k):junta3(B.get(k)||[],A.get(k)||[],C.get(k)||[])]);
  const fica=new Map(o.filter(([k,L])=>L===A.get(k))),R=[],ja=new Set();(m||[]).forEach(e=>{const k=String(e.d).slice(0,7);if(fica.has(k))R.push(e);else if(!ja.has(k)){ja.add(k);R.push(...o.find(x=>x[0]===k)[1])}});
  o.forEach(([k,L])=>{if(!A.has(k))R.push(...L)});return R}
@@ -2090,7 +2090,7 @@ function juntaOf(b,m,t,o){const X=L=>(Array.isArray(L&&L.banks)?L.banks:[]).filt
  const D=new Set();for(const d in o.od||{})(Array.isArray(o.od[d])?o.od[d]:[]).forEach(z=>{const k=String(z).split('|')[0];if(k)D.add(k)});
  if(D.size&&o.ev){(b.ev||[]).forEach(e=>{if(e&&e.k)D.delete(e.k)});o.ev=o.ev.filter(e=>!(e&&e.k&&D.has(e.k)&&!e.nj))}return o}
 // b, m e t são S inteiros
-function juntaS(b,m,t,J=junta3){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev):J(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
+function juntaS(b,m,t,J=junta3){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev,J):J(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
  // conta paga num aparelho e dita como "falta pagar" no outro: vale a paga
  for(const x in o.paid||{})if(!o.paid[x]){const q=[m,t].find(z=>tem(z.paid,x)&&z.paid[x]!==tem(b.paid,x));if(q)o.paid[x]=q.paid[x]}
  return juntaOf(b,m,t,o)}
@@ -2327,13 +2327,32 @@ const marcaU=j=>{if(U&&!(UD&&UD.u===U))UD={u:U,s:j||JSON.stringify(S)}};
 function act(fn,msg){U=JSON.stringify(S);UX=UD=null;EMA++;try{fn()}finally{EMA--}save();render();toast(msg,true)}
 // desfaz de b (depois da ação) para a (antes dela) sem perder o que mudou até s (agora). Mexeram na mesma coisa depois: vale a de agora. Lista do mesmo tamanho e na mesma ordem é comparada item a item, para um item mudado duas vezes não virar dois
 const nomeI=x=>Array.isArray(x)?x[0]:ehO(x)?x.n||x.t||'':x,mesmaL=(b,a,s)=>[b,a,s].every(Array.isArray)&&a.length===b.length&&s.length===b.length&&b.every((x,i)=>{const p=igual(x,a[i]),q=igual(x,s[i]);return p&&q||(p||!b.some(y=>igual(y,a[i])))&&(q||!b.some(y=>igual(y,s[i])))&&(p||q||x!==null&&typeof x==='object'&&(nomeI(x)===nomeI(a[i])||nomeI(x)===nomeI(s[i])))});
+// o que a ação editou e já não está como ela deixou (mudado de novo ou apagado depois): em a, o antigo dá lugar ao que a ação deixou, e a junção fica com o de agora. O que a ação apagou não tem par e volta. Itens iguais contam um a um
+// par: o mesmo id; ou o mesmo lugar e o nome ou quase tudo igual (num gasto, o nome ou dois entre dia, valor e categoria); ou, num gasto que trocou de lugar, dois entre dia, nome e valor. Na dúvida, não é par. P recebe os pares trocados
+function jaMudou(b,a,s,K={},P=[]){if(igual(a,b)||igual(b,s))return a;const cs=L=>{const M=new Map();L.forEach(x=>{const k=canon(x);M.set(k,(M.get(k)||0)+1)});return M},gasta=(M,x)=>{const k=canon(x),n=M.get(k)||0;if(n)M.set(k,n-1);return!!n},
+  so=(L,X)=>{const M=cs(X);return L.map((x,i)=>i).filter(i=>!gasta(M,L[i]))},A=so(a,b),B=so(b,a);if(!A.length||!B.length)return a;
+ const F=cs(so(b,s).map(i=>b[i])),id=x=>ehO(x)&&K.id&&x[K.id]||'',ch=x=>id(x)?'#'+id(x):ehO(x)&&K.n&&x[K.n]||'',R=a.slice(),V=new Map(),W=new Set(),
+  dif=(x,y)=>[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!igual(x[k],y[k])).length,nm=(x,y)=>!!nomeI(x)&&nomeI(x)===nomeI(y),dois=(x,y)=>id(x)&&id(y),poe=(i,j)=>{V.set(i,j);W.add(j)},
+  // ks: por quais nomes o item é procurado; só vale se há um único candidato dos dois lados
+  por=(ks,f=()=>1)=>{const I=(L,X)=>{const M=new Map();L.forEach(i=>ks(X[i]).forEach(k=>M.has(k)?M.get(k).push(i):M.set(k,[i])));return M},Ma=I(A,a),Mb=I(B,b),um=(M,x,Y,u)=>{let r=-1;for(const k of ks(x))for(const j of M.get(k)||[])if(j!==r&&!u.has(j)&&f(x,Y[j])){if(r>=0)return-1;r=j}return r};
+   for(const i of A)if(!V.has(i)){const j=um(Mb,a[i],b,W);if(j>=0&&um(Ma,b[j],a,V)===i)poe(i,j)}};
+ por(x=>id(x)?[id(x)]:[]);if(K.ev)por(x=>[canon(Object.assign({},x,{q:0}))]);
+ if(a.length===b.length){const BS=new Set(B);for(const i of A){const x=a[i],y=b[i];if(!V.has(i)&&BS.has(i)&&!W.has(i)&&!dois(x,y)&&(nm(x,y)||(ehO(x)&&ehO(y)?K.ev?(x.d===y.d)+(x.v===y.v)+(x.c===y.c)>1:dif(x,y)<2:typeof x==='string'&&A.length+B.length===2)))poe(i,i)}}
+ por(K.ev?x=>[x.d+'|'+x.t,x.d+'||'+x.v,x.t+'|||'+x.v]:x=>nomeI(x)?[nomeI(x)]:[],(x,y)=>!dois(x,y));
+ // “deste mês em diante” parte a conta em duas: se a nova mudou, a antiga continua terminando antes dela
+ const nova=(x,y)=>K.ev&&y.r&&y.end&&y.end!==x.end&&B.some(j=>!W.has(j)&&b[j].r&&b[j].t===y.t&&F.get(canon(b[j])));
+ V.forEach((j,i)=>{const x=a[i],y=b[j],k=ch(x);if(k&&k===ch(y)&&s.some(z=>ch(z)===k))return;if(nova(x,y)||gasta(F,y)){R[i]=y;P.push([x,y])}});return R}
+// gasto que fica com o valor da ação: o saldo que ela mexeu e a marca de paga ficam com ele
+function ficaCom(b,a,ev,P){const o=Object.assign({},a,{ev}),t=L=>(L||[]).reduce((n,e)=>n+cts(e.v),0),T=t(b.ev)-t(a.ev),k=t(P.map(p=>p[1]))-t(P.map(p=>p[0]));
+ if(T&&k)o.banks=(a.banks||[]).map(x=>{const y=(b.banks||[]).find(z=>z.n===x.n),d=y?cts(y.v)-cts(x.v):0;return Math.abs(d)===Math.abs(T)?Object.assign({},x,{v:(cts(x.v)+k*d/T)/100}):x});
+ o.paid=Object.assign({},a.paid);for(const[x,y]of P){const u=pk(x)+'|',w=pk(y)+'|';if(u===w)continue;for(const q in o.paid)if(q.startsWith(u))delete o.paid[q];for(const q in b.paid)if(q.startsWith(w))o.paid[q]=b.paid[q];o.ev=o.ev.map(e=>e.sk&&e.sk.startsWith(u)?Object.assign({},e,{sk:w+e.sk.slice(u.length)}):e)}return o}
 function volta3(b,a,s,K){if(igual(b,s)||igual(a,s))return a;if(igual(a,b))return s;
  if(ehO(a)&&ehO(s)){const o={};for(const k of new Set([...Object.keys(s),...Object.keys(a)])){const v=volta3(tem(b,k),tem(a,k),tem(s,k),K&&K.d&&K.d[k]);if(v!==undefined)o[k]=v}return o}
  if(mesmaL(b,a,s))return b.map((x,i)=>Array.isArray(x)?igual(x,s[i])?a[i]:s[i]:volta3(x,a[i],s[i],K&&{d:K.d}));
- return Array.isArray(a)||Array.isArray(s)?junta3(b,a,s,K):s===undefined?a:s}
-function voltaS(b,a,s){const o=juntaS(b,a,s,volta3);// água é soma: tira só o que a ação pôs
+ const L=x=>x===undefined||Array.isArray(x);if(!L(a)||!L(s)||a===s)return s===undefined?a:s;const B=Array.isArray(b)?b:[],r=juntaL(B,jaMudou(B,a||[],s||[],K),s||[],K,volta3);return r.length||a&&s?r:undefined}
+function voltaS(b,a,s){const P=[],E=jaMudou(b.ev||[],a.ev||[],s.ev||[],{id:'k',ev:1},P);if(P.length)a=ficaCom(b,a,E,P);const o=juntaS(b,a,s,volta3);// água é soma: tira só o que a ação pôs
  for(const d of new Set([b,a,s].flatMap(x=>Object.keys(x.water||{})))){const[x,y,z]=[b,a,s].map(q=>+(q.water||{})[d]||0);if(x===y||x===z)continue;const v=Math.max(0,z-x+y);if(v)o.water[d]=v;else delete o.water[d]}return o}
-function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);S=UD&&UD.u===U&&UD.s!==JSON.stringify(S)?voltaS(normal(JSON.parse(UD.s)),normal(a),normal(S)):a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none'}
+function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);let nada=false;if(UD&&UD.u===U&&UD.s!==JSON.stringify(S)){S=normal(S);const z=canon(S);S=voltaS(normal(JSON.parse(UD.s)),normal(a),S);nada=canon(S)===z}else S=a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none';if(nada)toast('Isso já tinha mudado depois. Ficou como está.')}
 
 /* ---- aparelho que vem do app antigo, exemplo e recuperação ---- */
 const lsJ=k=>{try{const o=JSON.parse(lsG(k)||'null');if(o){delete o._v;delete o._ant}return o}catch(e){return null}},copia=o=>JSON.parse(JSON.stringify(o));
@@ -9020,6 +9039,6 @@ CONCLUÍDO 189) Widget combinado que não existe no aparelho explica como montar
 227) Categorias dos gastos (pedido do dono; docs/equipe/pesquisa/2026-12-30-categorias.csv): decide() lê o texto do banco (limpa, dicio), sem IA nem internet, e diz quem decidiu (e.co: p = pessoa, r = regra dela, d = app). O que a pessoa escolheu nunca é trocado sozinho; o texto do banco fica guardado (e.or quando ela edita, e importar de novo não repete). Pix para gente repete só com o nome completo e as 2 últimas escolhas iguais. "O que é este gasto?" e "Achei categoria melhor" ficam em Para resolver no Dinheiro, depois das perguntas do banco, uma por vez. S.crg: o que ela ensinou; S.cqn: o que não perguntar até um dia. Estorno abate do limite. deVelha() guarda nr e or em ev-; PV=4.
 228) Internet ruim: sw.js abre a cópia guardada quando a página não chega inteira em 2,2 s e continua buscando por trás; só guarda página inteira (versão e fim do arquivo) e confere com o servidor; "Atualizar agora" nunca apaga a cópia antes de ter a nova. O index.html precisa terminar no fecho deste comentário (o sw.js confere).
 229) Dados de cada pessoa. Sair em etapas ('life-sai'): se o app fechar no meio, saiFim() termina na próxima abertura, antes do primeiro desenho, e saiFB() encerra a sessão do Firebase antes de qualquer login; o que não subiu vai para '@uid' com aviso. localUsa(): abre as anotações de quem usava sem conta ('@local') sem entrar em nenhuma. Open Finance desligado: S.ofx (conta) e 'life-pgx' (aparelho) recusam códigos mandados por aparelho antigo e os tiram da conta. Cota do Firestore: limite do dia avisa uma vez, tenta de novo cada vez mais devagar (até 10 min) e reabre a escuta. Medido na conta simulada, dia normal com 1 ano de uso: cerca de 520 leituras e 45 gravações por pessoa.
-230) Alimentação, água, sono e peso (auditoria). Desfazer tira só o que a ação fez: save() guarda como S ficou logo depois dela (UD, EMA) e voltaS() junta com o que mudou depois; mexeram na mesma coisa, vale a de agora; água desconta só o que a ação pôs. Meta de peso: quem chega ou passa até 2 kg recebe “Passar para manter o peso”; mais que isso, manter ou novo alvo; o objetivo só muda com um toque (alvoFase). Ritmo e previsão só com 21 dias de pesagens e a última com até 14 dias. “Dentro da meta” é 90% a 105% em toda tela (naMeta); menos de 3 dias é “poucos registros”; médias de comida e água usam os 7 dias terminados antes de hoje (dias7), como a IA. Refeição pronta de mesmo nome com outros itens pergunta antes de trocar. Alimento criado de novo com o mesmo nome atualiza os valores, e Meus alimentos permite editar. Apagar do diário um prato do cardápio devolve o “Comi”. Pesagem mais de 10% diferente de outra em 14 dias pede confirmação. Antes das 5h a comida entra como lanche.
+230) Alimentação, água, sono e peso (auditoria). Desfazer tira só o que a ação fez: save() guarda como S ficou logo depois dela (UD, EMA) e voltaS() junta com o que mudou depois; mexeram na mesma coisa, vale a de agora: gasto, conta, tarefa ou registro que a ação mudou e que depois mudou de novo ou foi apagado fica como está, com o saldo e a marca de paga, e o app avisa (jaMudou, ficaCom); água desconta só o que a ação pôs. Meta de peso: quem chega ou passa até 2 kg recebe “Passar para manter o peso”; mais que isso, manter ou novo alvo; o objetivo só muda com um toque (alvoFase). Ritmo e previsão só com 21 dias de pesagens e a última com até 14 dias. “Dentro da meta” é 90% a 105% em toda tela (naMeta); menos de 3 dias é “poucos registros”; médias de comida e água usam os 7 dias terminados antes de hoje (dias7), como a IA. Refeição pronta de mesmo nome com outros itens pergunta antes de trocar. Alimento criado de novo com o mesmo nome atualiza os valores, e Meus alimentos permite editar. Apagar do diário um prato do cardápio devolve o “Comi”. Pesagem mais de 10% diferente de outra em 14 dias pede confirmação. Antes das 5h a comida entra como lanche.
 231) Velocidade. leFundo() lê os textos do extrato aos poucos depois de abrir e recomeça a cada troca de pessoa (zeraV). EVM guarda a conta do mês e o catHist só durante um desenho; evm() joga fora se S.ev foi trocado no meio. O Extrato desenha só as linhas de perto, e xrLe()/xrPoe() mantêm a linha no lugar. Nome como “constructor” passa por tem(). Restaurar uma cópia mantém S.ofx.
 -->
