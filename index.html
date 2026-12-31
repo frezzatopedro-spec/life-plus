@@ -6031,9 +6031,11 @@ function evKind(t,cat,card,v){const n=norm(t),c=norm(cat);if(XRF.test(n))return 
 const XN={fat:'pagamento de fatura',own:'entre suas contas',inv:'investimento guardado ou resgatado'};
 const isCardAc=n=>(S.banks.find(b=>b.n===n)||{}).t==='d';
 // lançamentos do mês que contam como entrada ou saída (all: todos). Fatura com compras já anotadas vem numa cópia só com o que falta contar (x.o = o original)
-function evOn(ym,all){const R=evOnAll(ym);if(all)return R;const F=fatC(ym);return R.flatMap(x=>{const e=x.e,q=F&&(F.get(e)||{})[ym];if(!q)return e.x?[]:[x];if(q.g<1)return[];if(!e.x&&q.g===cts(-e.v))return[x];const n=Object.assign({},e,{v:-q.g/100});delete n.x;return[{e:n,d:x.d,o:e}]})}
+function evOn(ym,all){if(!EVM)return evOnCru(ym,all);const k=ym+(all?'|1':'');let L=EVM.get(k);if(!L)EVM.set(k,L=evOnCru(ym,all));return L.slice()}
+function evOnCru(ym,all){const R=evOnAll(ym);if(all)return R;const F=fatC(ym);return R.flatMap(x=>{const e=x.e,q=F&&(F.get(e)||{})[ym];if(!q)return e.x?[]:[x];if(q.g<1)return[];if(!e.x&&q.g===cts(-e.v))return[x];const n=Object.assign({},e,{v:-q.g/100});delete n.x;return[{e:n,d:x.d,o:e}]})}
 // para os totais do mês: a entrada fixa prevista não soma com o dinheiro que caiu antes e pode ser ela, até a pessoa responder (pgFixas)
 const evTot=ym=>{const L=evOn(ym);if(ym!==today.slice(0,7))return L;const C=((pgHoje()||{}).cas||[]).filter(c=>c.e.d.slice(0,7)===ym);return C.length?L.filter(x=>!C.some(c=>c.x.e===x.e&&c.x.d===x.d)):L};
+let EVM=null; // dentro de um desenho da tela, guarda a conta de cada mês; fora dele, calcula sempre
 function evOnAll(ym){const[y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return S.ev.flatMap(e=>{if(e.r)return e.d.slice(0,7)>ym||(e.end&&ym>e.end)||(e.n&&mIdx(e.d.slice(0,7),ym)>=e.n)||S.paid[pk(e)+'|'+ym]==='s'?[]:[{e,d:ym+'-'+String(Math.min(diaDe(e),last)).padStart(2,'0')}];return e.d.slice(0,7)===ym?[{e,d:e.d}]:[]})}
 // editar um lançamento: as marcas de "paga" usam data|descrição|valor e passam para a nova chave
 // mês a partir do qual um valor novo de conta fixa passa a valer (o do dia aberto no calendário); vazio quando só dá para mudar tudo
@@ -7135,7 +7137,7 @@ const AREAS={saude:['sa','heart','Saúde',[['food','Alimentação'],['gym','Trei
 let WLK=null;const wakeWant=()=>!!V.timer||(V.rid!=null&&V.rst!=null);
 async function wakeSet(on){try{if(on&&!WLK&&navigator.wakeLock&&document.visibilityState==='visible'){WLK=await navigator.wakeLock.request('screen');WLK.addEventListener('release',()=>{WLK=null})}else if(!on&&WLK){const w=WLK;WLK=null;await w.release()}}catch(e){WLK=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWant())wakeSet(true)});
-function render(){PGM=null;today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
+function render(){PGM=null;EVM=new Map();Promise.resolve().then(()=>{EVM=null});today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
  if(WID){app.className='wmode';html=widPage()}
  else if(tutVe()){app.className='tmode';html=tutView()}
  else if(V.su){app.className='';html=setupView()}
@@ -7145,7 +7147,7 @@ function render(){PGM=null;today=iso(new Date());if(V.sub==='chat')V.sub=null;if
   html=`<div class="bar0"><button class="ic2 q" aria-label="Início" onclick="go({pg:'home'})">${ic('home')}</button><h1><span class="ico">${ic(A[1])}</span>${A[2]}</h1><span class="st c" title="${ST[CL.st][1]}">${stTxt()}</span>${menuBtn()}</div>${topo}${body}${A[3]?`<nav aria-label="${A[2]}"><div class="in">${A[3].map(([i,n,jj],j0)=>{const j=jj===undefined?j0:jj;return`<button class="${V.tab===j?'on':''}" aria-current="${V.tab===j&&!V.sub&&!V.day&&!V.exn&&!V.tw&&!V.edit&&V.rid==null?'page':'false'}" onclick="go({tab:${j}})">${ic(i,'l')}${n}</button>`}).join('')}</div></nav>`:''}`}
  const fk=focKey(app),nav=V._nav;V._nav=0;
  if(V.ofv&&guiaDe()!=='p')V.ofv=null;if(GN!==null&&GN!==guiaN()){GN=guiaN();navSync()}
- PGM=undefined;const xr=xrLe();app.innerHTML=html;xrPoe(xr);fitCharts();fitFigs();
+ PGM=undefined;EVM=null;const xr=xrLe();app.innerHTML=html;xrPoe(xr);fitCharts();fitFigs();
  if($('figg'))startAnim();xPlay();xWatch();
  if(V.focus){const el=$(V.focus);V.focus=null;if(el)el.focus()}else focBack(app,fk,nav)}
 // teclado e leitor de tela: depois de redesenhar, o foco volta ao mesmo controle; ao trocar de tela, vai para o título
