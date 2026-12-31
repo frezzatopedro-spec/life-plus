@@ -37,7 +37,11 @@ const SAIU=[
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
-const VIROU=[['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
+const VIROU=[['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],
+ // visual novo: as setas, o mês e as linhas mudaram de rótulo; o comando continua
+ ...["fxNav('nutri',-1)", "fxNav('nutri',1)", "folhaAbre('nutri')", "comerJa()", "go({sub:'agua'})", "go({sub:'sono'})", "go({sub:'peso'})", "go({sub:'semana'})", "go({sub:'rec'})", "go({sub:'mp'})", "addWater(1)"].map(j=>['Alimentação',j]),
+ // visual novo: as setas, o mês e as linhas mudaram de rótulo; o comando continua
+ ...["fxNav('treino',-1)", "fxNav('treino',1)", "folhaAbre('treino')", "sdy('treino','2026-12-28')", "sdy('treino','2026-12-29')", "sdy('treino','2026-12-30')", "sdy('treino','2026-12-31')", "sdy('treino','2027-01-01')", "sdy('treino','2027-01-02')", "sdy('treino','2027-01-03')", "go({tw:true})", "go({sub:'lib'", "go({sub:'ativ'})", "go({sub:'cal'})", "go({sub:'rec'})", "go({sub:'dicas'})"].map(j=>['Treino',j])];
 // avisos que continuam à vista (se apareciam antes)
 const AVISOS=['A meta acima é um exemplo','Valores médios aproximados','já venceu','já venceram','contas atrasadas','conta atrasada','Seu total mudou','Nunca digite senha','não substitui','Nenhum pagamento é feito','Arquivado: não entra'];
 function monta(c){localStorage.setItem('life-gmk','AIza'+'x'.repeat(35));localStorage.setItem('life-ipv','nutri,treino,fin,proj');S.setup=true;if(c==='vazia')return render();S.demo=false;
@@ -66,7 +70,7 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     if(GRAVAR)continue;const O=BASE[k];if(!O){erros.push('sem base: '+k);continue}
     const ch=x=>x.slice(0,3).join("§").replace(/Versão [\d.-]+/,"Versão"),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
-    for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
+    for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].split(';').some(y=>y.startsWith(js))),`${k}: ninguém mais chama ${js}`);
     for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
  if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(Object.assign(BASE,NOVA)).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
