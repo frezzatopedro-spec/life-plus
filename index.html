@@ -1898,7 +1898,7 @@ X('Alongamento de panturrilha','along',0,['corpo'],['pant'],[],P('s',[{hip:[130,
 X('Alongamento de tríceps','along',0,['corpo'],['tri'],['dors'],P('s',[{...STD,ua:-6,fa:-176},{...STD}],{st:1}),['Leve um braço para cima e dobre o cotovelo atrás da cabeça.','Com a outra mão, empurre o cotovelo devagar.','Segure 20 a 30 segundos e troque.']);
 X('Postura da cobra','along',0,['corpo'],['abd'],['lomb'],P('s',[{hip:[92,202],to:90,a1:[6,204],o1:[0,210],kb:1,h1:[146,206],eb:1},{to:56}],{T:3000}),['Deite de barriga para baixo com as mãos ao lado do peito.','Estique os braços devagar, levantando o peito e deixando o quadril no chão.','Segure alguns segundos e desça.']);
 
-function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{},pln:{},plc:{},pgo:{},pgd:{},pgs:{},pgn:{},nv:false,nvt:0,pl:{},plw:{},ld:{},dsm:{},psd:{},wx:{},pz:{},esf:{},xps:{},apg:'',tut:0,crg:[],cqn:{}}}
+function blank(){const w={};WK.forEach(d=>{w[d]=[]});return{demo:false,setup:false,goal:{peso:75,alt:178,idade:23,sexo:'M',ativ:1.55,aj:0,prot:1.8,gord:.9},food:{},done:{},sets:{},load:{},paid:{},hist:{},week:w,banks:[],ev:[],proj:[],water:{},wt:{},lh:{},rest:90,goals:[],myf:[],act:{},bud:{},combo:[],sleep:{},tlog:{},hab:[],hd:{},pb:'',med:{},rfav:[],imap:{},imh:[],hn:{},hw:{},foc:{},cat:[],yr:0,tk:{},hs:{},rps:{},mp:{},wg:[],ur:[],ht:{},xfav:[],exm:'',nc:{},rca:'',od:{},pln:{},plc:{},pgo:{},pgd:{},pgs:{},pgn:{},nv:false,nvt:0,pl:{},plw:{},ld:{},dsm:{},psd:{},wx:{},pz:{},esf:{},xps:{},apg:'',ofx:0,tut:0,crg:[],cqn:{}}}
 // td: dia em que o exemplo foi criado (para depois saber o que é exemplo e o que é da pessoa)
 function demo(td){td=td||today;const D=blank(),ym=td.slice(0,7);D.demo=true;
  for(let i=12;i>=1;i--)D.hist[addDays(td,-30*i)]=Math.round(7800+(10250-7800)*(12-i)/12+140*Math.sin(i*1.7));
@@ -2023,7 +2023,7 @@ function normPl(){const li=L=>{const V=new Set();return(Array.isArray(L)?L:[]).f
 // S.esf[dia][exercício] = como foi: f (fácil), b (bom), l (no limite), d (doeu), m (não fez todas); S.esf[dia]['*'] = 'i': treino inteiro na volta. S.xps[exercício] = {p: de quanto em quanto sobe, m: menor número de repetições da faixa, t:1 carga travada}
 function normEsf(){for(const d in S.esf){const o=S.esf[d];if(!diaOk(d)||!ehO(o)){delete S.esf[d];continue}for(const n in o){const v=o[n],t=EXMIG[n];if(n==='*'?v!=='i':!['f','b','l','d','m'].includes(v))delete o[n];else if(t){if(!o[t])o[t]=v;delete o[n]}}if(!Object.keys(o).length)delete S.esf[d]}
  for(const n in S.xps){const x=S.xps[n],y={},t=EXMIG[n];if(ehO(x)){if(typeof x.p==='number'&&x.p>0&&x.p<=50)y.p=x.p;if(Number.isInteger(x.m)&&x.m>0&&x.m<=50)y.m=x.m;if(x.t)y.t=1}delete S.xps[n];if(Object.keys(y).length&&!(t&&S.xps[t]))S.xps[t||n]=y}}
-function normWx(){normEsf();if(typeof S.apg!=='string'||!/^[a-z0-9]{0,20}$/i.test(S.apg))S.apg='';for(const d in S.wx){const v=S.wx[d],t=String(v).slice(1);if(!diaOk(d)||v!=='x'&&!(typeof v==='string'&&v[0]==='>'&&diaOk(t)&&t!==d&&segDe(t)===segDe(d)))delete S.wx[d]}
+function normWx(){normEsf();S.ofx=S.ofx?1:0;/* 1: a pessoa desligou o Open Finance em algum aparelho */if(typeof S.apg!=='string'||!/^[a-z0-9]{0,20}$/i.test(S.apg))S.apg='';for(const d in S.wx){const v=S.wx[d],t=String(v).slice(1);if(!diaOk(d)||v!=='x'&&!(typeof v==='string'&&v[0]==='>'&&diaOk(t)&&t!==d&&segDe(t)===segDe(d)))delete S.wx[d]}
  for(const d in S.pz){const f=S.pz[d];if(!diaOk(d)||!diaOk(f)||f<d)delete S.pz[d];else if(f>addDays(d,366))S.pz[d]=addDays(d,366)}}
 // chamada em toda gravação: plano que mudou guarda como ele era (quem montou na quinta não faltou na segunda) e, se o que falta já está todo feito, o treino conta
 let PLU=0; // 1 durante o Desfazer: os dados voltam exatamente ao que eram
@@ -2111,7 +2111,7 @@ function dePartes(P){const o={},c=P.core||{},de=x=>Object.keys(P).filter(k=>k.st
  de('reg-').forEach(k=>{for(const f in P[k])if(f==='lh'){o.lh=Object.assign({},o.lh);for(const n in P[k].lh)o.lh[n]=Object.assign({},o.lh[n],P[k].lh[n])}else o[f]=Object.assign({},o[f],P[k][f])});
  if(P.core&&P.core.evs||de('ev-').length)o.ev=de('ev-').flatMap(k=>P[k].ev||[]);if(P.core||de('food-').length){o.food=Object.assign({},c.food);de('food-').forEach(k=>Object.assign(o.food,P[k].days))}return o}
 
-const CL={col:null,tx:false,ready:false,ro:false,st:(window.claude&&typeof window.claude.use==='function')?'load':'local',b:null,docs:null,wr:null,mais:0,gr:[],tmr:0,rtm:0,nt:0,pr:false,lt:null,nl:false,su:{},ep:null,vA:null,s0:null,fa:null,fv:null,cj:0,vl:[],raw:null,va:'',av:[],avp:false,tv:false,ka:null,hv:new Map(),px:null,tg:0,mt:[null,'']};
+const CL={kp:null,col:null,tx:false,ready:false,ro:false,st:(window.claude&&typeof window.claude.use==='function')?'load':'local',b:null,docs:null,wr:null,mais:0,gr:[],tmr:0,rtm:0,nt:0,pr:false,lt:null,nl:false,su:{},ep:null,vA:null,s0:null,fa:null,fv:null,cj:0,vl:[],raw:null,va:'',av:[],avp:false,tv:false,ka:null,hv:new Map(),px:null,tg:0,mt:[null,'']};
 const lsG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsS=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return false}};CL.ep=lsG('life-ep');if((CL.ep||'')[0]==='!')CL.ep='';
 // 'life' começa por "_v": o id desta gravação e os das anteriores de que ela veio. Com duas abas, mostra o que a outra já tinha visto
 const desfia=t=>{const m=/^\{"_v":"([^"]*)",?/.exec(t||'');return m?{v:m[1].split(' '),j:'{'+t.slice(m[0].length)}:{v:[],j:t}},conhece=(v,j)=>{CL.hv.delete(v);CL.hv.set(v,j);while(CL.hv.size>(j.length>5e5?4:12))CL.hv.delete(CL.hv.keys().next().value)};
@@ -2300,13 +2300,13 @@ function cloudWatch(fb){const eu=deQuem(),tm=setTimeout(()=>{if(!CL.ready)setSt(
  const f=snap=>{if(!eu())return;const md=snap.metadata||{};
   // cópia guardada pelo navegador ou gravação a caminho: espera a resposta da conta (o aparelho já tem tudo em 'life')
   if(md.fromCache||md.hasPendingWrites)return;clearTimeout(tm);
-  const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});if(docs.keys){keysPull(docs.keys);delete docs.keys}CL.docs=docs;recebe(fb)},er=e=>{clearTimeout(tm);fail(e)};
+  const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});if(docs.keys){CL.kp=docs.keys;delete docs.keys}CL.docs=docs;recebe(fb)},er=e=>{clearTimeout(tm);fail(e)};
  CL.unsub=CL.tx?CL.col.onSnapshot({includeMetadataChanges:true},f,er):CL.col.onSnapshot(f,er)}
 const novas=D=>!CL.b||!!CL.b.m||Object.keys(D).some(k=>{const r=k.startsWith('v4-')&&CL.b.p[k.slice(3)],i=D[k]&&D[k].i;return k.startsWith('v4-')&&!(r&&[r.c,...(r.e||[])].some(x=>x&&x.i===i))});
 function recebe(fb){clearTimeout(CL.rt);if(velha()||!CL.docs||!CL.col)return;
  // alguém digitando num formulário: espera um pouco (até 15 s), porque o botão Salvar aponta para a posição do item na lista
  if(digita()&&novas(CL.docs)&&(CL.hd=(CL.hd||0)+1)<38){CL.rt=setTimeout(()=>recebe(fb),400);return}CL.hd=0;
- const pj=V.pj!=null&&S.proj[V.pj]?S.proj[V.pj].n:null,ee=V.ee!=null&&S.ev[V.ee]?S.ev[V.ee]:null,ch=apply(CL.docs);if(CL.ro)return;CL.ready=true;
+ const pj=V.pj!=null&&S.proj[V.pj]?S.proj[V.pj].n:null,ee=V.ee!=null&&S.ev[V.ee]?S.ev[V.ee]:null,ch=apply(CL.docs);if(CL.ro)return;CL.ready=true;if(CL.kp){const k=CL.kp;CL.kp=null;keysPull(k)}/* depois de juntar: S.ofx já é o da conta */
  if(ch){if(pj!==null&&!(S.proj[V.pj]&&S.proj[V.pj].n===pj)){const i=S.proj.findIndex(p=>p.n===pj);V.pj=i<0?null:i}if(ee&&!igual(S.ev[V.ee],ee)){const i=S.ev.findIndex(e=>igual(e,ee));V.ee=i<0?null:i}}
  if(CL.vazia&&fb&&!S.demo){CL.vazia=false;keysPush()}
  if(ch)CL.fa=null;if(!CL.wr&&!S.demo&&(CL.vA||difs().some(x=>!CL.gr.includes(x[0])))){salvando();agenda(100)}else estado();if(ch)softRender()}
@@ -2467,7 +2467,7 @@ const recBtn=()=>{const{L,D}=achei(),dn=recDono();return(L.length?`<button class
 /* ---- de quem são os dados deste aparelho ----
    O dono é o uid em 'life-base' ('' = nunca houve login; '?' = houve, no app antigo, e não dá para saber de quem). Outra pessoa entrou: o que é do dono
    vai para as mesmas chaves com '@uid' no fim e volta quando ele voltar. 'life-ep' muda a cada saída ou troca: aba com a marca antiga esquece tudo e não grava. */
-const DONO=['life','life-base','life-antes-conta','life-antes-correcao','life-antes-velha','life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val','life-chat','life-gmk','life-gmm','life-dsk','life-pgc','life-pgd','life-pgs','life-pgh','life-tmr','life-hnf','life-bk','life-ilegivel','life-su','life-tut','life-gmt','life-lig'];
+const DONO=['life','life-base','life-antes-conta','life-antes-correcao','life-antes-velha','life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val','life-chat','life-gmk','life-gmm','life-dsk','life-pgc','life-pgd','life-pgs','life-pgh','life-pgx','life-tmr','life-hnf','life-bk','life-ilegivel','life-su','life-tut','life-gmt','life-lig'];
 // anotações e chaves deste aparelho usado sem conta. Quem entra diz se são dela; se forem de outra pessoa ('life-sep'), ficam em '@local' e voltam quando ela sair
 const SEP=()=>lsG('life-sep')==='1',temLocal=()=>!FBU&&!(CL.b&&CL.b.uid)&&(!vazio(normal(copia(semExemplo(S))))||lsG('life-gmk')!==null||lsG('life-pgc')!==null);
 function localVai(){const K=DONO.map(k=>[k,lsG(k)]).filter(x=>x[1]!==null),desfaz=()=>{K.forEach(([k])=>lsS(k+'@local',null));K.forEach(([k,v])=>lsS(k,v));return false};if(DONO.some(k=>lsG(k+'@local')!==null))return false;
@@ -6614,7 +6614,7 @@ function tiraDemo(){const b=diaDemo(),D=demo(b),J=JSON.stringify,evs=new Set(D.e
  S.demo=false;S.exm='';normalize()}
 function startReal(){V.su=1;V.suw=V.suf=V.suc=null;V.sur=false;act(tiraDemo,'Exemplos tirados. O que você anotou continua aqui.');window.scrollTo(0,0)}
 function demoFica(){const b=diaDemo();act(()=>{S.demo=false;S.exm=b},'Exemplos mantidos. Dá para tirar depois, aqui no Início.')}
-function apagaTudo(){V.su=1;V.suw=V.suf=V.suc=null;V.sur=false;const K=[...COPIAS,'life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val'].map(k=>[k,lsG(k)]);act(()=>{const g=S.goal,r=S.rca;S=blank();S.goal=g;S.rca=r;S.apg=novoId();normalize()},'Dados apagados');K.forEach(([k])=>lsS(k,null));CL.fa=CL.fv=null;const back=chWipe();UX=()=>{back();K.forEach(([k,v])=>lsS(k,v));CL.fa=CL.fv=null};window.scrollTo(0,0)}
+function apagaTudo(){V.su=1;V.suw=V.suf=V.suc=null;V.sur=false;const K=[...COPIAS,'life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val'].map(k=>[k,lsG(k)]);act(()=>{const g=S.goal,r=S.rca,x=S.ofx;S=blank();S.goal=g;S.rca=r;S.ofx=x;S.apg=novoId();normalize()},'Dados apagados');K.forEach(([k])=>lsS(k,null));CL.fa=CL.fv=null;const back=chWipe();UX=()=>{back();K.forEach(([k,v])=>lsS(k,v));CL.fa=CL.fv=null};window.scrollTo(0,0)}
 const exmCard=()=>S.exm.length>1?`<div class="demo"><b>Os exemplos estão misturados com os seus dados.</b><p style="margin:4px 0 12px">Tirar os exemplos não apaga o que você anotou.</p><div class="row"><button class="p" onclick="act(tiraDemo,'Exemplos tirados. O que você anotou continua aqui.')">Tirar os exemplos</button><button onclick="act(()=>{S.exm='x'},'Combinado: agora são seus')">Ficar com eles</button></div></div>`:''
 // quando os dados ficam só no aparelho: lembra de fazer cópia a cada 30 dias (data da última cópia fica só neste aparelho)
 const bkMark=()=>{try{localStorage.setItem('life-bk',today)}catch(e){}};
@@ -7801,7 +7801,7 @@ const OFK='life-pgc',OFS='life-pgs';
 const ofCred=()=>{try{const o=JSON.parse(localStorage.getItem(OFK)||'null');if(!(o&&o.i&&o.s))return null;if(!Array.isArray(o.it))o.it=[];return o}catch(e){return null}};
 // tira os ids (formato 1a2b3c4d-…) de qualquer texto colado: um por banco, separados por espaço, vírgula ou linha; aceita até o endereço da página
 const ofIds=t=>[...new Set((String(t||'').match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi)||[]).map(x=>x.toLowerCase()))].slice(0,10);
-function ofSetIds(){const c=ofCred();if(!c)return;const L=ofIds($('ofit')&&$('ofit').value);if(!L.length){OFE='Cole o id de pelo menos uma conexão (ele tem 36 caracteres, como 1a2b3c4d-…).';render();return}c.it=L;try{localStorage.setItem(OFK,JSON.stringify(c));localStorage.removeItem(OFS)}catch(e){}V.ofe=0;OFE='';render();ofSync(true)}
+function ofSetIds(){const c=ofCred();if(!c)return;const L=ofIds($('ofit')&&$('ofit').value);if(!L.length){OFE='Cole o id de pelo menos uma conexão (ele tem 36 caracteres, como 1a2b3c4d-…).';render();return}c.it=L;try{localStorage.setItem(OFK,JSON.stringify(c));localStorage.removeItem(OFS)}catch(e){}V.ofe=0;OFB=0;OFE='';render();ofSync(true)}
 const ofLast=()=>{try{return+localStorage.getItem(OFS)||0}catch(e){return 0}};
 // ligado de verdade só depois da primeira busca boa; antes, são códigos guardados. ofFalta: a tela mostra o guia, e não o estado
 const ofOn=()=>!!(ofCred()&&ofLast()),ofFalta=()=>!ofCred()||!!V.oftr;
@@ -7816,7 +7816,7 @@ const ofDia=x=>{const d=new Date(x||NaN);return isNaN(d)?'':new Date(d-d.getTime
 const ofAch=aid=>S.banks.find(b=>b.of===aid)||S.banks.find(b=>b.n===S.imap[aid]);
 // nome curto do banco: o oficial ("NU PAGAMENTOS S.A. - …") vira o conhecido
 const ofBanco=t=>bkFind(t)||String(t).trim().slice(0,28).trim();
-async function ofSync(manual){const c=ofCred();if(!c||OFB)return;if(navigator.onLine===false){if(manual)toast('Sem internet agora.');return}OFB=1;OFE='';V.oep=0;const eu=deQuem();if(manual)render();
+async function ofSync(manual){const c=ofCred();if(!c||OFB)return;if(navigator.onLine===false){if(manual)toast('Sem internet agora.');return}OFB=1;OFE='';V.oep=0;const eu0=deQuem(),lig=lsG(OFK),eu=()=>eu0()&&lsG(OFK)===lig;/* desligou ou trocou os códigos no meio: a resposta é jogada fora */if(manual)render();
  try{let aj;try{aj=await ofApi('/auth','',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:c.i,clientSecret:c.s})})}catch(e){throw e&&e.st>=400&&e.st<500&&e.st!==429?{st:e.st,m:e.m,auth:1}:e}if(!aj.apiKey)throw{st:200,auth:1};const key=aj.apiKey;
   if(!c.it.length)throw{none:1};const INV=[],F=[],W=[],bad=[],ER=[],G0=ofDg(),DG=[];let foi=0;
   // cada conexão por si: a que falha fica como estava e não derruba as outras
@@ -8097,8 +8097,8 @@ function ofHist(F,INV){const by={},ivA=new Set(INV.map(I=>I.aid.replace('ofi|','
 function ofSave(){const o=ofV(),i=ofUid(o.i),s=String(o.s||'').replace(/\s+/g,''),it=ofIds(o.t),no=(p,f,t)=>{ligPoe({p});OFE=t;V.focus=f;render()};
  if(!it.length)return no(4,'ofit','Cole o id de pelo menos uma conexão (Demo › Connected Items).');if(!i)return no(5,'ofi','O Client ID tem 36 caracteres, como 1a2b3c4d-…');
  if(s.length<20)return no(6,'ofs','Cole o Client Secret inteiro.');if(s.toLowerCase()===i.toLowerCase())return no(6,'ofs','Este é o Client ID. O Client Secret é o outro código.');
- try{localStorage.setItem(OFK,JSON.stringify({i,s,it}));localStorage.removeItem(OFS)}catch(e){toast('Este navegador não deixou guardar.');return}V.ofv=null;V.oftr=0;ligPoe({p:0});tutDados();keysPush();OFE='';render();ofSync(true)}
-function ofOff(){if(V.cf!=='of'){V.cf='of';render();return}V.cf=null;try{localStorage.removeItem(OFK);localStorage.removeItem(OFS)}catch(e){}OFE='';OFW='';V.oep=0;ligPoe({p:0});OFN=null;toast('Open Finance desconectado deste aparelho. Contas e lançamentos continuam no app.');render()}
+ try{localStorage.setItem(OFK,JSON.stringify({i,s,it}));localStorage.removeItem(OFS)}catch(e){toast('Este navegador não deixou guardar.');return}lsS('life-pgx',null);OFB=0;V.ofv=null;V.oftr=0;ligPoe({p:0});tutDados();keysPush();OFE='';render();ofSync(true)}
+function ofOff(){if(V.cf!=='of'){V.cf='of';render();return}V.cf=null;try{localStorage.removeItem(OFK);localStorage.removeItem(OFS)}catch(e){}lsS('life-pgx','1');S.ofx=1;save();OFB=0;OFE='';OFW='';V.oep=0;ligPoe({p:0});OFN=null;toast('Open Finance desconectado deste aparelho. Contas e lançamentos continuam no app.');render()}
 const ofDiag=()=>{const D=ofDg().D;if(!D.length)return'';
  return`<details class="mut" style="margin:0 0 10px"><summary>O que veio de cada conexão</summary>${D.map(g=>`<p style="margin:6px 0 0;font-size:14px"><b style="color:var(--ink)">${esc(g.n||'Conexão')}</b> (${esc(String(g.id).slice(0,8))}…): ${g.ac} ${g.ac===1?'conta':'contas'}, ${g.tx} ${g.tx===1?'lançamento':'lançamentos'}, ${g.ie?`<span class="dn">investimentos: a Pluggy respondeu ${g.ie===403?'403 (sem permissão para investimentos nessa conexão)':g.ie===404?'404 (essa conexão não tem investimentos)':esc(String(g.ie))}</span>`:g.iv?`${g.iv} ${g.iv===1?'investimento':'investimentos'}`:g.ivr?`${g.ivr} investimentos sem saldo (resgatados ou zerados)`:'nenhum investimento (no Meu Pluggy, confira se autorizou “Investimentos” no consentimento desse banco)'}${g.st&&g.st!=='UPDATED'?` · situação: ${esc(g.st)}`:''}${g.er?` · <span class="dn">não respondeu (${esc(String(g.er))})</span>`:g.te?` · <span class="dn">lançamentos não vieram (${esc(String(g.te))})</span>`:''}</p>`).join('')}</details>`};
 const ofUid=v=>{const x=String(v||'').trim();return/^[0-9a-f-]{36}$/i.test(x)?x:''};
@@ -8166,11 +8166,12 @@ async function accStart(u){accStop(true);const vale=()=>FBU===u&&!!FB&&(FB.auth.
  if(!ok){FBU=null;accFlag(0);ACE=temLoc()?'Este aparelho já guarda anotações de alguém que o usava sem conta. Toque em “Abrir essas anotações” e leve-as para uma conta antes.':'Este aparelho guarda dados de outra pessoa que ainda não estão na conta dela, e não há espaço para separá-los. Entre na conta anterior e saia por ela.';setSt('local');try{FB.auth.signOut()}catch(e){}render();return}
  if(novo&&CONV()){lsS('life-conv',null);go({pg:'home',sub:null})}
  CL.col=FB.db.collection('users').doc(u.uid).collection('data');liga(u.uid,novo?'novo':'reab');cloudWatch(true);render()}
-function accStop(keep){if(CL.unsub){try{CL.unsub()}catch(e){}CL.unsub=null}clearTimeout(CL.tmr);clearTimeout(CL.rt);clearTimeout(CL.rtm);clearTimeout(CL.st2);CL.tmr=0;CL.wr=null;CL.docs=null;if(!keep){CL.col=null;CL.ready=false;setSt('local')}}
+function accStop(keep){if(CL.unsub){try{CL.unsub()}catch(e){}CL.unsub=null}clearTimeout(CL.tmr);clearTimeout(CL.rt);clearTimeout(CL.rtm);clearTimeout(CL.st2);CL.tmr=0;CL.wr=null;CL.docs=null;CL.kp=null;if(!keep){CL.col=null;CL.ready=false;setSt('local')}}
 // a chave da IA segue a conta (assim o outro aparelho já vem ligado). Só manda se existe aqui; apagou = 'g' quando apagada de propósito
 function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk');if(g||apagou==='g')CL.col.doc('keys').set({g:g||''},{merge:true}).catch(()=>{})}
-// a ligação do banco (Client ID, Client Secret e conexões) nunca vai para a conta: quem administra o Firebase leria. Conta de versão anterior que ainda a tem: fica neste aparelho e sai de lá
-function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.g);if(k.p){if(!lsG('life-pgc')&&lsS('life-pgc',k.p))setTimeout(ofAuto,1500);if(lsG('life-pgc')&&CL.col&&FBU)CL.col.doc('keys').set({p:''},{merge:true}).catch(()=>{})}}catch(e){}}
+// a ligação do banco (Client ID, Client Secret e conexões) nunca vai para a conta: quem administra o Firebase leria. Conta de versão anterior que ainda a tem: fica neste aparelho e sai de lá.
+// Se a pessoa já desligou o Open Finance (S.ofx, em qualquer aparelho; 'life-pgx', neste), os códigos só podem ter vindo de um aparelho desatualizado: saem da conta e não ligam nada
+function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.g);if(k.p){const off=S.ofx||lsG('life-pgx');if(!off&&!lsG('life-pgc')&&lsS('life-pgc',k.p))setTimeout(ofAuto,1500);if((off||lsG('life-pgc'))&&CL.col&&FBU)CL.col.doc('keys').set({p:''},{merge:true}).catch(()=>{})}}catch(e){}}
 // sair apaga tudo deste aparelho: antes, confere se a conta recebeu tudo. f=1: a pessoa já sabe o que vai perder e quer sair assim mesmo
 // fecha o Firebase e apaga a cópia que ele guarda no aparelho; o próximo login começa do zero
 function limpaFB(sai){const F=FB;if(!F)return;FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
