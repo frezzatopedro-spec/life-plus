@@ -6,7 +6,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 
 | Lote | Item | Situação |
 |---|---|---|
-| 1 | **Prioridade do dono, vem do 0c:** terminar a limpeza se o app fechar logo após Sair; voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | em programação |
+| 1 | **Prioridade do dono, vem do 0c:** reforços na troca de conta; voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | em programação |
 | 2 | Abrir com a rede muda e "Atualizar o app" sem perder a cópia (V2 do ciclo 5); versão só dela | em programação |
 | 3 | Velocidade (V1 e V3 do ciclo 5) e dois reforços contra cópia adulterada | em programação |
 | Auditoria | Alimentação, água, sono e peso (última: ciclo 1) | feita: 2 P1, 6 P2, 3 P3 |
@@ -22,7 +22,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | feito, 2026.12.30-4 |
 | B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | feito e aprovado; publicado na 2026.12.31-2 |
 | C | Carga por dupla progressão, com toque de esforço | feito e aprovado; publicado na 2026.12.31-2 |
-| 0c | Depois desta versão: terminar a limpeza se o app fechar logo após Sair; botão para voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | fila, primeiro |
+| 0c | Depois desta versão: reforços na troca de conta; botão para voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | fila, primeiro |
 | 0b | **Pedido do dono:** a ligação do Open Finance fica só no aparelho, nunca na conta; "Esqueci a senha" por e-mail. Não cifrar a conta inteira (impediria recuperar pela senha nova) | feito, 2026.12.30-2 |
 | 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito, 2026.12.30-2 |
 | 0 | **Prioridade do dono:** segurança dos dados, bases que não se misturam, múltiplos usuários | em auditoria; condição para publicar |
