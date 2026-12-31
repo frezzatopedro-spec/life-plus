@@ -2084,7 +2084,7 @@ function juntaOf(b,m,t,o){const X=L=>(Array.isArray(L&&L.banks)?L.banks:[]).filt
  const D=new Set();for(const d in o.od||{})(Array.isArray(o.od[d])?o.od[d]:[]).forEach(z=>{const k=String(z).split('|')[0];if(k)D.add(k)});
  if(D.size&&o.ev){(b.ev||[]).forEach(e=>{if(e&&e.k)D.delete(e.k)});o.ev=o.ev.filter(e=>!(e&&e.k&&D.has(e.k)&&!e.nj))}return o}
 // b, m e t são S inteiros
-function juntaS(b,m,t){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev):junta3(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
+function juntaS(b,m,t,J=junta3){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev):J(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
  // conta paga num aparelho e dita como "falta pagar" no outro: vale a paga
  for(const x in o.paid||{})if(!o.paid[x]){const q=[m,t].find(z=>tem(z.paid,x)&&z.paid[x]!==tem(b.paid,x));if(q)o.paid[x]=q.paid[x]}
  return juntaOf(b,m,t,o)}
@@ -2165,6 +2165,7 @@ function traz(){if(velha())return true;baseZ();const raw=lsG('life');if(!raw||ra
 function histG(){if(S.banks.length){const T=Math.round(total()*100)/100;if(S.hist[today]!==T)S.hist[today]=T}}
 function save(){if(velha())return;if(!CL.b&&CL.lt&&lsG('life-base'))try{CL.b=baseL(normal(JSON.parse(CL.lt)),CL.va.split(' ')[0],CL.lt)}catch(e){}
  traz();planoGuarda();histG();pgGuarda();const j=JSON.stringify(S),mu=j!==CL.lt;
+ /* fim da ação que tem Desfazer: o que vier depois não é dela */if(!EMA)marcaU(j);
  if(mu)baseG(j); // antes de 'life': se o app fechar no meio, a base continua valendo
  if(lifeG(j))CL.lw=0;else if(!CL.lw&&CL.st!=='load'&&!(CL.col&&!CL.ro)){CL.lw=1;setTimeout(()=>avisa('Não consegui salvar neste aparelho (espaço cheio ou bloqueado). Baixe uma cópia no menu ☰ > Cópia de segurança.'),0)}
  if(CL.col&&CL.ready&&!CL.ro){if(mu)salvando();agenda(600)}}
@@ -2311,13 +2312,22 @@ function recebe(fb){clearTimeout(CL.rt);if(velha()||!CL.docs||!CL.col)return;
  if(CL.vazia&&fb&&!S.demo){CL.vazia=false;keysPush()}
  if(ch)CL.fa=null;if(!CL.wr&&!S.demo&&(CL.vA||difs().some(x=>!CL.gr.includes(x[0])))){salvando();agenda(100)}else estado();if(ch)softRender()}
 
-let U=null,tm=0,UD=null;
+let U=null,tm=0,UD=null,EMA=0;
 function toast(msg,canUndo){const t=$('toast');t.firstChild.textContent=msg;$('undo').style.display=canUndo?'':'none';t.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>{t.style.display='none'},canUndo?8000:5000)}
 let UX=null;
-// chegou algo de fora com um Desfazer possível: guarda como S estava logo antes, para depois desfazer só a ação da pessoa
-const marcaU=()=>{if(U&&!(UD&&UD.u===U))UD={u:U,s:JSON.stringify(S)}};
-function act(fn,msg){U=JSON.stringify(S);UX=null;fn();save();render();toast(msg,true)}
-function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);S=UD&&UD.u===U?juntaS(normal(JSON.parse(UD.s)),normal(a),S):a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none'}
+// UD: como S ficou logo depois da ação que pode ser desfeita. save() guarda sozinho; quem mexe em S por fora (conta, outra aba) chama marcaU() antes. Quem põe um U novo zera UD.
+// O que muda depois (água, série, tarefa, outro aparelho) não é da ação e fica quando ela é desfeita. EMA: ação ainda no meio
+const marcaU=j=>{if(U&&!(UD&&UD.u===U))UD={u:U,s:j||JSON.stringify(S)}};
+function act(fn,msg){U=JSON.stringify(S);UX=UD=null;EMA++;try{fn()}finally{EMA--}save();render();toast(msg,true)}
+// desfaz de b (depois da ação) para a (antes dela) sem perder o que mudou até s (agora). Mexeram na mesma coisa depois: vale a de agora. Lista do mesmo tamanho e na mesma ordem é comparada item a item, para um item mudado duas vezes não virar dois
+const nomeI=x=>Array.isArray(x)?x[0]:ehO(x)?x.n||x.t||'':x,mesmaL=(b,a,s)=>[b,a,s].every(Array.isArray)&&a.length===b.length&&s.length===b.length&&b.every((x,i)=>{const p=igual(x,a[i]),q=igual(x,s[i]);return p&&q||(p||!b.some(y=>igual(y,a[i])))&&(q||!b.some(y=>igual(y,s[i])))&&(p||q||x!==null&&typeof x==='object'&&(nomeI(x)===nomeI(a[i])||nomeI(x)===nomeI(s[i])))});
+function volta3(b,a,s,K){if(igual(b,s)||igual(a,s))return a;if(igual(a,b))return s;
+ if(ehO(a)&&ehO(s)){const o={};for(const k of new Set([...Object.keys(s),...Object.keys(a)])){const v=volta3(tem(b,k),tem(a,k),tem(s,k),K&&K.d&&K.d[k]);if(v!==undefined)o[k]=v}return o}
+ if(mesmaL(b,a,s))return b.map((x,i)=>Array.isArray(x)?igual(x,s[i])?a[i]:s[i]:volta3(x,a[i],s[i],K&&{d:K.d}));
+ return Array.isArray(a)||Array.isArray(s)?junta3(b,a,s,K):s===undefined?a:s}
+function voltaS(b,a,s){const o=juntaS(b,a,s,volta3);// água é soma: tira só o que a ação pôs
+ for(const d of new Set([b,a,s].flatMap(x=>Object.keys(x.water||{})))){const[x,y,z]=[b,a,s].map(q=>+(q.water||{})[d]||0);if(x===y||x===z)continue;const v=Math.max(0,z-x+y);if(v)o.water[d]=v;else delete o.water[d]}return o}
+function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);S=UD&&UD.u===U&&UD.s!==JSON.stringify(S)?voltaS(normal(JSON.parse(UD.s)),normal(a),S):a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none'}
 
 /* ---- aparelho que vem do app antigo, exemplo e recuperação ---- */
 const lsJ=k=>{try{const o=JSON.parse(lsG(k)||'null');if(o){delete o._v;delete o._ant}return o}catch(e){return null}},copia=o=>JSON.parse(JSON.stringify(o));
@@ -3062,7 +3072,7 @@ function poeSerie(D,e,k,v,R){const n=exName(e),P=exParse(e),L=(S.tlog[D]||[]).sl
  if(L.length)S.tlog[D]=L;else delete S.tlog[D];poeRps(n,D,t);poeLh(n,D,k>0?cg(g):0);
  if(D<trD()){poePsd(D,n,{v:undefined,o:undefined});if(k>0&&cg(g)&&!Object.keys(S.tlog).some(x=>x>D&&tlDe(x,n)))S.load[n]=g}}
 function markSet(d,i,k,R){const D=trDe(d),e=D&&treinoDe(D)[i];if(!e)return;const n=exName(e),was=feitas(D,n),T=trD(),fe=fechou(D),pb=bestLoad(n,D).v,u=JSON.stringify(S);poeSerie(D,e,k,undefined,R);
- if(!S.done[D]&&completo(D))S.done[D]=1;const fim=!fe&&fechou(D);if(fim){U=u;UX=null;trFica(D)}save();render();
+ if(!S.done[D]&&completo(D))S.done[D]=1;const fim=!fe&&fechou(D);if(fim){U=u;UX=UD=null;trFica(D)}save();render();
  if(fim){if(D===T)stopTimer();toast(`Treino de ${D===today?'hoje':DAYN[wdD(D)].toLowerCase()} concluído! Bom trabalho.`,true);return}
  const x=(S.lh[n]||{})[D]||0;if(!was&&pb>0&&x>0&&(ajuda(n)?x<pb:x>pb))recorde(n,x,pb);if(D===T&&k>was){startTimer('rest',S.rest);verEx(i)}}
 // acabou de segurar: a série é do exercício que estava na tela; se ele saiu do treino, não marca nada
@@ -6446,7 +6456,7 @@ function impCommit(F0,P,pre,bg){const F=F0.filter(x=>x.res&&!x.res.same),nb=Obje
   if(D.length){const U1=fatDeve();D.forEach(b=>abate(b,U0,U1,0))}
   F.forEach(st=>{if(st.ac&&(st.aid||st.kind!=='Open Finance'))S.imap[st.aid||'arq|'+hsh(st.ac)]=st.ac;if(st.sig&&st.kind!=='Open Finance'&&!S.imh.some(x=>x.s===st.sig))S.imh.push({s:st.sig,d:today,n:st.lab})});S.imh=S.imh.slice(-80)};
  const msg=(pre?pre+': ':'')+[P.out.length?`${P.out.length} ${P.out.length===1?'lançamento novo':'lançamentos novos'}`:'',P.mt.length?`${P.mt.length} ${P.mt.length===1?'já anotado marcado':'já anotados marcados'} como pago/recebido`:'',JT.length?`${JT.length} ${JT.length===1?'juntado ao que você anotou':'juntados aos que você anotou'}`:'',P.newA.length?`${P.newA.length} ${P.newA.length===1?'conta criada':'contas criadas'}`:'',nb?`${nb} ${nb===1?'saldo atualizado':'saldos atualizados'}`:''].filter(Boolean).join('; ');
- if(bg){U=JSON.stringify(S);UX=null;fn();save();softRender();toast(msg,true)}else act(fn,msg);return true}
+ if(bg){U=JSON.stringify(S);UX=UD=null;EMA++;try{fn()}finally{EMA--}save();softRender();toast(msg,true)}else act(fn,msg);return true}
 // o que o app não leu: nunca some calado
 const impNao=st=>{const N=st.nl||[],Z=st.sl||[],q=N.length,li=(t,m)=>`<li><span>${esc(String(t).slice(0,160))}</span>${m?`<span class="s">${esc(m)}</span>`:''}</li>`,mais=(L,k)=>L.length>k?`<p class="mut">E mais ${num(L.length-k,0)}.</p>`:'';
  return(q?`<details class="inl"><summary class="dn">${num(q,0)} ${q===1?'linha não lida':'linhas não lidas'}: ver</summary><p class="mut">${q===1?'Ficou':'Ficaram'} de fora. Se for um gasto ou uma entrada, anote à mão.</p><ul>${N.slice(0,50).map(x=>li(x[0],x[1])).join('')}</ul>${mais(N,50)}</details>`:'')
@@ -6961,7 +6971,7 @@ function plTroca(k){const d0=S.pln[today]&&copia(S.pln[today]),ant=new Set(plano
 function plNao(k,dor){const x=plAcha(k);if(!x)return;V.plm=V.plq=null;let m=k==='conta'?'Fora do plano de hoje. A conta continua no resumo do dia.':'Fora do plano de hoje. Amanhã volta.';
  const f=()=>{plTira('p',k);plPoe('n',k);if(dor){S.pln[today].d=1;return}if(['conta','tarefa'].includes(x.tp)||plRec(x)<3)return;
   if(x.tp==='treino'||x.tp==='habito'&&habT(x.h).length){V.plq=k;UX=()=>{V.plq=null}}else{(S.plc.c=S.plc.c||{})[k]=addDays(today,30);m=`Não vou sugerir até ${dm(addDays(today,30))}.`}};
- U=JSON.stringify(S);UX=null;f();save();render();toast(dor?DORTX:m,true)}
+ U=JSON.stringify(S);UX=UD=null;f();save();render();toast(dor?DORTX:m,true)}
 const DORTX='Descanse. Dor forte, ou que não passa em uma semana: procure um profissional.',ALERTA='Dor ou aperto no peito, desmaio ou falta de ar forte: ligue 192.';
 function plVolta(k){act(()=>{plTira('n',k);if(k==='treino'&&S.pln[today])delete S.pln[today].d;if(S.pln[today]&&!Object.keys(S.pln[today]).length)delete S.pln[today]},'De volta para hoje')}
 function plCalar(k){V.plq=null;act(()=>{(S.plc.c=S.plc.c||{})[k]=addDays(today,30)},`Não vou sugerir até ${dm(addDays(today,30))}.`)}
@@ -7566,9 +7576,9 @@ function aiRun(k,A0,m,ax){m.nr=[];const A1=(Array.isArray(A0)?A0:[]).filter(ehO)
 // confirmar a proposta da IA (um "Desfazer" volta tudo)
 function aiConfirm(k,id){const m=chLoad()[k].find(x=>x.id===id);if(!m||!m.pa)return;const dt=aiPd(m),P=m.pa.map(a=>aiFixa(a,dt));delete m.pa;delete m.pd;m.ok=1;m.nr=[];const n=(m.d||[]).length;aiApply(k,P,m,1);const fez=(m.d||[]).length>n;if(!m.nr.length)delete m.nr;chSave();render();toast(fez?'Alteração feita.':m.nr?'Nada mudou no app: '+aiMot(m):'Nada mudou: já estava assim.',!!(fez&&AIU&&AIU.id===m.id))}
 function aiDiscard(k,id){const m=chLoad()[k].find(x=>x.id===id);if(!m||!m.pa)return;delete m.pa;delete m.pd;m.dis=1;chSave();render()}
-function aiApply(k,A,m,keep){const out=[],bad=[];if(!A.length)return;const pu=U,px=UX;U=JSON.stringify(S);UX=null;AIPJ=null;
- A.forEach(a=>{const x=aiFaz(k,a);if(x.r)out.push(x.r);else if(x.e)bad.push(x.e);else m.ja=1});
- if(out.length){save();{const a=keep&&m.d||[];if(!a.length)delete m.dz;else if(m.x&&!m.dz)m.dz=a.map((_,i)=>i);AIU={id:m.id,U,i:a.length,n:out.length};m.d=a.concat(out);m.x=0}if(AIPJ!=null&&k==='proj'&&V.pj==null)m.pj=AIPJ;}else{U=pu;UX=px}
+function aiApply(k,A,m,keep){const out=[],bad=[];if(!A.length)return;const pu=U,px=UX,pd=UD;U=JSON.stringify(S);UX=UD=null;AIPJ=null;EMA++;
+ try{A.forEach(a=>{const x=aiFaz(k,a);if(x.r)out.push(x.r);else if(x.e)bad.push(x.e);else m.ja=1})}finally{EMA--}
+ if(out.length){save();{const a=keep&&m.d||[];if(!a.length)delete m.dz;else if(m.x&&!m.dz)m.dz=a.map((_,i)=>i);AIU={id:m.id,U,i:a.length,n:out.length};m.d=a.concat(out);m.x=0}if(AIPJ!=null&&k==='proj'&&V.pj==null)m.pj=AIPJ;}else{U=pu;UX=px;UD=pd}
  m.nr=(m.nr||[]).concat(bad).slice(0,8)}
 // chamado pelo undo(): marca na resposta da IA as linhas desfeitas (m.dz; m.x: todas)
 function aiUndone(){if(!AIU||AIU.U!==U)return;chLoad();for(const k in CH){const m=CH[k].find(x=>x.id===AIU.id);if(m){m.dz=(m.dz||[]).concat(Array.from({length:AIU.n},(_,i)=>AIU.i+i));m.x=aiFez(m).length?0:1;chSave()}}AIU=null}
@@ -7821,7 +7831,7 @@ async function ofSync(manual){const c=ofCred();if(!c||OFB)return;if(navigator.on
   ofInv(INV,DG,ja,fora,B0);ofMoeda(DG,fora);ofHist(F,INV);
   OFN={n:P.out.length,a:F.length,t:Date.now()};let m=G0.m;const mig=jaTinha&&G0.D.some(x=>x.h===undefined);if((mig||fora.length)&&Math.abs(total()-T0)>=.01){const x=ofPorque(T0,mig?B0:null,fora);m=m?{a:m.a,b:x.b,L:m.L.concat(x.L).slice(-12),mg:m.mg}:x;if(mig)m.mg=1}
   DG.forEach(d=>{if(d.er||d.te||d.sm===2||d.nt)return;const q=d.sm?d.lu||(d.sm===1?today:''):today;if(q){d.ok=q<today?q:today;d.h=4}});ofDgS({D:DG,m,ja:ja.slice(-40),kb:S.ev.flatMap(e=>!e.i&&e.kb||[]).slice(-400)});
-  const mudou=JSON.stringify(S)!==antes;if(mudou){if(!did&&Math.abs(total()-T0)>=.01){U=antes;UX=null;toast('Open Finance: contas atualizadas.',true)}save()}
+  const mudou=JSON.stringify(S)!==antes;if(mudou){if(!did&&Math.abs(total()-T0)>=.01){U=antes;UX=null;toast('Open Finance: contas atualizadas.',true)}/* o acerto que veio depois do impCommit faz parte da mesma busca */if(U===antes||did)UD=null;save()}
   if(!did&&manual&&!(mudou&&Math.abs(total()-T0)>=.01)){const f=DG.filter(d=>d.er||d.te||d.sm===2);toast(f.length?`Open Finance: ${f.map(d=>d.n||'uma conexão').join(', ')} não atualizou. O resto está em dia.`:`Open Finance: tudo em dia (${F.length} ${F.length===1?'conta':'contas'}${INV.some(I=>I.a.length)?', com investimentos':''}).`)}
   varAuto(new Set(P.out));if(manual)render();else softRender()}
  catch(e){if(!eu())return;OFB=0;OFE=e&&e.none?'Falta o id das conexões. Cole abaixo o id de cada banco (painel da Pluggy › sua aplicação › Demo › Connected Items).':e&&e.bad?'Nenhum dos ids foi achado nessa aplicação da Pluggy. Copie de novo em Demo › Connected Items (clique no item e copie o id).':e&&e.auth?OFAU:e&&e.st==='vazio'?'O banco não mandou nenhuma conta agora. Seus saldos ficaram como estavam; tente mais tarde.':e&&e.st===403?'A Pluggy recusou o acesso. Confira se a aplicação de desenvolvimento ainda está ativa no painel.':e&&e.st===429?'Muitas atualizações seguidas. Tente de novo em alguns minutos.':e&&e.st?`A Pluggy respondeu com erro ${e.st}${e.m?': '+String(e.m).slice(0,100):''}.`:window.claude?'Aqui dentro do claude.ai a internet do app é bloqueada. Use o Life+ publicado.':'Não consegui falar com a Pluggy. Confira a internet e tente de novo.';V.oep=e&&e.auth?5:e&&(e.none||e.bad)?4:0;
@@ -8039,7 +8049,7 @@ function varResp(sim,k,i){const x=varPar().find(p=>p.k===k&&p.e.k===i);if(!x){pg
 const skDe=e=>{const k=e.sk&&!e.r?e.sk.slice(0,-8):'',b=k&&S.ev.find(b=>b.r&&pk(b)===k);return b?{b,d:noMes(b,e.sk.slice(-7))}:null};
 function varSolta(i){const e=S.ev[i],x=e&&skDe(e);if(!x){pgSumiu();return}const{b,d}=x;act(()=>{if(S.paid[e.sk]==='s'&&!S.ev.some(y=>y!==e&&y.sk===e.sk))delete S.paid[e.sk];delete e.sk;if(e.v>0)pgnK(e,{d,v:b.v}).forEach(k=>S.pgn[k]=d);else if(e.k){e.ig=1;e.nj=(e.nj||[]).concat(hsh(ofZ(b))).slice(-24)}},`Certo. ${varDiz(x)} volta com o valor de sempre.`)}
 // N: o que acabou de entrar. Quem desfaz volta a ver a pergunta
-function varAuto(N){const L=varPar().filter(p=>p.ja&&N.has(p.e));if(!L.length)return;U=JSON.stringify(S);UX=null;L.forEach(varLiga);save();toast(L.length===1?`${varDiz(L[0])} paga: “${L[0].e.t}”, ${brl(-L[0].e.v)}.`:`Contas pagas, pelo nome no banco: ${lst(L.map(varDiz))}.`,true)}
+function varAuto(N){const L=varPar().filter(p=>p.ja&&N.has(p.e));if(!L.length)return;U=JSON.stringify(S);UX=UD=null;L.forEach(varLiga);save();toast(L.length===1?`${varDiz(L[0])} paga: “${L[0].e.t}”, ${brl(-L[0].e.v)}.`:`Contas pagas, pelo nome no banco: ${lst(L.map(varDiz))}.`,true)}
 function varCard(){const P=varPar(),L=P.slice(0,3);if(!L.length)return'';return`<div role="group" aria-label="É uma conta do mês?">${L.map((x,i)=>{const{b,d,k,e}=x,a=`'${k}','${e.k}'`,q=`${esc(e.t)}, ${brl(-e.v)} em ${dm(e.d)}, é a conta “${esc(b.t)}” de ${pgMes(d.slice(0,7))}?`;return`<div style="${i?'border-top:1px solid var(--line);':''}padding:${i?'10px':'0'} 0 10px"><b style="overflow-wrap:anywhere">${q}</b><p class="mut" style="margin:4px 0 8px;font-size:14px">Veio do banco. No app, são ${brl(-b.v)} para ${dm(d)}. Até você responder, ${isPaid(b,d)?'contam as duas':'ela continua a pagar'}.</p><div class="row" style="gap:8px"><button class="p" style="flex:1 1 auto" aria-label="É: ${esc(b.t)}" onclick="varResp(1,${a})">${ic('check','s')}É</button><button style="flex:1 1 auto" aria-label="Não é: ${esc(b.t)}" onclick="varResp(0,${a})">Não é</button></div></div>`}).join('')}${P.length>3?`<p class="mut" style="margin:0">E mais ${P.length-3}, depois destas.</p>`:''}</div>`}
 // só parte ou atualizando agora não é alarme: aparece em cinza em "Conferir com o banco"
 const ofMeio=g=>g.sm>1||(g.ft||[]).length>0,ofVelho=g=>{const d=g.lu||g.ok;return g.er||g.te||g.ve||g.sm===2||(d&&d<addDays(today,-3))};
@@ -8793,7 +8803,7 @@ if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={
 if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
- try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
+ try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
 else{try{const g=sessionStorage.getItem('life-wgo');if(g){sessionStorage.removeItem('life-wgo');const o=JSON.parse(g);if(o&&o.pg){V.su=0;go(o)}}}catch(e){}}
 if(RUIM)setTimeout(()=>toast('Não consegui ler os dados salvos. Eles foram guardados à parte, em Cópia de segurança.'),300);
 // fora do claude.ai os dados ficam no aparelho: pede ao navegador para não apagá-los sozinho
