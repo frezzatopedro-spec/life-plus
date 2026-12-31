@@ -30,10 +30,12 @@ const SAIU=[
  ['Alimentação',['vazia','normal','cheia'],/^go\(\{edit:true\}\).* Ajustar meta$/,'virou linha em Mais (o mesmo comando, com a meta ao lado)'],
  ['Overview',['vazia'],/^V\.per=/,'sem conta não há gráfico para trocar de período'],
  ['Dia de treino',['normal','cheia'],/ Passar para outro dia$/,'virou linha em Mais, com o mesmo nome'],
+ ['Overview',['vazia','normal','cheia'],/^V\.ofo=1.* Open Finance$/,'agora abre o guia (ofAbre)'],
+ ['Menu',['vazia','normal','cheia'],/^go\(\{pg:'fin',tab:0,ofo:1\}\)/,'agora abre o guia (ofAbre)'],
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
-const VIROU=[['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
+const VIROU=[['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
 // avisos que continuam à vista (se apareciam antes)
 const AVISOS=['A meta acima é um exemplo','Valores médios aproximados','já venceu','já venceram','contas atrasadas','conta atrasada','Seu total mudou','Nunca digite senha','não substitui','Nenhum pagamento é feito','Arquivado: não entra'];
 function monta(c){localStorage.setItem('life-gmk','AIza'+'x'.repeat(35));localStorage.setItem('life-ipv','nutri,treino,fin,proj');S.setup=true;if(c==='vazia')return render();S.demo=false;
