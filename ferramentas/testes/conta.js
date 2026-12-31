@@ -61,6 +61,18 @@ function conta(nav,url,{docs={},tx=true}={}){
     a.pronto=async(f=()=>CL.st==='ok'&&!CL.tmr,ms=4000)=>{for(let i=0;i<ms/25;i++){if(await a.page.evaluate(f).catch(()=>false))return true;await espera(25)}return false};
     // o app recarrega já com o Firebase de mentira
     await a.page.reload({waitUntil:'load'});if(entrar){await a.entra(entrar===true?undefined:entrar);if(a.on)await a.pronto(()=>['ok','conn'].includes(CL.st))}return a};
+  // fecha o app em cada gravação de f e abre de novo dali: o aparelho é fotografado a cada mudança no localStorage, e confere(página, foto) olha cada reabertura.
+  // u: conta de cada sessão; on: com internet ao reabrir; antes(b): roda no aparelho com a foto, antes de abrir. Responde os pontos em que algo deu errado
+  C.cortes=async(a,f,{on=true,confere,antes,espera:ms=1500}={})=>{
+    await a.x(()=>{window.FT=[];const P=Storage.prototype,s=P.setItem,r=P.removeItem,z=w=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}FT.push([w,JSON.stringify(o),falsoE.u])};z('=');
+      P.setItem=function(k,v){const m=this.getItem(k)!==String(v);s.call(this,k,v);if(m&&this===localStorage)z('+'+k)};P.removeItem=function(k){const h=this.getItem(k)!==null;r.call(this,k);if(h&&this===localStorage)z('-'+k)}});
+    await a.x(f);await espera(ms);const F=await a.x(()=>FT),docs=JSON.stringify([C.docs,C.outras]),ruins=[],b=await C.aparelho({dados:'novo'},{entrar:false});C.docs0=docs;
+    await b.ctx.addInitScript(()=>{const d=sessionStorage.getItem('foto');if(d){sessionStorage.removeItem('foto');localStorage.clear();const o=JSON.parse(d);for(const k in o)localStorage.setItem(k,o[k])}});
+    for(let i=0;i<F.length;i++){const[d,o]=JSON.parse(docs);C.docs=d;for(const k in C.outras)delete C.outras[k];Object.assign(C.outras,o);b.on=on;b.u=F[i][2];b.cache=b.u?JSON.parse(JSON.stringify(C.de(b.u.uid))):{};b.ouve=null;b.fila=[];
+      await b.x(x=>sessionStorage.setItem('foto',x),F[i][1]);if(antes)await antes(b,F[i]);await b.page.reload({waitUntil:'load'});
+      await b.x(async()=>{for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,25));if(!localStorage.getItem('life-sai')&&(!accFlag()||CL.ready&&!CL.tmr||i>30))break}});await espera(60);
+      const e=await confere(b,JSON.parse(F[i][1]),F[i][2]);if(e)ruins.push(i+' '+F[i][0]+': '+e)}
+    await b.fecha();C.ap.splice(C.ap.indexOf(b),1);return{n:F.length,ruins,ops:F.map(x=>x[0])}};
   // o que a conta tem, visto por um aparelho novo: não depende do formato gravado
   C.ve=async(f,e)=>{const a=await C.aparelho({dados:'novo'},{entrar:e||true}),r=await a.x(f);C.ap.splice(C.ap.indexOf(a),1);await a.fecha();return r};
   return C}

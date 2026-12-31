@@ -2485,19 +2485,39 @@ const recBtn=()=>{const{L,D}=achei(),dn=recDono();return(L.length?`<button class
    vai para as mesmas chaves com '@uid' no fim e volta quando ele voltar. 'life-ep' muda a cada saída ou troca: aba com a marca antiga esquece tudo e não grava. */
 const DONO=['life','life-base','life-antes-conta','life-antes-correcao','life-antes-velha','life-velho','life-nova','life-rec-dono','life-rec','life-rec-j','life-rec-val','life-chat','life-gmk','life-gmm','life-dsk','life-pgc','life-pgd','life-pgs','life-pgh','life-pgx','life-tmr','life-hnf','life-bk','life-ilegivel','life-su','life-tut','life-gmt','life-lig'];
 // anotações e chaves deste aparelho usado sem conta. Quem entra diz se são dela; se forem de outra pessoa ('life-sep'), ficam em '@local' e voltam quando ela sair
-const SEP=()=>lsG('life-sep')==='1',temLocal=()=>!FBU&&!(CL.b&&CL.b.uid)&&(!vazio(normal(copia(semExemplo(S))))||lsG('life-gmk')!==null||lsG('life-pgc')!==null);
-function localVai(){const K=DONO.map(k=>[k,lsG(k)]).filter(x=>x[1]!==null),desfaz=()=>{K.forEach(([k])=>lsS(k+'@local',null));K.forEach(([k,v])=>lsS(k,v));return false};if(DONO.some(k=>lsG(k+'@local')!==null))return false;
- for(const[k,v]of K){lsS(k,null);if(!lsS(k+'@local',v))return desfaz()}return true}
-function localVolta(){let n=0;DONO.forEach(k=>{const v=lsG(k+'@local');if(v===null)return;lsS(k+'@local',null);lsS(k,v);n=1});return n}
+const SEP=()=>lsG('life-sep')==='1',semDono=()=>!(CL.b&&CL.b.uid),temLocal=()=>!FBU&&semDono()&&(!vazio(normal(copia(semExemplo(S))))||lsG('life-gmk')!==null||lsG('life-pgc')!==null);
+// leva uma chave de um lugar para outro sem nunca deixá-la em lugar nenhum: grava a nova e só então apaga a antiga. Só apaga antes se as duas não couberem juntas. false: não coube, e ficou onde estava
+const mv=(k,o,d)=>{const v0=lsG(k+o),w=lsG(k+d);if(v0===null)return true;
+ // os dois lugares ocupados: a mudança parou no meio, e uma versão antiga do app, aberta em outra aba, pode ter escrito depois. Vale o que estava guardado; em 'life', com o que o outro tiver a mais
+ const v=w===null||w===v0?v0:k==='life'?d?emenda(w,v0):emenda(v0,w):/^@(local|outro)$/.test(d)?w:v0;
+ if(v!==w&&!lsS(k+d,v)){lsS(k+o,null);if(!lsS(k+d,v)){lsS(k+o,v0);if(w!==null)lsS(k+d,w);return false}}lsS(k+o,null);return true};
+// dois textos de 'life': se um veio do outro, vale o mais novo; se não, v com o que só w tem (o exemplo não conta)
+function emenda(v,w){try{const a=desfia(v),b=desfia(w);if(a.j===b.j||a.v.includes(b.v[0]))return v;if(b.v.includes(a.v[0]))return w;const x=JSON.parse(a.j),y=JSON.parse(b.j);if(!ehO(y))return v;if(!ehO(x))return w;const X=normal(semExemplo(x)),Y=normal(semExemplo(y));return vazio(Y)?v:vazio(X)?w:JSON.stringify(completa(...(x.demo?[Y,X]:[X,Y])))}catch(e){return v}}
+// 'life' é a última a sair e a primeira a voltar: sem ela, o app abre como novo. 'life-sepv': a mudança começou; se o app fechar, retoma() termina (versão antiga do app não a conhece, mas vê 'life-sep'='1' e as chaves '@local', e não deixa entrar)
+const SAEM=DONO.slice().reverse(),sepFim=()=>{lsS('life-sep',null);lsS('life-sepv',null)};
+function localVai(){if(lsG('life-sepv')===null&&(DONO.some(k=>lsG(k+'@local')!==null)||!lsS('life-sepv','1')))return false;
+ if(SAEM.every(k=>mv(k,'','@local')))return true;DONO.forEach(k=>mv(k,'@local',''));lsS('life-sepv',null);return false}
+function localVolta(){let n=0;DONO.forEach(k=>{if(lsG(k+'@local')!==null&&mv(k,'@local',''))n=1});return n}
 // anotações guardadas de quem usava sem conta: abrir sem entrar em nenhuma. O que está aberto agora sai do lugar antes, e nunca se junta: se é de uma conta, vai para '@uid'; se não é de ninguém, troca de lugar com elas
 const temLoc=()=>['life','life-gmk','life-pgc'].some(k=>lsG(k+'@local')!==null);
 // ninguém conectado: nem agora, nem abrindo (accFlag continua ligado quando a sessão vence com o app aberto)
 const semConta=()=>!FBU&&(!accFlag()||!!FB&&CL.st==='local'&&!FB.auth.currentUser);
-async function localUsa(){if(!temLoc()||!semConta())return;let r=0,ct=false;await trava(()=>mexeDono(()=>{if(!temLoc()||!semConta())return;const de=CL.b&&CL.b.uid||'',v0=lsG('life'),b0=lsG('life-base'),L=DONO.map(k=>[k,lsG(k+'@local')]).filter(x=>x[1]!==null);
-  ct=!!de&&de!=='?';if(ct){if(!aparta(de)){r=-1;return}lsS('life',null);lsS('life-base',null)}
-  const A=DONO.map(k=>[k,lsG(k)]).filter(x=>x[1]!==null),z=ct?'@'+de:S.demo&&vazio(semExemplo(S))&&!lsG('life-gmk')&&!lsG('life-pgc')?'':'@local',poe=(X,s)=>X.every(([k,v])=>lsS(k+s,v)),tira=(X,s)=>X.forEach(([k])=>lsS(k+s,null));
-  tira(L,'@local');tira(A,'');if(poe(L,'')&&(!z||poe(A,z)))r=1;else{tira(L,'');if(z)tira(A,z);poe(A,'');if(ct){lsS('life@'+de,null);lsS('life-base@'+de,null);lsS('life',v0);lsS('life-base',b0)}poe(L,'@local');r=-1}accFlag(0);novaEp();rele()}));
+async function localUsa(){if(!temLoc()||!semConta())return;let r=0,ct=false;await trava(()=>mexeDono(()=>{if(!temLoc()||!semConta())return;const de=CL.b&&CL.b.uid||'';
+  ct=!!de&&de!=='?';if(ct&&!aparta(de)){r=-1;return}const z=ct?'@'+de:S.demo&&vazio(semExemplo(S))&&!lsG('life-gmk')&&!lsG('life-pgc')?'':'@local';
+  if(saindo())lsS('life-sai',null);if(lsS('life-usa','1'+z))r=usaVai();else{r=-1;if(ct)separaVolta(de)}}));
  go({pg:'home',sub:r===1?null:'dados'});toast(r===1?'Abri as anotações de quem usava sem conta.'+(ct?' Os dados da conta voltam quando ela entrar.':temLoc()?' As que estavam abertas ficaram guardadas no lugar.':''):r?'Não há espaço neste aparelho para separar os dados. Nada mudou.':'Outra aba mudou os dados. Tente de novo.')}
+// 'life-usa' = etapa + para onde vai o que estava aberto. 1: o que está aberto sai; 2: as '@local' entram; 3: o que saiu fica em '@local'; 8 e 9: não coube, volta tudo. Cada etapa pode ser repetida: se o app fechar, retoma() continua dela
+function usaVai(){let m=lsG('life-usa')||'',n=+m[0],r=1;const z=m.slice(1),tr=z==='@local',t=tr?'@outro':z,ct=!tr&&!!z,vai=x=>{n=x;lsS('life-usa',x?x+z:null)};
+ // uma versão antiga do app ligou uma conta aqui no meio da troca: os dados abertos são dela, e o que era de quem usava sem conta fica junto, guardado
+ if(!semDono()&&CL.b.uid!=='?'&&CL.b.uid!==z.slice(1)){DONO.forEach(k=>mv(k,'@outro','@local'));vai(0);return-1}
+ while(n){if(n===1){if(ct&&lsG('life')!==null)if(semDono())mv('life','','@local');else if(!aparta(z.slice(1))){r=-1;vai(9);continue}
+   if(!t){if(!vazio(semExemplo(S)))mv('life','','@local');DONO.forEach(k=>lsS(k,null));vai(2)}
+   else if(SAEM.every(k=>ct&&/^life(-base)?$/.test(k)||mv(k,'',t))){if(ct){lsS('life',null);lsS('life-base',null)}vai(2)}else{r=-1;vai(9)}}
+  else if(n===2){if(DONO.filter(k=>!mv(k,'@local','')).length&&tr){r=-1;vai(8)}else vai(tr?3:0)}
+  else if(n===3){if(DONO.every(k=>mv(k,t,'@local')))vai(0);else{r=-1;DONO.forEach(k=>mv(k,'@local',t));vai(8)}}
+  else if(n===8){SAEM.forEach(k=>mv(k,'','@local'));vai(9)}
+  else if(n===9){if(ct)separaVolta(z.slice(1));DONO.forEach(k=>mv(k,t,''));vai(0)}else vai(0)}
+ if(r>0)accFlag(0);novaEp();rele();return r}
 const deOutro=()=>{try{return Object.keys(localStorage).some(k=>/^life.*@/.test(k))}catch(e){return false}};
 // guarda de quem é a sessão agora; depois de uma espera (rede, arquivo, microfone), falso = outra pessoa assumiu o aparelho: jogue o resultado fora.
 // Toda função que espera e depois mexe em S, V ou no que está guardado precisa disto
@@ -2511,7 +2531,7 @@ function rele(){accStop();const w=abreLife();let o=null;try{o=JSON.parse(w)}catc
 const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marcaT(raw)];/* gravado pelo app antigo: o próprio texto dá o id */CL.hv.clear();CL.av=[];CL.avp=false;CL.ka=null;CL.tv=lsG('life-velho')!==null||lsG('life-nova')!==null;CL.raw=raw;CL.lt=ha?d.j:null;CL.va=d.v.join(' ');if(d.v[0])conhece(d.v[0],d.j)};
 function velha(){const e=lsG('life-ep');if(e===CL.ep)return false;if(!e){lsS('life-ep',CL.ep);return false}
  // outra aba está trocando de pessoa: espera acabar (se ela fechou no meio, a trava já está livre)
- if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(!x||x[0]!=='!')return;if(saindo()){CL.ep=x;rele();const m=saiFim();limpaFB(1);go({pg:'home',sub:null});if(m)toast(m)}else lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
+ if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(!x||x[0]!=='!')return;if(parou()){CL.ep=x;rele();const m=retoma();if(lsG('life-sai'))limpaFB(1);go({pg:'home',sub:null});if(m)toast(m)}else lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
  CL.ep=e;FBU=null;rele();if(!accFlag())limpaFB();
  setTimeout(()=>{$('toast').style.display='none';go({pg:'home'});const u=FB&&FB.auth.currentUser;if(accFlag()&&u&&!FBU)accState(u)},0);return true}
 const novaEp=()=>{CL.ep=novoId();lsS('life-ep',CL.ep)},dorme=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2522,27 +2542,45 @@ async function trava(f){const L=navigator.locks;if(L&&L.request){const c=new Abo
 // mexe nas chaves de quem é o aparelho. 'life-ep' com '!' avisa as outras abas para não gravarem nada até acabar; o que elas já estavam gravando chega antes da mudança
 // aba com versão antiga do app não conhece 'life-ep': o sw.js recarrega as outras abas e widgets antes de trocar de pessoa. Responde quantas ele não conseguiu
 const outrasAbas=()=>new Promise(ok=>{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c)return ok(0);const m=new MessageChannel(),t=setTimeout(()=>ok(1),3000);m.port1.onmessage=e=>{clearTimeout(t);ok(+e.data||0)};try{c.postMessage('outras-abas',[m.port2])}catch(e){clearTimeout(t);ok(0)}});
-async function mexeDono(f){CL.ep='!'+novoId();lsS('life-ep',CL.ep);CL.ab=await outrasAbas();await dorme(80);traz();try{return f()}finally{if(CL.ep[0]==='!')novaEp();await dorme(40)}}
+async function mexeDono(f){const e0=CL.ep;CL.ep='!'+novoId();if(!lsS('life-ep',CL.ep))CL.ep=e0;/* memória cheia: segue sem o aviso */CL.ab=await outrasAbas();await dorme(80);traz();try{return f()}finally{if(CL.ep[0]==='!')novaEp();await dorme(40)}}
 // antes de ligar a conta uid. true: pode ligar; false: não coube guardar o que é de outra pessoa (aí não entra); null: outra aba mudou o dono ou a sessão no meio (velha() recomeça)
-const troca=(uid,vale)=>trava(async()=>{if(velha()||!vale())return null;const de=CL.b&&CL.b.uid||'';if(de===uid||!de&&!SEP()&&!DONO.some(k=>lsG(k+'@'+uid)!==null))return true;const r=await mexeDono(()=>vale()?trocaJa(uid):null);return r&&!vale()?null:r});
-// o que é de 'de' e ainda não foi para a conta vai para '@de' (volta quando essa pessoa entrar). false: não coube, e nada mudou
-function aparta(de){if(!pendente())return true;const v0=lsG('life'),b0=lsG('life-base');baseG();const b=lsG('life-base'),j=JSON.stringify(S),t='{"_v":"'+(j===CL.lt?CL.va:CL.px&&CL.px[1]===j?CL.px[0]:idDe(j))+'",'+j.slice(1);lsS('life',null);lsS('life-base',null);if(lsS('life@'+de,t)&&lsS('life-base@'+de,b))return true;lsS('life@'+de,null);lsS('life-base@'+de,null);lsS('life',v0);lsS('life-base',b0);return false}
+const troca=(uid,vale)=>trava(async()=>{if(velha()||!vale())return null;const de=CL.b&&CL.b.uid||'';if((de===uid||!de&&!SEP())&&!DONO.some(k=>lsG(k+'@'+uid)!==null))return true;const r=await mexeDono(()=>vale()?trocaJa(uid):null);return r&&!vale()?null:r});
+// o que é de 'de' e ainda não foi para a conta ganha uma cópia em '@de' (volta quando essa pessoa entrar); quem chama apaga 'life' depois. Só apaga antes se as duas não couberem juntas.
+// Uma cópia separada só recebe dados do próprio dono: o que está aberto tem de ser dele. false: não coube, e nada mudou
+const separaNao=de=>{lsS('life@'+de,null);lsS('life-base@'+de,null)},separaVolta=de=>{if(lsG('life')===null){mv('life-base','@'+de,'');mv('life','@'+de,'')}separaNao(de)};
+function aparta(de){if(CL.b&&CL.b.uid&&CL.b.uid!==de)return false;const w=lsG('life@'+de),meu=w!==null&&CL.va.split(' ').includes(desfia(w).v[0]);/* sobra de uma saída interrompida, de onde o que está aberto veio */
+ if(!pendente()){if(meu&&lsG('life')!==null)separaNao(de);return true}const v0=lsG('life'),b0=lsG('life-base');baseG();
+ const b=lsG('life-base'),j=JSON.stringify(S),t0='{"_v":"'+(j===CL.lt?CL.va:CL.px&&CL.px[1]===j?CL.px[0]:idDe(j))+'",'+j.slice(1),t=w===null||meu?t0:emenda(t0,w),poe=()=>lsS('life-base@'+de,b)&&lsS('life@'+de,t);
+ if(poe())return true;separaNao(de);lsS('life',null);lsS('life-base',null);if(poe())return true;separaNao(de);if(w!==null)lsS('life@'+de,w);lsS('life',v0);lsS('life-base',b0);return false}
 // 'life-sai': a pessoa tocou em Sair e a limpeza não acabou. 'a'+uid = apagar os dados, sem ter conferido a conta (o que ainda não subiu fica separado); 'b'+uid = já conferida; 'x'+uid = apagar sabendo o que perde,
-// 'f' = falta desligar a sessão do Firebase, 'c' = falta apagar a cópia que ele guarda. Se o app fechar no meio, a próxima abertura termina antes de mostrar qualquer coisa
-const saindo=()=>/^[abx]/.test(lsG('life-sai')||'');
+// 'v' = tudo apagado, falta trazer de volta as anotações de quem usava sem conta; 'f' = falta desligar a sessão do Firebase, 'c' = falta apagar a cópia que ele guarda. Se o app fechar no meio, a próxima abertura termina antes de mostrar qualquer coisa
+const saindo=()=>/^[abxv]/.test(lsG('life-sai')||''),parou=()=>saindo()||lsG('life-usa')!==null||lsG('life-sepv')!==null;
+// termina a troca que ficou pela metade; responde o aviso
+function retoma(){if(lsG('life-usa')!==null)usaVai();if(lsG('life-sepv')!==null){if(CL.b&&CL.b.uid)lsS('life-sepv',null);/* versão antiga já ligou uma conta aqui */else{if(localVai())sepFim();novaEp();rele()}}
+ if(!saindo())return'';const m=saiFim();return m===false?'Não deu para sair: há mudanças que não subiram e falta espaço.':m}
 // apaga daqui os dados de quem saiu; responde o aviso, ou false se não coube separar (aí a pessoa continua na conta)
-function saiFim(){const q=lsG('life-sai')||'',f=q[0]==='x',de=q.slice(1)||'?',falta=pendente();if(!f&&!aparta(de)){lsS('life-sai',null);novaEp();return false}
- let cp=0;if(q[0]==='a')DONO.filter(k=>/^life-(antes|rec)/.test(k)).forEach(k=>{const v=lsG(k);if(v===null)return;lsS(k,null);if(lsS(k+'@'+de,v)&&COPIAS.includes(k))cp=1});
- [...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));const vt=localVolta();accFlag(0);lsS('life-sai','f');FBU=null;REAB=false;novaEp();rele();
- return falta||cp?f?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':'Você saiu. O que ainda não tinha ido para a conta ficou guardado aqui e vai quando você entrar de novo.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.'}
-function trocaJa(uid){const de=CL.b&&CL.b.uid||'';
- const v0=lsG('life'),b0=lsG('life-base'),volta=()=>{lsS('life',v0);lsS('life-base',b0);return false};
- if(de&&de!=='?'){if(!aparta(de))return false}
- else if(!de&&SEP()){if(!localVai())return false;lsS('life-sep',null)}
- else{lsS('life',null);lsS('life-base',null);if(!guarda(S))return volta();if(temCopia())lsS('life-rec-dono','?')}
- lsS('life',null);lsS('life-base',null);
- if(de)DONO.forEach(k=>{if(de==='?'&&/^life-(antes|rec)/.test(k))return;const v=lsG(k);if(v===null)return;lsS(k,null);lsS(k+'@'+de,v)});
- const antA=antDe('life-antes-conta');DONO.forEach(k=>{const v=lsG(k+'@'+uid);if(v===null)return;lsS(k+'@'+uid,null);const a=k==='life-antes-conta'&&lsJ(k);let n=v;if(ehO(a))try{const w=JSON.parse(v),ant=[...(Array.isArray(w._ant)?w._ant:[]),...antA].slice(0,4);delete w._ant;const c=completa(normal(w),normal(a));if(ant.length)c._ant=ant;n=JSON.stringify(c)}catch(e){}lsS(k,n)});
+function saiFim(){const q=lsG('life-sai')||'';let g=+q[1]||0;
+ if(q[0]!=='v'){const f=q[0]==='x',de=q.slice(1)||'?',A=DONO.filter(k=>/^life-(antes|rec)/.test(k)),falta=pendente();
+  // o que está aberto é de outra pessoa: nada a apagar, só falta encerrar a sessão
+  if(CL.b&&CL.b.uid&&CL.b.uid!==de){lsS('life-sai','f');return''}
+  if(!f&&(q[0]==='a'&&!A.every(k=>mv(k,'','@'+de))||!aparta(de))){A.forEach(k=>mv(k,'@'+de,''));lsS('life-sai',null);novaEp();return false}
+  g=falta||q[0]==='a'&&COPIAS.some(k=>lsG(k+'@'+de)!==null)?f?2:1:0;
+  [...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));accFlag(0);lsS('life-sai','v'+g)}
+ const vt=q[0]==='v'&&!semDono()/* versão antiga já ligou uma conta aqui */?0:localVolta();lsS('life-sai','f');FBU=null;REAB=false;novaEp();rele();
+ return g?g>1?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':'Você saiu. O que ainda não tinha ido para a conta ficou guardado aqui e vai quando você entrar de novo.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.'}
+// troca de pessoa: primeiro guarda o que é de quem estava, depois apaga ('life' antes da base: sem 'life' o app abre como novo, sem dono), e só então traz o que é de uid. Fechou no meio: a entrada de uid recomeça daqui
+function trocaJa(uid){const de=CL.b&&CL.b.uid||'',Z='@'+uid,meu=k=>/^life(-base)?$/.test(k);if(saindo())lsS('life-sai',null);
+ if(de===uid)separaNao(uid);/* sobra: 'life' é da mesma pessoa e mais nova */
+ else{const nao=()=>{if(de!=='?')separaVolta(de);return false};
+  if(de&&de!=='?'){if(!aparta(de))return false}
+  else if(!de&&SEP()){if(!localVai())return false;sepFim()}
+  else{const v0=lsG('life'),b0=lsG('life-base');if(!guarda(S)){lsS('life',null);lsS('life-base',null);if(!guarda(S)){lsS('life',v0);lsS('life-base',b0);return false}}if(temCopia())lsS('life-rec-dono','?')}
+  if(de){const K=SAEM.filter(k=>!meu(k)&&!(de==='?'&&/^life-(antes|rec)/.test(k)));if(!K.every(k=>mv(k,'','@'+de))){K.forEach(k=>mv(k,'@'+de,''));return nao()}}
+  lsS('life',null);lsS('life-base',null);
+  // a base e 'life' voltam juntas; as cópias só saem do lugar depois das duas gravadas
+  const b=lsG('life-base'+Z),v=lsG('life'+Z);if(v!==null){if((b===null||lsS('life-base',b))&&lsS('life',v))separaNao(uid);else{mv('life-base',Z,'');mv('life',Z,'')}}}
+ const antA=antDe('life-antes-conta');DONO.forEach(k=>{const v=lsG(k+Z);if(v===null)return;if(meu(k)){lsS(k+Z,null);return}const a=k==='life-antes-conta'&&lsJ(k);if(!ehO(a)){if(de===uid&&lsG(k)!==null)lsS(k+Z,null);else mv(k,Z,'');return}
+  let n=v;try{const w=JSON.parse(v),ant=[...(Array.isArray(w._ant)?w._ant:[]),...antA].slice(0,4);delete w._ant;const c=completa(normal(w),normal(a));if(ant.length)c._ant=ant;n=JSON.stringify(c)}catch(e){}if(lsS(k,n))lsS(k+Z,null)});
  novaEp();rele();V.pj=V.ee=null;return true}
 
 /* ================= gráficos ================= */
@@ -8885,7 +8923,7 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);{const m=saindo()&&saiFim();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
+if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);{const m=retoma();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
  try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
