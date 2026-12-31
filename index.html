@@ -2486,7 +2486,7 @@ function rele(){accStop();const w=abreLife();let o=null;try{o=JSON.parse(w)}catc
 const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marcaT(raw)];/* gravado pelo app antigo: o próprio texto dá o id */CL.hv.clear();CL.av=[];CL.avp=false;CL.ka=null;CL.tv=lsG('life-velho')!==null||lsG('life-nova')!==null;CL.raw=raw;CL.lt=ha?d.j:null;CL.va=d.v.join(' ');if(d.v[0])conhece(d.v[0],d.j)};
 function velha(){const e=lsG('life-ep');if(e===CL.ep)return false;if(!e){lsS('life-ep',CL.ep);return false}
  // outra aba está trocando de pessoa: espera acabar (se ela fechou no meio, a trava já está livre)
- if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(x&&x[0]==='!')lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
+ if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(!x||x[0]!=='!')return;if(saindo()){CL.ep=x;rele();const m=saiFim();limpaFB(1);go({pg:'home',sub:null});if(m)toast(m)}else lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
  CL.ep=e;FBU=null;rele();if(!accFlag())limpaFB();
  setTimeout(()=>{$('toast').style.display='none';go({pg:'home'});const u=FB&&FB.auth.currentUser;if(accFlag()&&u&&!FBU)accState(u)},0);return true}
 const novaEp=()=>{CL.ep=novoId();lsS('life-ep',CL.ep)},dorme=ms=>new Promise(r=>setTimeout(r,ms));
@@ -2500,9 +2500,19 @@ const outrasAbas=()=>new Promise(ok=>{const c=navigator.serviceWorker&&navigator
 async function mexeDono(f){CL.ep='!'+novoId();lsS('life-ep',CL.ep);CL.ab=await outrasAbas();await dorme(80);traz();try{return f()}finally{if(CL.ep[0]==='!')novaEp();await dorme(40)}}
 // antes de ligar a conta uid. true: pode ligar; false: não coube guardar o que é de outra pessoa (aí não entra); null: outra aba mudou o dono ou a sessão no meio (velha() recomeça)
 const troca=(uid,vale)=>trava(async()=>{if(velha()||!vale())return null;const de=CL.b&&CL.b.uid||'';if(de===uid||!de&&!SEP()&&!DONO.some(k=>lsG(k+'@'+uid)!==null))return true;const r=await mexeDono(()=>vale()?trocaJa(uid):null);return r&&!vale()?null:r});
+// o que é de 'de' e ainda não foi para a conta vai para '@de' (volta quando essa pessoa entrar). false: não coube, e nada mudou
+function aparta(de){if(!pendente())return true;const v0=lsG('life'),b0=lsG('life-base');baseG();const b=lsG('life-base'),j=JSON.stringify(S),t='{"_v":"'+(j===CL.lt?CL.va:CL.px&&CL.px[1]===j?CL.px[0]:idDe(j))+'",'+j.slice(1);lsS('life',null);lsS('life-base',null);if(lsS('life@'+de,t)&&lsS('life-base@'+de,b))return true;lsS('life@'+de,null);lsS('life-base@'+de,null);lsS('life',v0);lsS('life-base',b0);return false}
+// 'life-sai': a pessoa tocou em Sair e a limpeza não acabou. 'a'+uid = apagar os dados, sem ter conferido a conta (o que ainda não subiu fica separado); 'b'+uid = já conferida; 'x'+uid = apagar sabendo o que perde,
+// 'f' = falta desligar a sessão do Firebase, 'c' = falta apagar a cópia que ele guarda. Se o app fechar no meio, a próxima abertura termina antes de mostrar qualquer coisa
+const saindo=()=>/^[abx]/.test(lsG('life-sai')||'');
+// apaga daqui os dados de quem saiu; responde o aviso, ou false se não coube separar (aí a pessoa continua na conta)
+function saiFim(){const q=lsG('life-sai')||'',f=q[0]==='x',de=q.slice(1)||'?',falta=pendente();if(!f&&!aparta(de)){lsS('life-sai',null);novaEp();return false}
+ let cp=0;if(q[0]==='a')DONO.filter(k=>/^life-(antes|rec)/.test(k)).forEach(k=>{const v=lsG(k);if(v===null)return;lsS(k,null);if(lsS(k+'@'+de,v)&&COPIAS.includes(k))cp=1});
+ [...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));const vt=localVolta();accFlag(0);lsS('life-sai','f');FBU=null;REAB=false;novaEp();rele();
+ return falta||cp?f?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':'Você saiu. O que ainda não tinha ido para a conta ficou guardado aqui e vai quando você entrar de novo.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.'}
 function trocaJa(uid){const de=CL.b&&CL.b.uid||'';
  const v0=lsG('life'),b0=lsG('life-base'),volta=()=>{lsS('life',v0);lsS('life-base',b0);return false};
- if(de&&de!=='?'){const falta=pendente();if(falta){baseG();const b=lsG('life-base'),j=JSON.stringify(S),t='{"_v":"'+(j===CL.lt?CL.va:CL.px&&CL.px[1]===j?CL.px[0]:idDe(j))+'",'+j.slice(1);lsS('life',null);lsS('life-base',null);if(!lsS('life@'+de,t)||!lsS('life-base@'+de,b)){lsS('life@'+de,null);lsS('life-base@'+de,null);return volta()}}}
+ if(de&&de!=='?'){if(!aparta(de))return false}
  else if(!de&&SEP()){if(!localVai())return false;lsS('life-sep',null)}
  else{lsS('life',null);lsS('life-base',null);if(!guarda(S))return volta();if(temCopia())lsS('life-rec-dono','?')}
  lsS('life',null);lsS('life-base',null);
@@ -8124,9 +8134,11 @@ let FB=null,FBU=null,FBP=null,ACE='',ACB=0;
 const accOn=()=>!!FBC&&!window.claude;
 const accFlag=v=>{try{if(v===undefined)return localStorage.getItem('life-acc')==='1';if(v)localStorage.setItem('life-acc','1');else localStorage.removeItem('life-acc')}catch(e){return false}};
 let LIMPA=null;
-function fbLoad(){if(LIMPA)return LIMPA.then(fbLoad);if(FB)return Promise.resolve(FB);if(FBP)return FBP;
+// termina a saída que ficou pela metade: sem isto, tocar em Entrar abriria a sessão de quem saiu
+let SAIT=0;function saiFB(){SAIT=1;return fbLoad(1).then(()=>{limpaFB(1);return LIMPA})}
+function fbLoad(sai){if(LIMPA)return LIMPA.then(()=>fbLoad(sai));if(sai!==1&&!FB&&!FBP&&lsG('life-sai')){if(!SAIT)return saiFB().then(()=>fbLoad());if(lsG('life-sai')==='f'){SAIT=0;return Promise.reject(new Error('sai'))}}if(FB)return Promise.resolve(FB);if(FBP)return FBP;
  FBP=new Promise((ok,no)=>{const L=window.firebase?[]:['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];let i=0;
-  const nx=()=>{if(i>=L.length){try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(FBC),db=firebase.firestore(app);try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}FB={auth:firebase.auth(app),db};FB.auth.onAuthStateChanged(accState);try{FB.auth.getRedirectResult().catch(e=>{ACE=accErr(e);render()})}catch(e){}ok(FB)}catch(e){FBP=null;no(e)}return}
+  const nx=()=>{if(i>=L.length){try{const app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(FBC),db=firebase.firestore(app);if(sai!==1)try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}FB={auth:firebase.auth(app),db};if(sai===1){ok(FB);return}FB.auth.onAuthStateChanged(accState);try{FB.auth.getRedirectResult().catch(e=>{ACE=accErr(e);render()})}catch(e){}ok(FB)}catch(e){FBP=null;no(e)}return}
    const s=document.createElement('script');s.src='fb/'+L[i++];s.onload=nx;s.onerror=()=>{FBP=null;no(new Error('load'))};document.head.appendChild(s)};nx()});return FBP}
 const accErr=e=>{const c=String((e&&e.code)||'').replace('auth/','');return{'invalid-credential':'E-mail ou senha incorretos. Ainda não tem conta? Toque em “Criar conta”.','wrong-password':'E-mail ou senha incorretos.','user-not-found':'Não há conta com esse e-mail. Toque em “Criar conta”.','invalid-login-credentials':'E-mail ou senha incorretos. Ainda não tem conta? Toque em “Criar conta”.','email-already-in-use':'Esse e-mail já tem conta. Toque em “Entrar”.','weak-password':'A senha precisa de pelo menos 6 caracteres.','invalid-email':'Esse e-mail não parece certo.','missing-password':'Digite a senha.','too-many-requests':'Muitas tentativas. Espere alguns minutos e tente de novo.','network-request-failed':'Sem conexão com o servidor. Confira a internet.','popup-closed-by-user':'A janela do Google foi fechada antes de terminar.','cancelled-popup-request':'','unauthorized-domain':'Este endereço do app ainda não foi autorizado no Firebase (Authentication › Settings › Authorized domains).','admin-restricted-operation':'A criação de contas está desligada no Firebase (Authentication › Settings › User actions).','quota-exceeded':'Muitas contas criadas agora. Tente de novo mais tarde.','operation-not-allowed':'Esse jeito de entrar não está ligado no Firebase (Authentication › Sign-in method).','google-fail':'Não deu para entrar com o Google neste aparelho. Tente de novo ou use e-mail e senha (funciona igual).'}[c]??(e&&e.message==='load'?'Não consegui carregar o login. Confira a internet.':'Não deu certo agora. Tente de novo.')};
 async function accGo(kind){if(!accOn())return;const em=String(($('acm')?$('acm').value:V.acm)||'').trim(),pw=String(($('acp')?$('acp').value:V.acp)||'');ACE='';
@@ -8152,16 +8164,16 @@ function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk')
 function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.g);if(k.p){if(!lsG('life-pgc')&&lsS('life-pgc',k.p))setTimeout(ofAuto,1500);if(lsG('life-pgc')&&CL.col&&FBU)CL.col.doc('keys').set({p:''},{merge:true}).catch(()=>{})}}catch(e){}}
 // sair apaga tudo deste aparelho: antes, confere se a conta recebeu tudo. f=1: a pessoa já sabe o que vai perder e quer sair assim mesmo
 // fecha o Firebase e apaga a cópia que ele guarda no aparelho; o próximo login começa do zero
-function limpaFB(sai){const F=FB;if(!F)return;FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f()}catch(e){}})(),new Promise(r=>setTimeout(r,4000))]);if(sai)await t(()=>F.auth.signOut());await t(()=>F.db.terminate());await t(()=>F.db.clearPersistence());await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
+function limpaFB(sai){const F=FB;if(!F)return;FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
 async function accOut(f){if(!f){if(V.cf==='outw')return;if(!['out','outn','outf','outr'].includes(V.cf)){V.cf='out';V.osr=0;render();return}
   // cópia guardada que ainda não foi para a conta: sair apagaria
   if(!V.osr&&soAqui().length){V.cf='outr';render();return}
-  V.cf='outw';render();if(CL.tmr)flush();else tenta();for(let i=0;i<80&&pendente()&&!CL.ro;i++)await new Promise(r=>setTimeout(r,100));
-  if(pendente()){V.cf='outn';render();return}}
+  V.cf='outw';lsS('life-sai','a'+FBU.uid);render();const eu=deQuem();if(CL.tmr)flush();else tenta();for(let i=0;i<80&&pendente()&&!CL.ro;i++)await new Promise(r=>setTimeout(r,100));
+  if(!eu())return;const c=!V.osr&&temCopia();if(pendente()||c&&(!CL.ready||soAqui().length)){lsS('life-sai',null);V.cf=pendente()||!CL.ready?'outn':'outr';render();return}}
  else if(V.cf!=='outf'){V.cf='outf';render();return}
- const falta=pendente();V.cf=null;FBU=null;accFlag(0);
+ lsS('life-sai',(f?'x':'b')+FBU.uid);V.cf=null;
  // aparelho emprestado ou de amigo: ao sair, nada fica aqui, nem nas outras abas abertas
- let vt=0;await trava(()=>mexeDono(()=>{[...DONO,'life-acc-novo','life-sep'].forEach(k=>lsS(k,null));vt=localVolta();novaEp();rele()}));limpaFB(1);V.acm='';go({pg:'home',sub:CONV()?'convite':null});tutInicio();render();toast(CL.ab?'Você saiu. Feche as outras abas do Life+ antes de outra pessoa entrar.':falta?'Você saiu. O que ainda não estava na conta foi apagado deste aparelho.':vt?'Você saiu. As anotações que já estavam neste aparelho voltaram.':'Você saiu. Seus dados continuam na sua conta.')}
+ let m='Você saiu.';await trava(()=>mexeDono(()=>{if(saindo())m=saiFim()}));if(m===false){V.cf='outn';render();return}limpaFB(1);V.acm='';go({pg:'home',sub:CONV()?'convite':null});tutInicio();render();toast(CL.ab?'Você saiu. Feche as outras abas do Life+ antes de outra pessoa entrar.':m)}
 const soAqui=()=>temCopia()&&CL.ready?achei().L:[];
 const outAviso=()=>V.cf==='outr'?`<div class="callout" role="alert" style="display:block;padding:10px 12px;margin-top:10px"><p style="margin:0 0 8px"><b>Há registros só neste aparelho:</b> ${emFrase(soAqui())}. Eles ainda não estão na sua conta, e sair apaga.</p><div class="row" style="gap:6px"><button class="p" onclick="V.cf=null;accRestore()">${ic('repeat')}Levar para a conta</button><button class="dg" onclick="V.osr=1;accOut()">Sair e apagar</button></div></div>`:['outn','outf'].includes(V.cf)?`<div class="callout" role="alert" style="display:block;padding:10px 12px;margin-top:10px"><p style="margin:0 0 8px"><b>Ainda não dá para sair sem perder dados.</b> Há mudanças feitas aqui que não chegaram à sua conta${CL.ro?' (a conta recusou o acesso)':navigator.onLine===false||CL.st==='slow'?' (sem conexão)':''}. Sair apaga os seus dados deste aparelho.</p><div class="row" style="gap:6px"><button class="p" onclick="accOut()">${ic('repeat')}Tentar salvar e sair</button><button onclick="dlBk()">${ic('download')}Baixar uma cópia</button><button class="dg" onclick="accOut(1)">${V.cf==='outf'?'Toque de novo: sair e perder essas mudanças':'Sair mesmo assim'}</button></div></div>`:'';
 // convite: o link termina em ?convite e abre direto na criação da conta. Não leva nada de quem convidou. 'life-conv' = convite ainda não respondido neste aparelho
@@ -8503,7 +8515,7 @@ const iosWeb=()=>APAR()==='ios'&&!wDone();
 const tutSeq=()=>['oi','comida','treino','din','proj','ia','of','inst','fim'].filter(k=>k!=='inst'||!wDone()&&!window.claude);
 const tutNova=()=>!S.tut&&S.demo&&!S.setup&&vazio(semExemplo(S));
 // nunca usou o app neste aparelho: nem dados, nem conta, nem chave guardada (na dúvida, não abre)
-function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst','life-conv','life-ord'].includes(k))}catch(e){return false}}
+function tutVirgem(){if(CL.st==='load'||accFlag())return false;try{return!Object.keys(localStorage).some(k=>/^life/.test(k)&&!['life-ep','life-tut','life-tema','life-inst','life-conv','life-ord','life-sai'].includes(k))}catch(e){return false}}
 let TUG='';
 const tutLe=()=>{let o=null;try{o=JSON.parse(TUG||'null')}catch(e){}return ehO(o)&&tutSeq().includes(o.p)?o:null};
 function tutInicio(){TUG=lsG('life-tut')||'';if(WID||TUG==='ok')return;const o=tutLe();if(!(o?o.d===1||tutNova():tutVirgem()))return;
@@ -8790,7 +8802,7 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
+if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);{const m=saindo()&&saiFim();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
  try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
