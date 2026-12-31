@@ -62,7 +62,7 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     // Início: o que aparece ao tocar em “Mostrar mais” e em “…” também conta
     if(p==='Início'&&!GRAVAR)for(const m of await page.evaluate(()=>{V.plt=1;const P=planoDia();return[...P.L,...P.dep].map(x=>x.k)}))X.push(...(await page.evaluate(m=>{V.plm=m;render()},m),await page.evaluate(acoes)));NOVA[k]={a:X,t:AVISOS.filter(a=>txt.includes(a))};
     if(GRAVAR)continue;const O=BASE[k];if(!O){erros.push('sem base: '+k);continue}
-    const ch=x=>x.slice(0,3).join('§'),T=new Map(X.map(x=>[ch(x),x[3]]));
+    const ch=x=>x.slice(0,3).join("§").replace(/Versão [\d.-]+/,"Versão"),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
     for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
     for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
