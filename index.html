@@ -511,7 +511,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // menos de verdade (−): o hífen deixava o sinal sozinho no fim da linha
 // um formatador só para todos os valores: criar um por chamada deixava lento o Extrato com milhares de linhas
 const BRF=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const brl=v=>BRF.format(+v||0).replace('-','−');
+const brl=v=>{v=+v||0;return BRF.format(v>-.005&&v<.005?0:v).replace('-','−')}; // menos de meio centavo é zero, sem sinal
 const num=(v,d=1)=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
@@ -538,7 +538,7 @@ const guessKW=(t,sg)=>{const n=norm(t),ok=(sg>0?CI:CO).map(c=>c[0]);if(sg<=0&&S&
    e.t nunca muda (é por ele que o app reconhece repetidos). e.co = quem escolheu a categoria do importado: p pessoa, r regra dela, d o app. Sem co: não se sabe, e só a pessoa muda.
    S.crg = [{k:'-chave' (gasto) ou '+chave' (entrada),c:categoria ou '',n:nome que ela deu,g:1 se ela disse que o Pix para este nome é gasto, mesmo que o banco diga que é entre contas dela}]. S.cqn = {chave ou '*pergunta': dia até quando o app não pergunta de novo} */
 const ASS={mercado:'mercado',restaurante:'mercado',delivery:'mercado',padaria:'mercado',
- combustivel:'transporte',corrida:'transporte',publico:'transporte',estacionamento:'transporte',veiculo:'transporte',
+ combustivel:'transporte',corrida:'transporte',frete:'transporte',publico:'transporte',estacionamento:'transporte',veiculo:'transporte',
  telefone:'contas',luz:'contas',agua:'contas',gas:'contas',assinatura:'contas',seguro:'contas',
  aluguel:'moradia',condominio:'moradia',casa:'moradia',
  farmacia:'saude',consulta:'saude',plano:'saude',academia:'saude',otica:'saude',
@@ -592,12 +592,13 @@ const PALAVRA=[
  ['consulta','dentista|odonto~|clinica|hospital|laboratorio|medic~|fisioter~|psicolog~|exame|exames|consulta|consultorio|ortodont~|dermato~|saude|hospitais|ortoped~|oftalmo~|cardiolog~|pediatr~|nutricionista|terapia|psicoterapia|vacina~'],
  ['academia','academia|fitness|crossfit|cross fit|pilates|natacao|yoga|box cross~|personal trainer|futebol|society|quadra|artes marciais|jiu jitsu'],
  ['beleza','barbearia|barbeiro|barber|barber shop|salao|cabeleir~|manicure|estetica|cosmetic~|perfum~|esmalteria|depilacao|studio de beleza|sobrancelha~|unhas|cabelo|corte de cabelo'],
- ['casa','material de construcao|materiais de construcao|materiais para construcao|construcao|constru~|ferragens|ferragista|moveis|moveis planejados|colchoes|colchao|decoracao|tintas|madeireira|marceneiro|pedreiro|encanador|eletricista|vidracaria|floricultura|utilidades domesticas|diarista|chaveiro|tapetes|cortinas|lavanderia|dedetizacao|gesseiro|faxina|faxineira'],
+ ['casa','material de construcao|materiais de construcao|materiais para construcao|construcao|constru~|ferragens|ferragista|moveis|moveis planejados|colchoes|colchao|decoracao|tintas|madeireira|madeiras|marcenaria|marceneiro|pedreiro|encanador|eletricista|vidracaria|floricultura|utilidades domesticas|diarista|chaveiro|tapetes|cortinas|lavanderia|dedetizacao|gesseiro|faxina|faxineira'],
  ['combustivel','posto|postos|gasolina|etanol|diesel|combustivel|combustiveis|combust~|abastecimento|derivados de petroleo'],
  ['estacionamento','estacion~|parking|car park|pedagio|pedagios|concessionaria da rodovia|rodovia|rodovias|valet|rotativo|garagem'],
  ['veiculo','mecanica|oficina|auto center|autocenter|auto pecas|autopecas|autoeletric~|borracharia|pneus|lava rapido|lava jato|lavajato|funilaria|despachante|multa de transito|motopecas|moto pecas|auto eletrica|estetica automotiva|troca de oleo|aluguel de carro'],
  ['publico','metro|onibus|bilhete|vale transporte|passagem de onibus|recarga transporte|transporte urbano|trem|bilhetagem|transporte|passagem|viacao|rodoviaria'],
  ['corrida','taxi|radio taxi|mototaxi|corrida de app'],
+ ['frete','transportes|transportadora|frete|fretes|carreto|carretos|mudancas'],
  ['delivery','delivery|marmita~|quentinha~'],
  ['restaurante','restaurante|restaur~|rest|churrascaria|churrasc~|pizzaria|pizza~|lanchonete|lanches|lanche|lanch~|hamburgueria|burger|burguer|hamburguer|sushi|temakeria|temaki|sorveteria|sorvete~|acai|cafeteria|cafe|cafes|bistro|cantina|pastelaria|pastel|esfiha~|espetinho~|espetaria|gastronomia|food|foods|self service|galeteria|cozinha|refeicao|refeicoes|almoco|jantar|comida|gelateria|creperia|tapiocaria|doceria|confeitaria|doces|bolos|docinhos|grill|steakhouse|pub e restaurante|comida japonesa|rodizio|agua de coco|coco gelado|yakissoba|espetos|petiscaria|salgados|salgaderia'],
  ['padaria','padaria|padarias|panificadora|panific~|paes|pao|pao quente|boulangerie'],
@@ -685,6 +686,8 @@ const ESTO=/\b(estorno|estornad[oa]|devolucao|reembolso|cancelamento)\b( (de|da|
 const catsDe=e=>e.v<0?CO:ehEst(e)||!CI.some(x=>x[0]===e.c)&&CO.some(x=>x[0]===e.c)?CI.concat(CO.filter(x=>x[0]!=='cartao'&&x[0]!=='outros')):CI;
 // quanto foi gasto em cada categoria, já sem o que foi estornado (L: lançamentos de evOn)
 function gastoCat(L){const g={};L.forEach(x=>{const e=x.e,c=e.c||'outros';if(e.v<0||c!=='outros'&&c!=='cartao'&&CO.some(z=>z[0]===c))g[c]=(g[c]||0)-e.v});for(const c in g)g[c]=Math.max(0,r2(g[c]));return g}
+// quanto do gasto da categoria c voltou em estornos
+const estCat=(L,c)=>c==='outros'||c==='cartao'?0:r2(L.reduce((t,x)=>t+(x.e.v>0&&x.e.c===c?x.e.v:0),0));
 // respostas da pessoa por lugar, da mais nova para a mais antiga (até 5). Só o que foi ela: anotado à mão, editado, ou diferente do que o app sugeria (em Pix para gente, qualquer categoria). O chute do app não ensina
 const daPessoa=e=>!e.i||e.co==='p'||!e.co&&(!!e.kd||e.c!=='outros'&&(leT(e.t).g||e.c!==guessKW(e.t,e.v)));
 const catHist=()=>{const M=new Map();(S&&Array.isArray(S.ev)?S.ev:[]).filter(e=>e.c&&!e.x&&(e.c!=='outros'&&e.c!=='cartao'||e.co==='p')&&daPessoa(e)).sort((a,b)=>a.d<b.d?1:-1).forEach(e=>{const k=chave(e),L=M.get(k);if(!L)M.set(k,[e.c]);else if(L.length<5)L.push(e.c)});return M};
@@ -693,7 +696,7 @@ function decide(t,v,H){const sg=v>0?1:-1,o=leT(t),e={t,v:sg},ok=c=>catsDe(e).som
  const h=(H&&H.get(chave(e))||[]).filter(ok);if(h.length&&o.g){if(h[0]===h[1]&&o.k.includes(' '))return{c:h[0],co:'d',cf:3,q:false,o,m:1};return{c:'outros',co:'d',cf:1,q:true,o}}
  // Pix para gente repete só com o mesmo nome completo e as 2 últimas escolhas iguais; o resto, uma resposta basta
  if(h.length){const n=h.filter(c=>c===h[0]).length/h.length>=.8;return{c:h[0],co:'d',cf:n?3:1,q:!n,o}}
- if(ehEst(e)){const l=norm(t).replace(ESTO,' ').trim(),r=l&&!leT(l).g?decide(l,-1,H):null;if(r&&r.c!=='outros'&&r.c!=='cartao')return{c:r.c,a:r.a,co:'d',cf:2,q:false,o}}
+ if(ehEst(e)){const l=norm(t).replace(ESTO,' ').trim(),r=l&&!leT(l).g?decide(l,-1,H):null;if(r&&(r.c!=='outros'||r.a)&&r.c!=='cartao')return{c:r.c,a:r.a,co:'d',cf:2,q:false,o};const c=guessKW(t,1);return{c:c==='invest'?'outros':c,co:'d',cf:0,q:false,o}}
  if(sg>0){const c=guessKW(t,1);return{c,co:'d',cf:c==='outros'?0:2,q:false,o}}
  if(o.g)return{c:'outros',co:'d',cf:0,q:true,o};
  for(const u of S&&Array.isArray(S.cat)?S.cat:[]){const n=soLet(u.n);if(n.length>2&&(' '+o.p+' ').includes(' '+n+' '))return{c:u.k,co:'d',cf:2,q:false,o}}
@@ -732,7 +735,7 @@ const ST={load:['cloud','Conectando…'],conn:['cloud','Conectado'],ok:['cloud',
 const stTxt=()=>`${ic(ST[CL.st][0],'s')}<span class="stt">${ST[CL.st][1]}</span>`;
 function setSt(s){CL.st=s;document.querySelectorAll('.st').forEach(e=>{e.innerHTML=stTxt()})}
 const longDate=()=>{const s=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
-const brl0=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).replace('-','−');
+const brl0=v=>(v=+v||0,v>-.5&&v<.5?0:v).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).replace('-','−');
 // SB: título da subpágina aberta. O primeiro cartão dela perde o cabeçalho (o título já está no topo da página).
 let SB=null,SBK=false;
 const sec=(i,t,x,b,id)=>{if(SB!==null){const s=[SBK&&t!==SB?t:'',x].filter(Boolean).join(' · ');SB=null;return`<section class="sec sb"${id?` id="${id}"`:''}>${s?`<p class="mut" style="margin:0 0 10px">${s}</p>`:''}${b}</section>`}
@@ -3452,12 +3455,12 @@ function aiLines(ar){const L=[],d7=[0,1,2,3,4,5,6].map(i=>addDays(today,-i)),f2=
   {const F={};for(let i=0;i<7;i++){const o=S.foc[addDays(today,-i)]||{};for(const k in o)F[k]=(F[k]||0)+o[k]}const FE=Object.entries(F).sort((a,b)=>b[1]-a[1]);if(FE.length)L.push('Tempo de foco nos últimos 7 dias: '+FE.map(([k,v])=>`${k} ${v} min`).join(', ')+'.')}
   {const PD=actP().filter(p=>p.dl).sort((a,b)=>a.dl<b.dl?-1:1);if(PD.length)L.push('Prazos de projetos: '+PD.map(p=>`${p.n} ${dlTxt(p.dl)}`).join('; ')+'.')}
   L.push(`Tarefas pendentes: ${T.length}.`);{const n=[0,1,2,3,4,5,6].reduce((t,i)=>t+(S.tk[addDays(today,-i)]||0),0);if(n)L.push(`Tarefas concluídas nos últimos 7 dias: ${n}.`)}if(od.length)L.push('Atrasadas: '+fmt(od)+'.');if(td.length)L.push('Para hoje: '+fmt(td)+'.');if(wk.length)L.push('Próximos 7 dias: '+fmt(wk)+'.')}
- else{const ym=today.slice(0,7),cur=evTot(ym),inn=cur.filter(x=>x.e.v>0).reduce((s,x)=>s+x.e.v,0),out=-cur.filter(x=>x.e.v<0).reduce((s,x)=>s+x.e.v,0),by={};cur.filter(x=>x.e.v<0).forEach(x=>{by[x.e.c]=(by[x.e.c]||0)-x.e.v});
+ else{const ym=today.slice(0,7),cur=evTot(ym),inn=cur.filter(x=>x.e.v>0).reduce((s,x)=>s+x.e.v,0),out=-cur.filter(x=>x.e.v<0).reduce((s,x)=>s+x.e.v,0),by=gastoCat(cur);
   L.push(`Patrimônio hoje: ${brl(total())} (${S.banks.map(b=>`${b.n} ${brl(bv(b))}`).join(', ')||'nenhuma conta cadastrada'}).`);
   L.push(`Este mês: entram ${brl(inn)}, saem ${brl(out)}, ${inn-out>=0?'sobram':'faltam'} ${brl(Math.abs(inn-out))}.`);
   {const t=pgIA();if(t)L.push(t)}
   {const F=cur.filter(x=>(x.e.r||x.e.sk)&&x.e.v<0),T=-F.reduce((s,x)=>s+x.e.v,0);if(F.length)L.push(`Contas fixas do mês (repetem todo mês ou parcelas): ${brl(T)}${inn>0?`, ${num(T/inn*100,0)}% das entradas`:''}: `+F.map(x=>`${x.e.t} ${brl(-x.e.v)}${x.e.n?` (parcela ${parc(x.e,x.d)} de ${x.e.n})`:''}`).join(', ')+'.')}
-  const C=Object.entries(by).sort((a,b)=>b[1]-a[1]);if(C.length)L.push('Saídas por categoria: '+C.map(([c,v])=>`${CATN[c]||'Outros'} ${brl(v)}${S.bud[c]?` (limite ${brl(S.bud[c])})`:''}`).join(', ')+'.');
+  const C=Object.entries(by).sort((a,b)=>b[1]-a[1]);if(C.length)L.push('Saídas por categoria: '+C.map(([c,v])=>{const z=estCat(cur,c),n=[S.bud[c]?`limite ${brl(S.bud[c])}`:'',z?`já sem ${brl(z)} de estorno`:''].filter(Boolean);return`${CATN[c]||'Outros'} ${brl(v)}${n.length?` (${n.join('; ')})`:''}`}).join(', ')+'.');
   const P0=pending(),P=P0.slice(0,8),PA=P0.filter(p=>p.d<today);if(P.length)L.push('Contas a pagar: '+P.map(p=>`${pgT(p)} ${brl(-p.e.v)} ${p.d<today?`atrasada desde ${dm(p.d)}`:`em ${dm(p.d)}`}`).join(', ')+(P0.length>8?` e mais ${P0.length-8}`:'')+'.'+(PA.length>1?` As ${PA.length} atrasadas somam ${brl(-PA.reduce((t,p)=>t+p.e.v,0))}.`:''));
   const RV=toRecv();if(RV.length)L.push('A receber: '+RV.map(x=>`${x.e.t} ${brl(x.e.v)} ${x.d<today?'era para':'em'} ${dm(x.d)}`).join(', ')+'.');
   if(S.goals.length)L.push('Metas de economia: '+S.goals.map(g=>`${g.n}: ${brl(gS(g))} de ${brl(g.v)} até ${g.d.slice(5)}/${g.d.slice(0,4)}`).join('; ')+'.')}
@@ -6543,7 +6546,7 @@ function gsNome(w){const e=gsDe(w);if(!e)return;const n=$('gs_n').value.trim().s
 function gsNaoSei(){const e=gsDe('q');if(!e)return;V.focus='gst';catCala(chave(e),60,'Tudo bem. Fica em Outros por enquanto.')}
 function gsNr(w,on){const e=gsDe(w);if(!e)return;V.gsR=0;act(()=>{if(on)e.nr=1;else delete e.nr},on?'Marcado para conferir. Ele aparece assim no Extrato.':'Marca tirada.')}
 // dentro de uma categoria: quanto foi de cada assunto
-const ASN={combustivel:'combustível',corrida:'corridas',publico:'transporte público',veiculo:'carro',agua:'água',gas:'gás',assinatura:'assinaturas',condominio:'condomínio',farmacia:'farmácia',consulta:'consultas e exames',plano:'plano de saúde',otica:'ótica',curso:'cursos',cinema:'cinema e shows',jogo:'jogos',aposta:'apostas',eletronico:'eletrônicos',doacao:'doações'};
+const ASN={combustivel:'combustível',frete:'fretes',corrida:'corridas',publico:'transporte público',veiculo:'carro',agua:'água',gas:'gás',assinatura:'assinaturas',condominio:'condomínio',farmacia:'farmácia',consulta:'consultas e exames',plano:'plano de saúde',otica:'ótica',curso:'cursos',cinema:'cinema e shows',jogo:'jogos',aposta:'apostas',eletronico:'eletrônicos',doacao:'doações'};
 function catDet(L){const N={};let ou=0;L.forEach(x=>{const d=leT(x.e.t).d,v=Math.abs(x.e.v);if(d)N[d.a]=(N[d.a]||0)+v;else ou+=v});const K=Object.keys(N).sort((a,b)=>N[b]-N[a]);if(K.length<2)return'';const R=K.slice(0,3).map(a=>`${ASN[a]||a} ${brl0(N[a])}`),re=K.slice(3).reduce((t,a)=>t+N[a],ou);return`<p class="mut" style="margin:-4px 0 8px;font-size:14px">${cap1(R.join(', '))}${re?`, o resto ${brl0(re)}`:''}.</p>`}
 /* ---- categorias próprias ---- */
 function catAdd(){const n=($('cn').value||'').trim().slice(0,30);if(!n){toast('Escreva o nome da categoria.');return}if(CO.concat(CI).some(c=>soLet(c[1])===soLet(n))){toast('Já existe uma categoria com esse nome.');return}if(S.cat.length>=12){toast('Até 12 categorias próprias.');return}let id;do{id=1e3+Math.floor(Math.random()*9e6)}while(S.cat.some(c=>c.k==='u'+id));V.cof='u'+id;act(()=>{S.cat.push({k:'u'+id,n});catsUpd()},`Categoria “${n}” criada. Ela aparece ao anotar uma saída.`)}
@@ -6557,11 +6560,11 @@ function catCard(){return sec('flag','Suas categorias',S.cat.length?`${S.cat.len
 /* ---- limites de gasto por categoria ---- */
 function saveBud(){const B={};CO.forEach(([c])=>{const v=+(($('bd_'+c)||{}).value||0);if(v>0)B[c]=Math.round(v*100)/100});V.bl=0;act(()=>{S.bud=B},Object.keys(B).length?'Limites salvos':'Limites apagados')}
 function budCard(cur,past){const by=gastoCat(cur);
- const L=Object.entries(S.bud).map(([c,v])=>({c,v:+v,s:by[c]||0})).sort((a,b)=>b.s/b.v-a.s/a.v),over=L.filter(x=>x.s>x.v);
+ const L=Object.entries(S.bud).map(([c,v])=>({c,v:+v,s:by[c]||0,z:estCat(cur,c)})).sort((a,b)=>b.s/b.v-a.s/a.v),over=L.filter(x=>x.s>x.v);
  const t=!L.length||V.bl?'Limites de gasto':over.length?`${esc(CATN[over[0].c])} passou do limite`:'Gastos dentro dos limites';
  if(V.bl)return sec('target',t,'',`<p class="mut" style="margin-top:0">Quanto quer gastar por mês em cada categoria? Deixe em branco para não ter limite.</p>${CO.map(([c,n,i])=>`<div class="row nw2" style="margin:6px 0"><span style="color:var(--ac-ink);display:flex">${ic(i,'s')}</span><label class="g" for="bd_${c}">${esc(n)}</label><input id="bd_${c}" type="number" inputmode="decimal" step="any" min="0" style="width:120px" placeholder="R$" value="${S.bud[c]||''}"></div>`).join('')}<div class="row nw2" style="margin-top:12px"><button class="q" onclick="V.bl=0;render()">Cancelar</button><button class="p g" onclick="saveBud()">Salvar limites</button></div>`);
  if(!L.length)return sec('target',t,'',`<p class="mut" style="margin-top:0">Defina quanto quer gastar por mês em cada categoria, como Alimentação até R$ 800. O app mostra quanto ainda pode gastar e avisa quando passar.</p><button class="w" onclick="V.bl=1;render()">${ic('target')}Definir limites</button>`);
- return sec('target',t,`${L.length} ${L.length===1?'limite':'limites'}`,L.map(x=>`<div class="sp"><div class="row" style="gap:0 8px"><span style="color:var(--ac-ink);display:flex">${ic(CATI[x.c]||'box','s')}</span><span class="g" style="flex:1 0 auto">${esc(CATN[x.c]||'Outros')}</span><span class="mut num nw"><b style="color:var(--ink)">${brl(x.s)}</b> de ${brl(x.v)}</span></div><div style="margin:6px 0 4px">${meter(x.s,x.v)}</div><span class="${x.s>x.v?'dn':'mut'}" style="font-size:14px">${x.s>x.v?`Passou ${brl(x.s-x.v)}`:past?`Ficou ${brl(x.v-x.s)} abaixo do limite`:`Ainda pode gastar ${brl(x.v-x.s)}`}</span></div>`).join('')+`<button class="w" style="margin-top:10px" onclick="V.bl=1;render()">${ic('edit')}Mudar limites</button>`)}
+ return sec('target',t,`${L.length} ${L.length===1?'limite':'limites'}`,L.map(x=>`<div class="sp"><div class="row" style="gap:0 8px"><span style="color:var(--ac-ink);display:flex">${ic(CATI[x.c]||'box','s')}</span><span class="g" style="flex:1 0 auto">${esc(CATN[x.c]||'Outros')}</span><span class="mut num nw"><b style="color:var(--ink)">${brl(x.s)}</b> de ${brl(x.v)}</span></div><div style="margin:6px 0 4px">${meter(x.s,x.v)}</div><span class="${x.s>x.v?'dn':'mut'}" style="font-size:14px">${x.s>x.v?`Passou ${brl(x.s-x.v)}`:past?`Ficou ${brl(x.v-x.s)} abaixo do limite`:`Ainda pode gastar ${brl(x.v-x.s)}`}${x.z?`<span class="mut" style="display:block">O gasto já está sem ${brl(x.z)} de estorno.</span>`:''}</span></div>`).join('')+`<button class="w" style="margin-top:10px" onclick="V.bl=1;render()">${ic('edit')}Mudar limites</button>`)}
 
 const TPL={'Em branco':[],'Lista de tarefas':[{k:'c',t:''},{k:'c',t:''},{k:'c',t:''}],'Estudo':[{k:'h',t:'Matéria'},{k:'c',t:'Ler o conteúdo'},{k:'c',t:'Fazer exercícios'},{k:'c',t:'Revisar'},{k:'p',t:'Dúvidas:'}],'Planejar um objetivo':[{k:'h',t:'Objetivo'},{k:'p',t:'O que quero alcançar e até quando?'},{k:'h',t:'Passos'},{k:'c',t:'Primeiro passo'},{k:'c',t:'Segundo passo'}],'Acompanhar em tabela':[{k:'h',t:'Acompanhamento'},{k:'tb',rows:[['Item','Status','Prazo'],['','','']]}],'Anotações de reunião':[{k:'h',t:'Reunião'},{k:'p',t:'Data e participantes:'},{k:'h',t:'Decisões'},{k:'l',t:''},{k:'h',t:'Próximos passos'},{k:'c',t:''}],'Quadro de tarefas':[{k:'c',t:'Primeira ideia'},{k:'c',t:'Algo em andamento',st:1},{k:'c',t:'Algo pronto',x:true}],'Trabalho da faculdade':[{k:'h',t:'Trabalho'},{k:'p',t:'Disciplina, professor e o que pedir na entrega:'},{k:'h',t:'Entregas'},{k:'c',t:'Escolher o tema e falar com o professor'},{k:'c',t:'Pesquisa e referências'},{k:'c',t:'Primeira versão'},{k:'c',t:'Revisão final e entrega'},{k:'h',t:'Divisão do grupo'},{k:'tb',rows:[['Pessoa','Parte','Prazo'],['','','']]},{k:'h',t:'Referências'},{k:'lk',t:'',u:''}],'Semana de provas':[{k:'h',t:'Provas'},{k:'tb',rows:[['Matéria','Data','Conteúdo'],['','','']]},{k:'h',t:'Revisão'},{k:'c',t:'Resumo da matéria 1'},{k:'c',t:'Lista de exercícios da matéria 1'},{k:'c',t:'Resumo da matéria 2'},{k:'c',t:'Provas antigas'},{k:'q',t:'Dica: ponha a data de cada tarefa para ela aparecer em Próximos 7 dias.'}],'Viagem':[{k:'h',t:'Viagem'},{k:'p',t:'Destino, datas e orçamento:'},{k:'h',t:'Antes de ir'},{k:'c',t:'Reservar hospedagem'},{k:'c',t:'Comprar passagens'},{k:'c',t:'Separar documentos'},{k:'h',t:'Mala'},{k:'l',t:'Roupas'},{k:'l',t:'Carregador'},{k:'l',t:'Remédios'},{k:'h',t:'Gastos'},{k:'tb',rows:[['Item','Valor','Pago?'],['','','']]}]};
 function addProj(k){const n=k==='Em branco'?'Novo projeto':k;V.novo=false;V.pj=S.proj.length;act(()=>{const p={n,b:clone(TPL[k]).map(b=>b.k==='tb'?b:Object.assign({x:false},b))};if(k==='Quadro de tarefas')p.v='b';S.proj.push(p)},'Projeto criado');window.scrollTo(0,0)}
