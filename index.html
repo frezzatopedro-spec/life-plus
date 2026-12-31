@@ -690,6 +690,9 @@ function gastoCat(L){const g={};L.forEach(x=>{const e=x.e,c=e.c||'outros';if(e.v
 const estCat=(L,c)=>c==='outros'||c==='cartao'?0:r2(L.reduce((t,x)=>t+(x.e.v>0&&x.e.c===c?x.e.v:0),0));
 // respostas da pessoa por lugar, da mais nova para a mais antiga (até 5). Só o que foi ela: anotado à mão, editado, ou diferente do que o app sugeria (em Pix para gente, qualquer categoria). O chute do app não ensina
 const daPessoa=e=>!e.i||e.co==='p'||!e.co&&(!!e.kd||e.c!=='outros'&&(leT(e.t).g||e.c!==guessKW(e.t,e.v)));
+// depois de abrir, lê os textos aos poucos (8 ms por vez), para a primeira ida ao Dinheiro não esperar; quem chega antes lê o que faltar
+let LTM=0;
+function leFundo(){clearTimeout(LTM);LTM=setTimeout(()=>{const eu=deQuem();let i=0;const f=()=>{LTM=0;if(!eu())return;const fim=performance.now()+8,E=S.ev;if(!DIC)DIC=compila();else while(i<E.length&&LIDO.size<15000&&performance.now()<fim)chave(E[i++]);LTM=i<E.length&&LIDO.size<15000?setTimeout(f,12):0};f()},500)}
 const catHist=()=>{const M=new Map();(S&&Array.isArray(S.ev)?S.ev:[]).filter(e=>e.c&&!e.x&&(e.c!=='outros'&&e.c!=='cartao'||e.co==='p')&&daPessoa(e)).sort((a,b)=>a.d<b.d?1:-1).forEach(e=>{const k=chave(e),L=M.get(k);if(!L)M.set(k,[e.c]);else if(L.length<5)L.push(e.c)});return M};
 // → {c:categoria, co:quem decidiu, a:assunto, cf:confiança de 0 a 3, q:vale perguntar, o:o texto lido}
 function decide(t,v,H){const sg=v>0?1:-1,o=leT(t),e={t,v:sg},ok=c=>catsDe(e).some(x=>x[0]===c),r=regra(e);if(r&&r.c&&ok(r.c))return{c:r.c,co:'r',cf:3,q:false,o};
@@ -2480,7 +2483,7 @@ const deQuem=()=>{const e=CL.ep;return()=>CL.ep===e&&!velha()&&CL.ep===e};
 // a memória da aba volta ao que era ao abrir o app: campos, conversas, anexos, receita lida, senha de PDF, cronômetro
 function zeraV(){ACB=0;const dd=V.pg==='home'&&['dados','convite'].includes(V.sub)&&V.sub;if(VQS.ab)try{VQS.ab.abort()}catch(e){}if(CHS2.ctl)try{CHS2.ctl.abort()}catch(e){}CHS2.busy=CHS2.ctl=null;const vx=VOX;VOX=null;if(vx)try{vx.stop()}catch(e){}aiStopSay();
  if(V.timer){clearInterval(TI);TI=0;const el=$('timer');el.style.display='none';el.innerHTML='';document.body.classList.remove('tmr')}
- for(const k in V)delete V[k];Object.assign(V,JSON.parse(VZ));if(dd)V.sub=dd;if(dd==='dados')V.ajo={conta:1};LIDO.clear();CRG.L=CRG.M=null;CH=null;OFB=0;OFE=OFW='';OFN=null;OFF={q:'',st:'',L:[]};AKE='';AKB=0;ACE='';AIE='';aiSD=[];AIU=AIPJ=null;SUG='';TUG='';TUX=null;DIA=null;NCZ=null;NCO.clear();NCN.clear();clearTimeout(tm);$('toast').firstChild.textContent='';$('toast').style.display='none'}
+ for(const k in V)delete V[k];Object.assign(V,JSON.parse(VZ));if(dd)V.sub=dd;if(dd==='dados')V.ajo={conta:1};LIDO.clear();CRG.L=CRG.M=null;CH=null;OFB=0;OFE=OFW='';OFN=null;OFF={q:'',st:'',L:[]};AKE='';AKB=0;ACE='';AIE='';aiSD=[];AIU=AIPJ=null;SUG='';TUG='';TUX=null;DIA=null;NCZ=null;NCO.clear();NCN.clear();clearTimeout(tm);$('toast').firstChild.textContent='';$('toast').style.display='none';leFundo()}
 // esquece o que está na memória e lê de novo o que está no aparelho
 function rele(){accStop();const w=abreLife();let o=null;try{o=JSON.parse(w)}catch(e){}const ha=ehO(o);if(ha)delete o._v;S=ha?o:demo();normalize();leVersao(ha?w:null);CL.nl=false;CL.bt=null;CL.b=ha?baseL(S,CL.va.split(' ')[0],CL.lt):null;CL.vA=null;CL.s0=null;CL.fa=CL.fv=null;CL.vazia=false;U=UD=UX=null;zeraV();lsS('life-ord','1')/* quem chega depois não viu a ordem antiga */}
 const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marcaT(raw)];/* gravado pelo app antigo: o próprio texto dá o id */CL.hv.clear();CL.av=[];CL.avp=false;CL.ka=null;CL.tv=lsG('life-velho')!==null||lsG('life-nova')!==null;CL.raw=raw;CL.lt=ha?d.j:null;CL.va=d.v.join(' ');if(d.v[0])conhece(d.v[0],d.j)};
@@ -8796,7 +8799,7 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);
+if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
  try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
