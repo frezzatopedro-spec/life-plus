@@ -2205,6 +2205,9 @@ DZ('o que foi apagado depois não volta (gasto, conta, tarefa, hábito, registro
  ok([ve(),S.banks.map(x=>x.n+x.v),S.proj[0].b.map(t=>t.t),S.hab,S.sleep[today]||0,S.wt[today]].join('|')==='E2:-2:outros|Y200|T2|H2|0|70',JSON.stringify([ve(),S.banks,S.proj,S.hab,S.sleep,S.wt]));
  // o que a própria ação apagou volta, mesmo que outra coisa seja apagada depois
  S=normal(JSON.parse(ini));U=UD=null;save();act(()=>{S.ev.shift();S.banks.shift();S.proj[0].b.shift();S.hab.shift();delete S.sleep[today]},'x');S.ev.pop();S.hab.pop();S.water[today]=100;save();undo();ok([ve(),S.banks.map(x=>x.n+x.v),S.proj[0].b.map(t=>t.t),S.hab,S.sleep[today]].join('|')==='E1:-1:outros|X100,Y200|T1,T2|H1|6','volta: '+JSON.stringify([ve(),S.banks,S.proj,S.hab,S.sleep]))});
+DZ('desfazer a escolha de Outros num gasto importado tira também a marca de quem escolheu',()=>{pn(g('LOJA',-5,{i:1,k:'kk11'}),g('LOJA 2',-6,{i:1}));act(()=>S.ev.forEach(e=>{e.co='p'}),'x');S.water[today]=100;save();undo();ok(S.ev.every(e=>!e.co)&&S.water[today]===100,JSON.stringify(S.ev));
+ // na junção da conta nada muda: a marca que falta num dos lados continua voltando
+ const x={...S,ev:[g('LOJA',-5,{i:1,co:'p'})]},y={...S,ev:[g('LOJA',-5,{i:1})]};ok(juntaS(y,x,y).ev[0].co==='p'&&juntaS(x,x,y).ev[0].co==='p','junção')});
 
 // --parte 2/3 roda só um terço dos testes, para dividir em processos; --tempo mostra os mais demorados
 (async()=>{const A=process.argv.slice(2),ip=A.indexOf('--parte'),[pa,de]=ip<0?[1,1]:A.splice(ip,2)[1].split('/').map(Number),it=A.indexOf('--tempo'),TP=[];if(it>=0)A.splice(it,1);const so=A[0],sv=await servidor(),nav=await playwright().chromium.launch();let mal=0,n=0;
