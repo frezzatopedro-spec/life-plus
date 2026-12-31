@@ -12,6 +12,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | Auditoria | Alimentação, água, sono e peso (última: ciclo 1) | feita: 2 P1, 6 P2, 3 P3 |
 | 4 | Alimentação: Desfazer só desfaz o que a pessoa desfez; chegou na meta de peso oferece manter; médias sem o dia de hoje; elogio só perto da meta; refeição pronta e alimento criado não se perdem; ritmo de peso com 3 semanas; "Comi" volta ao apagar; peso digitado errado pergunta; madrugada; um limite só para "dentro da meta" | em programação |
 | Pesquisa | Gasto calórico aprendido com o peso e a comida (`pesquisa/2026-12-31-gasto-aprendido.md`) | regra pronta; não programar antes de ler no original Hall e Chow 2011 e Sanghvi 2015 (a rede bloqueou), e só depois do lote 4 |
+| 5 | **Pedido do dono (31/12):** visual mais bonito, com pesquisa de design; rever o lugar dos calendários (a regra "logo abaixo da IA" deixou de valer); refazer o visual dos blocos e dividi-los melhor; menos texto, com balões e outros meios; contraste bom em tudo; gradiente da cor da área onde for interessante | pesquisa, medida e teste de contraste em andamento; programar depois dos lotes 1, 3 e 4 |
 | Fila | "Não enviar meus valores" também esconde a meta de calorias e vale em "Copiar resumo"; sem transação (só em claude.ai), "Apagar tudo" junto com edição em outro aparelho pode falhar: ler de novo depois de gravar; água anotada em dois aparelhos sem internet: somar as diferenças | |
 
 ## Ciclo 5 (começou em 30/12/2026): treino

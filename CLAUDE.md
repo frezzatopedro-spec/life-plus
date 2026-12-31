@@ -27,7 +27,7 @@ O Life+ **toma conta do pensar**: decide, calcula, lembra e propõe; a pessoa s�
 - Só serviços gratuitos. Chaves ficam no aparelho da pessoa, nunca no código (o repositório é público). Nenhum dado pessoal real em código, teste, documento ou commit.
 - Textos curtos, em português simples. Sem botões redundantes. Funciona de 320 px para cima, claro e escuro, com teclado e leitor de tela.
 - Saúde e dinheiro: número vem de fonte confiável e citada em `docs/equipe/pesquisa/`; o app sugere, não diagnostica nem promete resultado.
-- Decisões do dono que não se desfazem sem pedido: a cruz do Início (Alimentação, Treino, Overview, Planejar, Projetos), IA no topo de cada página, calendários logo abaixo dela, a IA propõe e a pessoa confirma, "Paguei" pergunta a conta, bonecos 3D com fundo branco, sem fotos de comida.
+- Decisões do dono que não se desfazem sem pedido: a cruz do Início (Alimentação, Treino, Overview, Planejar, Projetos), IA no topo de cada página, a IA propõe e a pessoa confirma, "Paguei" pergunta a conta, bonecos 3D com fundo branco, sem fotos de comida.
 
 ## Testes
 
