@@ -6,9 +6,9 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 
 | Lote | Item | Situação |
 |---|---|---|
-| A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | programando |
-| B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | regra em conferência |
-| C | Carga por dupla progressão, com toque de esforço | programado; 4 P1 da volta depois de parada em correção |
+| A | IA pede confirmação para conta fixa, parcelas, valor alto e tudo que vier de arquivo; restos do dinheiro do ciclo 4 | feito, 2026.12.30-4 |
+| B | Treino perdido: fazer hoje, outro dia ou pular; volta depois de parada | feito e aprovado; sai na 2026.12.31-2 |
+| C | Carga por dupla progressão, com toque de esforço | feito e aprovado; sai na 2026.12.31-2 |
 | 0c | Depois desta versão: terminar a limpeza se o app fechar logo após Sair; botão para voltar às anotações guardadas em `@local` sem entrar na conta; Open Finance desligado que volta por aparelho desatualizado; cotas do Firestore | fila, primeiro |
 | 0b | **Pedido do dono:** a ligação do Open Finance fica só no aparelho, nunca na conta; "Esqueci a senha" por e-mail. Não cifrar a conta inteira (impediria recuperar pela senha nova) | feito, 2026.12.30-2 |
 | 0a | **Prioridade do dono:** abrir conta nova em outro aparelho pelo "Convidar amigos" | feito, 2026.12.30-2 |
@@ -16,13 +16,13 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | Auditoria | Treino e exercícios (última: ciclo 1) | feita: 4 P1, em correção |
 | D | Segurança dos dados de cada usuário, velocidade e qualidade do código (papel novo: `revisor-codigo`) | em andamento |
 | E1 | Tutorial de primeiro acesso: funções, conexões (IA e Open Finance) e instalar na tela inicial (pedido do dono) | feito, 2026.12.30-4 |
-| E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | feito e aprovado; sai na próxima versão |
+| E2 | Guias da IA e do Open Finance com um passo por tela, sem perder o que foi colado | feito, 2026.12.31-1 |
 | V1 | Velocidade: Extrato com conta cheia abre em 2,9 s (meta 0,1 s); um só formatador de moeda e desenho adiado levam a 0,4 s | depois da publicação da segurança |
 | V2 | Velocidade: com a rede muda, `sw.js` deve abrir a cópia guardada em 2,5 s (hoje espera sem limite); criar teste do `sw.js` antes | idem |
 | V3 | Velocidade: `evOn` guardado por `render()`; `marcaT`; `dePartes` (sincronização, com cuidado) | idem; comparar 15 falhas de teste da cópia experimental com o original antes |
 | V4 | Código sem uso: `recArt`, `bandF`, `spark`, `exLabel`, `pjAI`, `aiCard`, `parseOFX`, `mealTxt`, `aiFocus`; três `hsh` | idem |
-| F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | todas as páginas programadas; segunda metade em revisão |
-| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | pesquisa pronta (`pesquisa/2026-12-30-categorias.md`); lote 1 (débito) feito na 2026.12.30-4; lotes 2 e 3 programando |
+| F | Posição dos blocos e botões de cada página (pedido do dono): regra Fazer, Ver, Mais; `pesquisa/2026-12-30-posicao.md` | feito e aprovado; sai na 2026.12.31-2. Fica: mudar a ordem à mão |
+| G | **Pedido do dono:** separar os gastos por categoria sozinho, o melhor possível; categorias próprias; ajudar a pessoa a identificar gastos do extrato que ela não reconhece, e aprender com a resposta | lotes 1 a 6 e 8 aprovados (`pesquisa/2026-12-30-categorias.md`); saem na 2026.12.31-2. Ficam 7 (dados do banco) e 9 (IA opcional) |
 | E3 | Ação principal à vista na Alimentação; sugestão pronta funciona sem IA; menu e Ajustes mais curtos | fila |
 
 ## Ciclo 4 (30/12/2026): publicado na versão 2026.12.30-1
