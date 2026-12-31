@@ -15,7 +15,7 @@ function falso(tx){
   // sem transação, uma gravação offline fica na fila e só responde quando a internet volta
   const grava=(id,v,op)=>{if(v)vale(v);const n=++E.n;return new Promise((ok,no)=>{E.espera[n]=e=>e?no(cod(e)):ok();window.srvPede('grava',JSON.stringify({n,id,v:v||null,merge:!!(op&&op.merge)}),E.dono)})};
   const doc=id=>({id,set:(v,op)=>grava(id,v,op),delete:()=>grava(id,null),get:async()=>{const v=await pede('le',[id]);return{id,exists:v[0]!==null,data:()=>v[0]}}});
-  const col={doc,onSnapshot(a,b){E.cb=typeof a==='function'?a:b;window.srvPede('assina','0',E.dono);return()=>{E.cb=null}}};
+  const col={doc,onSnapshot(a,b,c){E.cb=typeof a==='function'?a:b;E.er=typeof a==='function'?b:c;window.srvPede('assina','0',E.dono);return()=>{E.cb=null}}};
   if(tx)col.firestore={runTransaction:async f=>{for(let k=0;;k++){const lidos={},G=[];await f({get:async r=>{const v=(await pede('le',[r.id]))[0];lidos[r.id]=v;return{id:r.id,exists:v!==null,data:()=>v}},set(r,v){vale(v);G.push([r.id,v])}});
     const x=await pede('fecha',{lidos,G});if(x==='ok')return;if(k>4)throw cod('aborted')}}};
   window.falsoSnap=(docs,md,dono)=>{if(!E.cb||dono&&dono!==E.dono)return;E.cb({metadata:md,docs:Object.entries(docs).map(([id,v])=>({id,exists:true,data:()=>JSON.parse(JSON.stringify(v))}))})};
@@ -28,22 +28,22 @@ function falso(tx){
 
 // tx: a conta aceita transação (Firebase) ou não (claude.ai). docs: o que já está gravado nela
 function conta(nav,url,{docs={},tx=true}={}){
-  const C={docs:JSON.parse(JSON.stringify(docs)),outras:{},ap:[],recusa:null,gravou:0};
+  const C={docs:JSON.parse(JSON.stringify(docs)),outras:{},ap:[],recusa:null,gravou:0,/* o que o Firestore cobraria: l leituras, g gravações (documentos) */l:0,g:0};
   // cada pessoa tem a própria conta: C.docs é a da pessoa 'u1' (a@b.c), as outras ficam em C.outras
   C.de=uid=>!uid||uid==='u1'?C.docs:C.outras[uid]=C.outras[uid]||{};
   const paginas=(a,f,x)=>Promise.all(a.ctx.pages().map(p=>p.evaluate(f,x).catch(()=>{})));
   const avisa=async a=>{if(a.on&&!a.surdo&&!a.fechado)for(const uid of new Set(await paginas(a,()=>window.falsoE&&falsoE.dono)))if(uid)await paginas(a,([d,u])=>window.falsoSnap&&falsoSnap(d,{fromCache:false,hasPendingWrites:false},u),[C.de(uid),uid])};
   const todos=()=>Promise.all(C.ap.map(avisa));
-  const poe=(id,v,m,dono)=>{const D=C.de(dono);C.gravou++;if(v===null)delete D[id];else D[id]=m?Object.assign({},D[id],v):v;if(C.aoGravar)C.aoGravar()};
+  const poe=(id,v,m,dono)=>{const D=C.de(dono);C.gravou++;C.g++;/* cada aparelho aberto na conta recebe o documento mudado: 1 leitura */C.l+=C.ap.filter(a=>a.on&&!a.surdo&&!a.fechado&&a.ouve===(dono||'u1')).length;if(v===null)delete D[id];else D[id]=m?Object.assign({},D[id],v):v;if(C.aoGravar)C.aoGravar()};
   // o: opções de abrir(); entrar: já entra na conta
   C.aparelho=async(o={},{entrar=true}={})=>{const a=await abrir(nav,url,Object.assign({dados:'vazio'},o));Object.assign(a,{on:true,surdo:false,fila:[],u:null});C.ap.push(a);
     a.x=(f,...v)=>a.page.evaluate(f,v.length<2?v[0]:v);
     await a.ctx.exposeFunction('srvPede',async(t,j,dono)=>{const D=()=>C.de(dono),x=JSON.parse(j),R=v=>JSON.stringify({v}),N=e=>JSON.stringify({erro:e});
-      if(t==='quem')return R(a.u);if(t==='usuario'){a.u=x;setTimeout(()=>paginas(a,u=>window.falsoE&&falsoE.vira&&falsoE.vira(u),x),5);return R(1)}
-      if(t==='assina'){setTimeout(()=>a.on?avisa(a):a.page.evaluate(d=>falsoSnap(d,{fromCache:true,hasPendingWrites:false}),a.cache||{}).catch(()=>{}),20);return R(1)}
+      if(t==='quem')return R(a.u);if(t==='usuario'){a.u=x;if(!x)a.ouve=null;setTimeout(()=>paginas(a,u=>window.falsoE&&falsoE.vira&&falsoE.vira(u),x),5);return R(1)}
+      if(t==='assina'){a.ouve=dono||'u1';if(a.on)C.l+=Math.max(1,Object.keys(D()).length);setTimeout(()=>a.on?avisa(a):a.page.evaluate(d=>falsoSnap(d,{fromCache:true,hasPendingWrites:false}),a.cache||{}).catch(()=>{}),20);return R(1)}
       if(t==='grava'){const vai=async()=>{if(C.recusa){paginas(a,([n,e])=>window.falsoE&&falsoE.espera[n]&&falsoE.espera[n](e),[x.n,C.recusa]);return}poe(x.id,x.v,x.merge,dono);await paginas(a,n=>window.falsoE&&falsoE.espera[n]&&falsoE.espera[n](),x.n);await todos()};if(a.on)setTimeout(vai,5);else a.fila.push(vai);return R(1)}
       if(!a.on&&t==='le'){for(let i=0;i<40&&!a.on&&!a.fechado;i++)await espera(100)}if(!a.on)return N('unavailable');if(C.recusa)return N(C.recusa);
-      if(t==='le')return R(x.map(id=>D()[id]||null));
+      if(t==='le')C.l+=x.length;if(t==='le')return R(x.map(id=>D()[id]||null));
       if(t==='fecha'){for(const id in x.lidos)if(JSON.stringify(D()[id]||null)!==JSON.stringify(x.lidos[id]))return R('mudou');const velha=JSON.parse(JSON.stringify(D()));x.G.forEach(([id,v])=>poe(id,v,0,dono));/* cópia atrasada: o Firestore pode entregar o estado de antes logo depois de confirmar */setTimeout(()=>paginas(a,([d,u])=>falsoSnap(d,{fromCache:false,hasPendingWrites:false},u),[velha,dono]),3);setTimeout(todos,15);if(a.semResposta){a.on=false;return N('unavailable')}return R('ok')}});
     await a.ctx.addInitScript(`(${falso})(${tx})`);
     a.cai=()=>{a.on=false;a.cache=JSON.parse(JSON.stringify(C.docs))};
