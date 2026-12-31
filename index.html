@@ -2333,7 +2333,7 @@ function volta3(b,a,s,K){if(igual(b,s)||igual(a,s))return a;if(igual(a,b))return
  return Array.isArray(a)||Array.isArray(s)?junta3(b,a,s,K):s===undefined?a:s}
 function voltaS(b,a,s){const o=juntaS(b,a,s,volta3);// água é soma: tira só o que a ação pôs
  for(const d of new Set([b,a,s].flatMap(x=>Object.keys(x.water||{})))){const[x,y,z]=[b,a,s].map(q=>+(q.water||{})[d]||0);if(x===y||x===z)continue;const v=Math.max(0,z-x+y);if(v)o.water[d]=v;else delete o.water[d]}return o}
-function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);S=UD&&UD.u===U&&UD.s!==JSON.stringify(S)?voltaS(normal(JSON.parse(UD.s)),normal(a),S):a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none'}
+function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);S=UD&&UD.u===U&&UD.s!==JSON.stringify(S)?voltaS(normal(JSON.parse(UD.s)),normal(a),normal(S)):a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;render();$('toast').style.display='none'}
 
 /* ---- aparelho que vem do app antigo, exemplo e recuperação ---- */
 const lsJ=k=>{try{const o=JSON.parse(lsG(k)||'null');if(o){delete o._v;delete o._ant}return o}catch(e){return null}},copia=o=>JSON.parse(JSON.stringify(o));
