@@ -818,7 +818,8 @@ const AL=[['cafe com leite|pingado|cafe com leite sem acucar','Café com leite']
 ['biscoitos? recheados?|bolachas? recheadas?|oreo|negresco','Biscoito recheado'],['biscoitos?|bolachas?|cream cracker','Biscoito cream cracker'],['torradas?','Torrada'],['granola','Granola'],['aveia','Aveia em flocos'],['cerveja','Cerveja']];
 const ALR=AL.map(([p,n])=>[new RegExp('(?:^|\\s)(?:'+p+')(?=\\s|$)'),FI[n]]).filter(x=>x[1]!==undefined);
 const MEALS={cafe:'Café da manhã',almoco:'Almoço',lanche:'Lanche',jantar:'Jantar',outro:'Outros'};
-const mealNow=()=>{const h=new Date().getHours();return h<10?'cafe':h<15?'almoco':h<18?'lanche':'jantar'};
+// antes das 5h é um lanche da madrugada: não ocupa o café da manhã (dá para trocar na tela)
+const mealNow=()=>{const h=new Date().getHours();return h<5?'lanche':h<10?'cafe':h<15?'almoco':h<18?'lanche':'jantar'};
 
 /* ================= receitas: ingredientes =================
    Valores por 100 g (cru, salvo indicação), aproximados das tabelas TACO (Unicamp) e USDA.
