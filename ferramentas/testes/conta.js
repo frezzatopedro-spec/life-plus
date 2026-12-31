@@ -51,7 +51,7 @@ function conta(nav,url,{docs={},tx=true}={}){
     a.volta=async()=>{a.on=true;for(const f of a.fila.splice(0))await f();if(a.lento)await espera(a.lento);await avisa(a);await a.x(()=>{window.dispatchEvent(new Event('online'))})};
     // fecha e abre o app de novo, com o que ficou no aparelho
     a.reabre=async()=>{await a.page.reload({waitUntil:'load'});if(!a.u)await a.x(()=>{fbLoad()})};
-    a.entra=async(e='a@b.c')=>{await a.x(async e=>{await fbLoad();await FB.auth.signInWithEmailAndPassword(e,'x');accFlag(1)},e)};
+    a.entra=async(e='a@b.c')=>{await a.x(async e=>{await fbLoad();if(localStorage.getItem('life-sep')===null&&!FBU)lsS('life-sep','m');/* respondeu: são meus */await FB.auth.signInWithEmailAndPassword(e,'x');accFlag(1)},e)};
     // a sessão venceu (não é o Sair): os dados continuam no aparelho
     a.expira=async()=>{a.u=null;await paginas(a,()=>window.falsoE&&falsoE.vira&&falsoE.vira(null));await espera(50)};
     a.sai=async()=>{await a.x(async()=>{go({pg:'home',sub:'dados'});accOut();await accOut()});await espera(60)};
