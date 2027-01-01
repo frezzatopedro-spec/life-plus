@@ -17,7 +17,7 @@ Atualizado pelo coordenador ao fim de cada ciclo. Item feito sai daqui e vira um
 | 7 | Saldo certo quando dois aparelhos anotam na mesma conta ao mesmo tempo | em programação |
 | 8 | Dado salvo estranho não quebra a abertura; cópia conferida antes de trocar; código sem uso | em programação |
 | Fila | "Não enviar meus valores" também esconde a meta de calorias e vale em "Copiar resumo"; sem transação (só em claude.ai), "Apagar tudo" junto com edição em outro aparelho pode falhar: ler de novo depois de gravar; água anotada em dois aparelhos sem internet: somar as diferenças | |
-| Fila, atualização do app | "Atualizar agora" não recarrega por cima do que a pessoa digita: mostrar "Versão nova pronta" com "Abrir"; avisos certos com memória cheia e cópia apagada; esconder "Atualizando…" se o dono mudou; `ehApp` com `trimEnd()` e `versao.js` recusando fim errado; no `activate`, apagar só caches mais antigos que o próprio | |
+| Fila, atualização do app | Teste "memória cheia: espaço de volta" falha cerca de 1 vez em 20: a versão nova fica instalada e em espera, e a abertura seguinte demora. Achar a causa; não afrouxar o teste. No `activate`, apagar só caches mais antigos que o próprio | |
 | Fila, banco | Compra feita depois das 21h (Brasília) pode vir do banco com a data do dia seguinte: conferir se o app espera até o outro dia e se o dia mostrado fica certo | |
 
 ## Ciclo 5 (começou em 30/12/2026): treino
