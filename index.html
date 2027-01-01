@@ -8393,8 +8393,9 @@ const voltar=()=>guiaVolta()||goBack();
 function goBack(fb){const p=pai(snap());if(p)voltaPara(p);else if(fb)fb();return!!p}
 // o histórico do navegador tem uma entrada por nível acima da tela: assim o voltar do celular sobe um nível e, no Início, sai do app
 let HL=0,HS=0,GN=null;const hLp=()=>{try{return+(history.state&&history.state.lp)||0}catch(e){return 0}};
-function navSync(){if(HS||WID)return;const d=linhagem(snap()).length+guiaN();try{if(d<HL){const n=HL-d;HL=d;HS=setTimeout(()=>{HS=0;HL=hLp()},600);history.go(-n)}else while(HL<d){history.pushState({lp:HL+1},'');HL++}}catch(e){clearTimeout(HS);HS=0;HL=d}}
-window.addEventListener('popstate',()=>{const lp=hLp(),meu=!!HS;clearTimeout(HS);HS=0;const sobe=!meu&&lp<HL;HL=lp;if(!sobe||!voltar())navSync()});
+function navSync(){if(HS||WID)return;const d=linhagem(snap()).length+guiaN();try{if(d<HL){const n=HL-d;HL=d;HS=1;history.go(-n)}else while(HL<d){history.pushState({lp:HL+1},'');HL++}}catch(e){HS=0;HL=d}}
+// HS: o app pediu para descer e espera a resposta, que num celular carregado pode demorar segundos. HL já é o lugar pedido: chegar nele é a resposta; chegar abaixo dele é a pessoa que tocou em voltar
+window.addEventListener('popstate',()=>{const lp=hLp(),sobe=lp<HL;HS=0;HL=lp;if(!sobe||!voltar())navSync()});
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{const on=scrollY>4;if(document.body.classList.contains('scr')!==on)document.body.classList.toggle('scr',on)},{passive:true});
 // nome de cada tela (usado no botão voltar)
