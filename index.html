@@ -2328,9 +2328,11 @@ function act(fn,msg){U=JSON.stringify(S);UX=UD=null;EMA++;try{fn()}finally{EMA--
 // desfaz de b (depois da ação) para a (antes dela) sem perder o que mudou até s (agora). Mexeram na mesma coisa depois: vale a de agora. Lista do mesmo tamanho e na mesma ordem é comparada item a item, para um item mudado duas vezes não virar dois
 const nomeI=x=>Array.isArray(x)?x[0]:ehO(x)?x.n||x.t||'':x,mesmaL=(b,a,s)=>[b,a,s].every(Array.isArray)&&a.length===b.length&&s.length===b.length&&b.every((x,i)=>{const p=igual(x,a[i]),q=igual(x,s[i]);return p&&q||(p||!b.some(y=>igual(y,a[i])))&&(q||!b.some(y=>igual(y,s[i])))&&(p||q||x!==null&&typeof x==='object'&&(nomeI(x)===nomeI(a[i])||nomeI(x)===nomeI(s[i])))});
 // o que a ação editou e já não está como ela deixou (mudado de novo ou apagado depois): em a, o antigo dá lugar ao que a ação deixou, e a junção fica com o de agora. O que a ação apagou não tem par e volta. Itens iguais contam um a um
-// par: o mesmo id; ou o mesmo lugar e o nome ou quase tudo igual (num gasto, o nome ou dois entre dia, valor e categoria); ou, num gasto que trocou de lugar, dois entre dia, nome e valor. Na dúvida, não é par. P recebe os pares trocados
+// par: o mesmo id; ou o mesmo lugar e o nome ou quase tudo igual (num gasto, o nome ou dois entre dia, valor e categoria); ou, num gasto que trocou de lugar, dois entre dia, nome e valor. Na dúvida, não é par
 // devolve V (índice em a -> índice em b, só os mudados), A e B (o que só há de um lado, pares inclusive)
-function pares(a,b,K={}){const cs=L=>{const M=new Map();L.forEach(x=>{const k=canon(x);M.set(k,(M.get(k)||0)+1)});return M},so=(L,X)=>{const M=cs(X);return L.map((x,i)=>i).filter(i=>{const k=canon(L[i]),n=M.get(k)||0;if(n)M.set(k,n-1);return!n})},
+// cn: canon lembrado por objeto, só enquanto um Desfazer calcula (CN)
+let CN=null;const cn=x=>{if(!CN||!ehO(x))return canon(x);let t=CN.get(x);if(t===undefined)CN.set(x,t=canon(x));return t};
+function pares(a,b,K={}){const cs=L=>{const M=new Map();L.forEach(x=>{const k=cn(x);M.set(k,(M.get(k)||0)+1)});return M},so=(L,X)=>{const M=cs(X);return L.map((x,i)=>i).filter(i=>{const k=cn(L[i]),n=M.get(k)||0;if(n)M.set(k,n-1);return!n})},
   A=so(a,b),B=so(b,a),V=new Map(),W=new Set();if(!A.length||!B.length)return{A,B,V};
  const id=x=>ehO(x)&&K.id&&x[K.id]||'',
   dif=(x,y)=>[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!igual(x[k],y[k])).length,nm=(x,y)=>!!nomeI(x)&&nomeI(x)===nomeI(y),dois=(x,y)=>id(x)&&id(y),poe=(i,j)=>{V.set(i,j);W.add(j)},
@@ -2340,14 +2342,14 @@ function pares(a,b,K={}){const cs=L=>{const M=new Map();L.forEach(x=>{const k=ca
  por(x=>id(x)?[id(x)]:[]);if(K.ev)por(x=>[canon(Object.assign({},x,{q:0}))]);
  if(a.length===b.length){const BS=new Set(B);for(const i of A){const x=a[i],y=b[i];if(!V.has(i)&&BS.has(i)&&!W.has(i)&&!dois(x,y)&&(nm(x,y)||(ehO(x)&&ehO(y)?K.ev?(x.d===y.d)+(x.v===y.v)+(x.c===y.c)>1:dif(x,y)<2:typeof x==='string'&&A.length+B.length===2)))poe(i,i)}}
  por(K.ev?x=>[x.d+'|'+x.t,x.d+'||'+x.v,x.t+'|||'+x.v]:x=>nomeI(x)?[nomeI(x)]:[],(x,y)=>!dois(x,y));return{A,B,V}}
-function jaMudou(b,a,s,K={}){if(igual(a,b)||igual(b,s))return a;const{V}=pares(a,b,K);if(!V.size)return a;const F=new Map(),R=a.slice(),ch=x=>ehO(x)&&K.id&&x[K.id]?'#'+x[K.id]:ehO(x)&&K.n&&x[K.n]||'';pares(b,s,K).A.forEach(i=>{const k=canon(b[i]);F.set(k,(F.get(k)||0)+1)});
- V.forEach((j,i)=>{const y=b[j],k=ch(a[i]),q=canon(y),n=F.get(q)||0;if(k&&k===ch(y)&&s.some(z=>ch(z)===k)||!n)return;F.set(q,n-1);R[i]=y});return R}
+function jaMudou(b,a,s,K={}){if(igual(a,b)||igual(b,s))return a;const{V}=pares(a,b,K);if(!V.size)return a;const F=new Map(),R=a.slice(),ch=x=>ehO(x)&&K.id&&x[K.id]?'#'+x[K.id]:ehO(x)&&K.n&&x[K.n]||'';pares(b,s,K).A.forEach(i=>{const k=cn(b[i]);F.set(k,(F.get(k)||0)+1)});
+ V.forEach((j,i)=>{const y=b[j],k=ch(a[i]),q=cn(y),n=F.get(q)||0;if(k&&k===ch(y)&&s.some(z=>ch(z)===k)||!n)return;F.set(q,n-1);R[i]=y});return R}
 /* ---- Desfazer: lançamentos, marcas de paga e saldos ----
    Cada lançamento é seguido nos três momentos: x (antes da ação), y (logo depois dela), z (agora).
    Ninguém mexeu depois: volta x. Mexeram: fica z inteiro, com a marca e o valor no saldo. Só a marca veio da ação: a marca sai, com o nome e o valor de agora.
    Saldo = agora − o que a ação mudou + o que ficou dela. Saldo digitado ou do banco depois da ação (b.sx, b.sd, b.ou): fica o de agora. */
 // lista inteira de a casada com b: M (item -> item), N (o que só b tem)
-function casal(a,b){const{A,B,V}=pares(a,b,{id:'k',ev:1}),nA=new Set(A),nB=new Set(B),Q=new Map(),M=new Map();b.forEach((y,j)=>{if(nB.has(j))return;const k=canon(y);Q.has(k)?Q.get(k).push(y):Q.set(k,[y])});a.forEach((x,i)=>{if(!nA.has(i))M.set(x,Q.get(canon(x)).shift())});V.forEach((j,i)=>M.set(a[i],b[j]));const W=new Set(V.values());return{M,N:B.filter(j=>!W.has(j)).map(j=>b[j])}}
+function casal(a,b){const{A,B,V}=pares(a,b,{id:'k',ev:1}),nA=new Set(A),nB=new Set(B),Q=new Map(),M=new Map();b.forEach((y,j)=>{if(nB.has(j))return;const k=cn(y);Q.has(k)?Q.get(k).push(y):Q.set(k,[y])});a.forEach((x,i)=>{if(!nA.has(i))M.set(x,Q.get(cn(x)).shift())});V.forEach((j,i)=>M.set(a[i],b[j]));const W=new Set(V.values());return{M,N:B.filter(j=>!W.has(j)).map(j=>b[j])}}
 // “deste mês em diante” parte a conta em duas: n é a parte nova de y
 const parteN=(x,y,N)=>x&&y&&y.r&&y.end&&y.end!==x.end?N.find(n=>n.r&&!n.n&&n.t===y.t&&n.d.slice(0,7)===mAdd(y.end,1)):undefined;
 // as chaves (e.sk) que falam de contas de a passam a falar das mesmas contas em b
@@ -2389,13 +2391,14 @@ function voltaDin(b,a,s,o){// saldo digitado depois da ação: o que era de ante
  const fk=new Map(L.map((e,i)=>[e,o.ev[i]]));G.forEach(g=>{g.F=g.F.map(e=>fk.get(e)||e);if(g.k&&g.z&&g.z.sk&&s.paid[g.z.sk]!==undefined)o.paid[g.F[0].sk]=s.paid[g.z.sk]});
  G.forEach(g=>{if(!g.F.length&&g.y&&o.pgs)delete o.pgs[pgE(g.y)]});const fed=new Set(Object.values(s.imap));o.banks=o.banks.map(r=>Object.assign({},r));
  const[pA,pB,pS,pF]=[[a,ea],[b,eb],[s,s.ev],[o,o.ev]].map(([q,l])=>pesos(q,l));
+ const VV=new Map(),viv=(q,n)=>{if(!VV.has(q)){const s0=S;S=q;try{VV.set(q,fatDeve())}finally{S=s0}}return(VV.get(q)[n]||FAT0).viv};
  o.banks.forEach(r=>{const n=r.n,[x,y,z]=[a,b,s].map(q=>ach(q,n));if(!x||!y||!z)return;if(mexeu(y,z)){r.v=z.v;return}const D=cts(x.v)-cts(y.v),li=fed.has(n);if(li&&!D){r.v=z.v;return}
   const q=(M,e)=>{let t=0;for(const[k,v]of M.get(e)||[])if(k===n)t+=v;return t};let t=0,todos=1,n0=0;
   G.forEach(g=>{const ax=q(pA,g.x),by=q(pB,g.y);if(ax!==by){n0++;if(!g.k)todos=0}if(li){if(g.k)t+=by-ax;return}t+=by-ax+g.F.reduce((m,e)=>m+q(pF,e),0)-g.P.reduce((m,e)=>m+q(pS,e),0);
    // pago com o dinheiro parado da corretora: o lançamento não guarda de onde saiu
    if(r.t==='i'&&g.k&&g.y&&!g.y.r&&!g.y.ac&&mB(g.y)['*']&&!(g.x&&mA(g.x)['*'])&&-D===cts(g.y.v))t-=D});
-  // dívida: um pagamento abate só parte do valor. Ficou tudo o que mexeu nela, fica ela
-  const v=r.t==='d'&&n0&&todos?cts(z.v):cts(z.v)+D+t;r.v=(r.t==='d'?Math.max(0,v):v)/100})}
+  // dívida: pagamento abate só parte do valor, e compra coberta por ele não soma. Ficou tudo o que mexeu nela, fica ela; senão, a diferença refeita com o que cada momento deixa em aberto
+  const v=r.t!=='d'||li?cts(z.v)+D+t:n0&&todos?cts(z.v):cts(z.v)+D+(viv(o,n)-viv(a,n))-(viv(s,n)-viv(b,n));r.v=(r.t==='d'?Math.max(0,v):v)/100})}
 function volta3(b,a,s,K){if(igual(b,s)||igual(a,s))return a;if(igual(a,b))return s;
  // K.m: um dia de anotações. O dia que nasceu com a ação perde só o que ela pôs
  if(K&&K.m&&a===undefined&&ehO(b)&&ehO(s))return(o=>Object.keys(o).length?o:undefined)(volta3(b,{},s));
@@ -2409,7 +2412,7 @@ function voltaS(b,a,s){const n1=nomesDe(a,b),n2=nomesDe(b,s);a=comNomes(comNomes
  if(n1&&!n2){const v={};for(const k in n1)if(s.banks.some(x=>x.n===n1[k])&&!o.banks.some(x=>x.n===k))v[n1[k]]=k;Object.assign(o,comNomes(o,v))}
  // água é soma: tira só o que a ação pôs
  for(const d of new Set([b,a,s].flatMap(x=>Object.keys(x.water||{})))){const[x,y,z]=[b,a,s].map(q=>+(q.water||{})[d]||0);if(x===y||x===z)continue;const v=Math.max(0,z-x+y);if(v)o.water[d]=v;else delete o.water[d]}return o}
-function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);let nada=false;if(UD&&UD.u===U&&UD.s!==JSON.stringify(S)){S=normal(S);const z=canon(S);S=voltaS(normal(JSON.parse(UD.s)),normal(a),S);nada=canon(S)===z}else S=a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;if(ACB)outroDono();render();$('toast').style.display='none';if(nada)toast('Isso já tinha mudado depois. Ficou como está.')}
+function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);let nada=false;if(UD&&UD.u===U&&UD.s!==JSON.stringify(S)){S=normal(S);const z=canon(S);CN=new WeakMap();try{S=voltaS(normal(JSON.parse(UD.s)),normal(a),S)}finally{CN=null}nada=canon(S)===z}else S=a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;if(ACB)outroDono();render();$('toast').style.display='none';if(nada)toast('Isso já tinha mudado depois. Ficou como está.')}
 
 /* ---- aparelho que vem do app antigo, exemplo e recuperação ---- */
 const lsJ=k=>{try{const o=JSON.parse(lsG(k)||'null');if(o){delete o._v;delete o._ant}return o}catch(e){return null}},copia=o=>JSON.parse(JSON.stringify(o));
