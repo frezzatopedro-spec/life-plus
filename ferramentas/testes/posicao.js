@@ -18,8 +18,8 @@ const PG={
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
  'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[530,530,530],[560,560,560]]}],
  'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:\\d+ de \\d+( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
- 'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'atualizar':['b:^Atualizar o app',[1120,1120,1120],[1165,1165,1165]]}],
- 'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[880,880,880],[880,880,880]]}],
+ 'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'ajustes':['b:^Ajustes',[640,640,640],[640,640,640]]}],
+ 'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[915,915,915],[960,960,960]]}],// três grupos com título
  'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}],
  // por último: põe um gasto importado sem categoria. O total e as contas atrasadas ficam na primeira tela; a pergunta vem logo depois
  'Dinheiro com pergunta':["if(S.setup&&S.banks.length&&!S.ev.some(e=>e.i&&/ANA EXEMPLO/.test(e.t)))S.ev.push({d:addDays(today,-2),t:'PIX ENVIADO ANA EXEMPLO',v:-350,r:false,c:'outros',i:1});go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'contas atrasadas':['t:conta(s)? atrasada',['-',530,530],['-',530,530]],'pergunta':['t:^O que é este gasto\\?$',['-',900,900],['-',900,900]]}]
@@ -37,7 +37,7 @@ const SAIU=[
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
-const VIROU=[['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
+const VIROU=[['Menu',"go({pg:'home',sub:'dados'})"],['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"]];
 // avisos que continuam à vista (se apareciam antes)
 const AVISOS=['A meta acima é um exemplo','Valores médios aproximados','já venceu','já venceram','contas atrasadas','conta atrasada','Seu total mudou','Nunca digite senha','não substitui','Nenhum pagamento é feito','Arquivado: não entra'];
 function monta(c){localStorage.setItem('life-gmk','AIza'+'x'.repeat(35));localStorage.setItem('life-ipv','nutri,treino,fin,proj');S.setup=true;if(c==='vazia')return render();S.demo=false;
