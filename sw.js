@@ -21,7 +21,7 @@ function pega(r,op){const a=new AbortController(),o={a,t:0,k:false};const vivo=(
  o.p=(async()=>{try{const x=await fetch(r,{...op,signal:a.signal}),P=[];vivo();if(x.ok&&x.body)for(const l=x.clone().body.getReader();;){const c=await l.read();if(c.done)break;vivo();P.push(c.value)}return{x,b:new Blob(P,{type:x.headers.get('Content-Type')||''})}}finally{clearInterval(h);PED.delete(o)}})();return o}
 
 // é o app, e inteiro: tem a versão e termina como o index.html termina
-const ehApp=t=>t.includes('const APPV=')&&/(-->|<\/html>)\s*$/.test(t.slice(-50));
+const ehApp=t=>t.includes('const APPV=')&&/(-->|<\/html>)$/.test(t.trimEnd().slice(-7));
 
 // baixa todos e só então grava, a página por último: com ela lá, a cópia está completa
 async function baixa(c,L){const N=await Promise.all(L.map(async u=>{const{x,b}=await pega(u,{cache:'no-cache'}).p;if(!x.ok||u===IDX&&!ehApp(await b.text()))throw Error(u);return[u,b]}));
