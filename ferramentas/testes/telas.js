@@ -1,7 +1,7 @@
 // Varredura de todas as telas: erros, rolagem lateral, textos quebrados (NaN, undefined), ids repetidos e botões sem nome.
 // Uso: node ferramentas/testes/telas.js [--fotos PASTA] [--rapido] [--so TEXTO]
 'use strict';
-const {servidor,abrir,pesado,playwright}=require('./base'),fs=require('fs'),path=require('path');
+const {servidor,abrir,comLetra,pesado,playwright}=require('./base'),fs=require('fs'),path=require('path');
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]||true};
 const fotos=arg('--fotos'),rapido=process.argv.includes('--rapido'),so=arg('--so');
 
@@ -56,13 +56,13 @@ function exame(){const r=[],de=document.documentElement;
  return[...new Set(r)]}
 
 module.exports={TELAS,WIDS};// contraste.js usa a mesma lista
-if(require.main===module)(async()=>{const sv=await servidor(),nav=await playwright().chromium.launch();let n=0,mal=0;if(fotos)fs.mkdirSync(fotos,{recursive:true});
+if(require.main===module)(async()=>{const sv=await servidor(),nav=await playwright().chromium.launch();let n=0,mal=0,letra=true;if(fotos)fs.mkdirSync(fotos,{recursive:true});
  const CEN=rapido?[['demo',390,'light']]:[['demo',320,'light'],['demo',390,'dark'],['vazio',360,'light'],['pesado',320,'light'],['pesado',430,'dark']];
- for(const [dados,largura,tema] of CEN){const a=await abrir(nav,sv.url,{dados:dados==='pesado'?'demo':dados,largura,tema});if(dados==='pesado')await a.page.evaluate(pesado);
+ for(const [dados,largura,tema] of CEN){const a=await abrir(nav,sv.url,{dados:dados==='pesado'?'demo':dados,largura,tema,letra:true});if(dados==='pesado')await a.page.evaluate(pesado);letra=await comLetra(a.page)&&letra;
   for(const [nome,rota,faz] of TELAS){if(so&&!nome.includes(so))continue;n++;a.erros.length=0;let R;
-   try{await a.page.evaluate(r=>{V.su=0;go(Object.assign({menu:false},r))},rota);if(faz)await a.page.evaluate(faz);await a.page.waitForTimeout(30);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
+   try{await a.page.evaluate(r=>{V.su=0;go(Object.assign({menu:false},r))},rota);if(faz)await a.page.evaluate(faz);await a.page.waitForTimeout(30);await comLetra(a.page);R=await a.page.evaluate(exame)}catch(e){R=['quebrou: '+e.message.split('\n')[0]]}
    R.push(...a.erros);if(R.length){mal++;console.log(`✗ ${nome} [${dados} ${largura} ${tema}]\n   - `+R.join('\n   - '))}
    if(fotos)await a.page.screenshot({path:path.join(fotos,`${nome}-${dados}-${largura}-${tema}.png`),fullPage:true}).catch(()=>{})}
   await a.ctx.close()}
- if(!so)for(const w of WIDS){n++;const a=await abrir(nav,sv.url,{rota:'?w='+w,largura:320});await a.page.waitForTimeout(50);const R=[...await a.page.evaluate(exame),...a.erros];if(R.length){mal++;console.log(`✗ widget ${w}\n   - `+R.join('\n   - '))}if(fotos)await a.page.screenshot({path:path.join(fotos,`widget-${w}.png`)});await a.ctx.close()}
- await nav.close();sv.fecha();console.log(`${n} telas examinadas, ${mal} com problema`);process.exit(mal?1:0)})();
+ if(!so)for(const w of WIDS){n++;const a=await abrir(nav,sv.url,{rota:'?w='+w,largura:320,letra:true});await a.page.waitForTimeout(50);letra=await comLetra(a.page)&&letra;const R=[...await a.page.evaluate(exame),...a.erros];if(R.length){mal++;console.log(`✗ widget ${w}\n   - `+R.join('\n   - '))}if(fotos)await a.page.screenshot({path:path.join(fotos,`widget-${w}.png`)});await a.ctx.close()}
+ await nav.close();sv.fecha();if(!letra)console.log('aviso: sem rede, telas vistas com a letra reserva do sistema, não com a Schibsted Grotesk');console.log(`${n} telas examinadas, ${mal} com problema`);process.exit(mal?1:0)})();

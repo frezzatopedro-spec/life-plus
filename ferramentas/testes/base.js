@@ -14,10 +14,17 @@ function servidor(){return new Promise(ok=>{const s=http.createServer((q,r)=>{
 // Abre o app com os dados pedidos. dados: 'demo' (exemplo do app), 'vazio' (pessoa nova, sem dados), 'novo' (primeira abertura, depois de ver o tutorial), 'tutorial' (a primeira abertura de todas) ou um objeto S.
 // ua: navegador simulado; app: true = aberto pelo ícone da tela inicial.
 // A rede externa é bloqueada: o teste não depende de internet nem fala com serviços de verdade.
-async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',sw=false,ua,app=false,movimento}={}){
+// letra: true = só a letra do app (Google Fonts) passa, guardada na memória para as próximas telas; sem rede, vale a reserva do sistema. Sem isto, toda foto sai com a reserva (Inter, nesta máquina)
+const LETRA=new Map();let semLetra=false;
+async function daLetra(r){const u=r.request().url();if(!LETRA.has(u)&&!semLetra)LETRA.set(u,r.fetch({timeout:4000}).then(async x=>{if(!x.ok())throw 0;return{status:200,headers:x.headers(),body:await x.body()}}).catch(()=>{semLetra=true;LETRA.delete(u);return null}));
+  const x=await LETRA.get(u);return(x?r.fulfill(x):r.abort()).catch(()=>{})}
+// espera a letra (até 5 s); devolve se ela carregou de verdade
+const comLetra=p=>p.evaluate(()=>Promise.race([document.fonts.ready,new Promise(ok=>setTimeout(ok,5000))]).then(()=>[...document.fonts].some(f=>f.status==='loaded')));
+async function abrir(nav,url,{dados='demo',largura=390,altura=844,tema='light',quando=null,rota='',sw=false,ua,app=false,movimento,letra=false}={}){
   const ctx=await nav.newContext({viewport:{width:largura,height:altura},colorScheme:tema,locale:'pt-BR',timezoneId:'America/Sao_Paulo',hasTouch:true,isMobile:true,serviceWorkers:sw?'allow':'block',...(ua?{userAgent:ua}:{}),...(movimento?{reducedMotion:movimento}:{})});
   const erros=[],page=await ctx.newPage();
   await ctx.route('**/*',r=>/^(http:\/\/localhost|data:|blob:)/.test(r.request().url())?r.continue():r.abort());
+  if(letra)await ctx.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//,daLetra);
   page.on('pageerror',e=>erros.push('erro: '+e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR/.test(m.text()))erros.push('console: '+m.text())});
   if(quando)await page.clock.setFixedTime(new Date(quando));
@@ -39,4 +46,4 @@ function pesado(){S=demo();S.demo=false;S.setup=true;const longo='Nome muito com
   S.proj.push({n:longo,b:Array.from({length:40},(_,i)=>({k:'c',t:'Tarefa '+i+' '+(i%9?'':longo),x:i%3===0,dt:addDays(today,i-12)}))});
   normalize();save();render()}
 
-module.exports={RAIZ,servidor,abrir,pesado,playwright:()=>require('playwright')};
+module.exports={RAIZ,servidor,abrir,comLetra,pesado,playwright:()=>require('playwright')};
