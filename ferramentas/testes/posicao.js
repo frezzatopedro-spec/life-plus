@@ -48,7 +48,7 @@ function acha(a){const v=e=>{const b=e.getBoundingClientRect();return b.width&&b
  if(a==='topo'){const s=Q('.strk')[0]||Q('.aib')[0];return s.nextElementSibling?Math.round(s.nextElementSibling.getBoundingClientRect().top):'-'}
  const r=/^[bt]:/.test(a)&&new RegExp(a.slice(2),'i'),e=!r?[...document.querySelectorAll(a)].find(v):Q(a[0]==='b'?'button':'*').find(x=>v(x)&&!x.closest('.strk,.aib,.bar0')&&r.test(tx(x))&&(a[0]==='b'||![...x.children].some(c=>r.test(tx(c)))));
  return e?Math.round(e.getBoundingClientRect().bottom):'-'}
-function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();document.querySelectorAll('#app details').forEach(d=>d.open=true);document.querySelectorAll('.aib').forEach(d=>d.classList.add('ab'));
+function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();document.querySelectorAll('#app details').forEach(d=>d.open=true);document.querySelectorAll('.aib').forEach(d=>d.classList.add('ab'));/* os botões da tabela aparecem com ela tocada */document.querySelectorAll('.tbl input').forEach(e=>{e.focus();e.blur()});scrollTo(0,0);
  const R=[...document.querySelectorAll('#app button,#app a,#app input,#app select,#app textarea,#app summary')].map(e=>[e.tagName.toLowerCase(),['onclick','onchange','oninput','href','id'].map(k=>e.getAttribute(k)||'').join('|'),(e.getAttribute('aria-label')||h(e)||e.getAttribute('placeholder')||'').slice(0,80),e.checkVisibility&&!e.checkVisibility()?0:1]);
  return R}
 (async()=>{const s=await B.servidor(),nav=await B.playwright().chromium.launch(),erros=[],BASE=(!GRAVAR||SO)&&fs.existsSync(ARQ)?JSON.parse(fs.readFileSync(ARQ,'utf8')):{},NOVA={};let n=0;
