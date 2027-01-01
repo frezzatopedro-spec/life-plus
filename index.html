@@ -8213,7 +8213,9 @@ async function updVe(){const t=await noPrazo(fetch('sw.js?v='+Date.now(),{cache:
  // sem sw.js não há cópia: só recarrega depois de a página nova chegar inteira
  if(!r){const v=await noPrazo(fetch('./?v='+Date.now(),{cache:'no-store'}).then(ver),20000);if(!v)throw 0;return diz(v)}
  let v=await tem();
- if(!v||r.installing||r.waiting){await noPrazo(r.update(),10000);const w=r.installing||r.waiting;if(w)await new Promise((ok,no)=>{setTimeout(ok,90000);/* rede lenta: o sw.js continua sozinho */const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no();w.addEventListener('statechange',f);f()});v=await tem();if(!v)return`A versão nova ainda está chegando. Tente de novo em alguns minutos`}
+ if(!v||r.installing||r.waiting){await noPrazo(r.update(),10000);const w=r.installing||r.waiting;if(w)await new Promise((ok,no)=>{setTimeout(ok,90000);/* rede lenta: o sw.js continua sozinho */const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no();w.addEventListener('statechange',f);f()});v=await tem();
+  // sem cópia: ou o sistema apagou a desta mesma versão (volta na próxima abertura), ou a nova ainda não chegou a todo lugar. A página da rede diz qual
+  if(!v){v=await noPrazo(fetch('./?v='+Date.now(),{cache:'no-store'}).then(ver),20000);if(!v)throw 0;if(v!==APPV)return`A versão nova ainda está chegando. Tente de novo em alguns minutos`}}
  return diz(v)}
 /* ================= navegação: histórico, subpáginas, menu e busca geral ================= */
 // O "voltar" do app e o do celular sobem para a página de cima (pai), não para a última tela visitada: Água → Alimentação → Início.
