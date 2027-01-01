@@ -124,6 +124,8 @@ nav button.on .i{stroke-width:2.4}
 #toast{position:fixed;left:16px;right:16px;bottom:78px;max-width:488px;margin:auto;background:var(--ink);color:var(--bg);padding:8px 8px 8px 14px;border-radius:14px;display:none;align-items:center;gap:8px;z-index:9;font-size:15px}
 #toast span{flex:1}
 #toast button{background:var(--bg);color:var(--ink);border:0;min-height:38px}
+.abrv{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:0 8px}.abrv button{max-width:320px}
+body.abr #timer,body.abr #toast{display:none!important}
 #timer{position:fixed;left:16px;right:16px;bottom:78px;max-width:488px;margin:auto;background:var(--bg);border:2px solid var(--sa);border-radius:16px;padding:10px 12px;z-index:8;display:none}
 #timer b{font-size:18px;font-variant-numeric:tabular-nums}
 .tb{height:8px;border-radius:99px;background:var(--sa-t);overflow:hidden;margin-top:8px}.tb i{display:block;height:100%;background:var(--sa)}
@@ -2170,7 +2172,7 @@ function traz(){if(velha())return true;baseZ();const raw=lsG('life');if(!raw||ra
  else S=juntaS(normal(B),S,o);normalize();
  const n=baseL(o,v[0],t);if(n&&CL.b&&n.uid===CL.b.uid){if(!n.m)delete CL.b.m;for(const k in n.p){const r=CL.b.p[k],v=VC(r),w=VC(n.p[k]);if(!r)CL.b.p[k]=n.p[k];else if(w&&(!v||w.n>v.n))CL.b.p[k]={c:w,e:(r.e||[]).filter(x=>!x.ok)}}}else if(n&&!CL.b)CL.b=n;acerta();return true}
 function histG(){if(S.banks.length){const T=Math.round(total()*100)/100;if(S.hist[today]!==T)S.hist[today]=T}}
-function save(){if(velha())return;if(!CL.b&&CL.lt&&lsG('life-base'))try{CL.b=baseL(normal(JSON.parse(CL.lt)),CL.va.split(' ')[0],CL.lt)}catch(e){}
+function save(){if(lsG('life-ep')!==CL.ep&&CL.lt&&CL.lt!==JSON.stringify(S)&&velha()){/* outra aba trocou de pessoa neste instante */setTimeout(()=>toast('Este aparelho mudou de pessoa. O que você fez agora não foi anotado.'),700);return}if(velha())return;if(!CL.b&&CL.lt&&lsG('life-base'))try{CL.b=baseL(normal(JSON.parse(CL.lt)),CL.va.split(' ')[0],CL.lt)}catch(e){}
  traz();planoGuarda();histG();pgGuarda();const j=JSON.stringify(S),mu=j!==CL.lt;
  /* fim da ação que tem Desfazer: o que vier depois não é dela */if(!EMA)marcaU(j);
  if(mu)baseG(j); // antes de 'life': se o app fechar no meio, a base continua valendo
@@ -2229,7 +2231,7 @@ function forma(P,T,X){const quais=(O,g)=>Object.keys(O).filter(k=>k.startsWith(g
  for(const k in P){const v=VC(P[k]);if(v&&T[k]!==undefined&&(v.j===T[k]||k==='core'&&deVelha(k,v.j)===T[k])/* campo de carona não é motivo para regravar */&&!(/^(proj|rec)/.test(k)&&quais(X,k.slice(0,3))!==quais(T,k.slice(0,3))))v.j=X[k]||VAZIO(k)}}
 // parte gravada por uma versão do app que não conhece o plano do dia (sem p): o que ela não sabe guardar não foi apagado nem mudado pela pessoa. b: o texto da base
 // alguém tocou em "Apagar tudo" depois da minha base (v)? Aí o que falta na parte do mês foi apagado, mesmo que um app antigo a tenha regravado. S.apg fica em core, que o app antigo guarda como veio; se foi ele que apagou, a configuração (setup) deixou de estar feita
-function apagouTudo(v,t){if(!v||!t||t.i===v.i||(' '+v.h+' ').includes(' '+t.i+' '))return false;const g=(j,r)=>(j.match(r)||[])[1]||'',A=/"apg":"([a-z0-9]*)"/i,U=/"setup":(true)/;return g(v.j,A)!==g(t.j,A)||!!g(v.j,U)&&!g(t.j,U)}
+function apagouTudo(v,t){if(!v||!t||t.i===v.i||(' '+v.h+' ').includes(' '+t.i+' '))return false;const g=(j,r)=>(j.match(r)||[])[1]||'',A=/"apg":"([a-z0-9]*)"/i,U=/"setup":(true)/;return g(v.j,U)&&!g(t.j,U)?2:g(v.j,A)!==g(t.j,A)?1/* pode ser o Desfazer */:0}
 const PVE={pln:1,pgd:2,pl:3,wx:4,esf:4};// campo de cada dia → a versão (p) que passou a conhecê-lo
 function deVelha(k,j,b,p){p=p||0;if(k.startsWith('ev-'))return p<4?deVelhaEv(j,b):j;const X=Object.keys(PVE).filter(f=>p<PVE[f]);if(k==='core'&&X.some(f=>j.includes(`"${f}":`))){/* o app antigo guarda aqui o que recebeu na parte do mês e não conhece: vale o de lá */const o=JSON.parse(j);X.forEach(f=>{delete o[f]});return JSON.stringify(o)}if(!b||!/^(reg-|proj)/.test(k)||p&&k[0]==='p'||!/"(pln|pgd|pl|wx|esf|sd|dd|ad)":/.test(b))return j;const o=JSON.parse(j),B=JSON.parse(b);if(k[0]==='r'){for(const f of X)if(B[f]){const N=o[f]||(o[f]={});for(const d in B[f])if(N[d]===undefined)N[d]=B[f][d];else if(ehO(N[d])&&ehO(B[f][d]))N[d]={...B[f][d],...N[d]}}return JSON.stringify(o)}
  const nu=x=>{const y=Object.assign({},x);delete y.sd;delete y.dd;delete y.ad;return canon(y)};(o.proj||[]).forEach(p=>{const q=(B.proj||[]).find(q=>q.n===p.n),M=new Map();if(!q)return;q.b.forEach(x=>{if(x.sd||x.dd||x.ad)M.set(nu(x),(M.get(nu(x))||[]).concat(x))});if(M.size)p.b=p.b.map(x=>(M.get(nu(x))||[]).shift()||x)});return JSON.stringify(o)}
@@ -2279,7 +2281,8 @@ function apply(docs){const N={},A={};let fut=0;
  else{const B={},T={};let mu=false,bv=null,vl=false;const nv={},apg=apagouTudo(VC(P.core),N.core);
   for(const k of new Set([...Object.keys(P),...Object.keys(N)])){const r=P[k],t=N[k],v=VC(r);
    if(!t){if(v)B[k]=T[k]=v.j;continue}
-   if(v&&t.i===v.i){B[k]=T[k]=v.j;/* este aparelho acabou de se atualizar: lê de novo o que foi gravado por um app mais novo que o anterior daqui (va), para não tomar por apagado o que o anterior não conhecia */if(CL.b.va&&/^(reg-|ev-|core$)/.test(k)&&t.p>=CL.b.va&&t.j!==v.j){T[k]=t.j;mu=true;nv[k]={c:{...v,j:t.j,...(t.q?{q:t.q}:{})},e:((r&&r.e)||[]).filter(x=>x!==v)}}continue}
+   if(v&&t.i===v.i){B[k]=T[k]=v.j;/* este aparelho acabou de se atualizar: lê de novo o que foi gravado por um app mais novo que o anterior daqui (va), para não tomar por apagado o que o anterior não conhecia */if(CL.b.va&&/^(reg-|ev-|core$)/.test(k)&&t.p>=CL.b.va&&t.j!==v.j){T[k]=t.j;mu=true;nv[k]={c:{...v,j:t.j,...(t.q?{q:t.q}:{})},e:((r&&r.e)||[]).filter(x=>x!==v)}}
+    /* apagaram tudo num app antigo, e este mês só tinha o que ele não conhece: para ele já estava vazio, e por isso não o regravou */if(apg===2&&/^reg-/.test(k)){const o=JSON.parse(T[k]);let n=0;for(const f in PVE)if(f in o){n+=Object.keys(o[f]||{}).length;delete o[f]}if(n&&Object.values(o).every(x=>!x||typeof x==='object'&&!Object.keys(x).length)){T[k]=JSON.stringify(o);mu=true}}continue}
    const E=(r&&r.e)||[],H=' '+t.h+' ',viu=i=>t.i===i||H.includes(' '+i+' '),q=E.map(x=>viu(x.i)).lastIndexOf(true);
    if(q<0&&v&&(' '+v.h+' ').includes(' '+t.i+' ')&&!(r.c&&t.i===r.c.i&&v!==r.c&&!CL.tx)){B[k]=T[k]=v.j;continue}/* chegou atrasada: já passei por ela */
    const b=q>=0?E[q]:r&&r.c&&(CL.tx&&t.n>r.c.n||viu(r.c.i))?r.c:null;if(q>=0&&t.i===E[q].i){/* é o que eu mesmo mandei */if(CL.tx){r.c=E[q];r.e=E.slice(q+1)}else{E[q].ok=1;r.e=E.slice(q)}B[k]=T[k]=E[q].j;continue}
@@ -2304,11 +2307,12 @@ async function initCloud(){if(CL.st==='local')return;let db=null,uid=null;
 function liga(uid,m){CL.tx=!!(CL.col.firestore&&CL.col.firestore.runTransaction);CL.ro=false;CL.ready=false;CL.docs=null;CL.wr=null;CL.gr=[];CL.nt=CL.ct=0;CL.hd=0;CL.off=false;CL.su={};CL.vA=null;
  if(!CL.b||CL.b.uid!==uid){if(m==='reab'&&!CL.b&&lsG('life-antes-conta')!==null)lsS('life-rec-dono','c');/* cópia feita pelo app antigo, que não dizia de quem era */CL.b={uid,p:{},m};baseG()}setSt('load')}
 // acompanha a conta (Claude ou Firebase): o que muda em outro aparelho chega aqui; conta vazia recebe os dados deste aparelho
+const chega=(docs,fb)=>{if(docs.keys){CL.kp=docs.keys;delete docs.keys}CL.docs=docs;recebe(fb)};
 function cloudWatch(fb){const eu=deQuem(),tm=setTimeout(()=>{if(!CL.ready)setSt('slow')},10000);
  const f=snap=>{if(!eu())return;const md=snap.metadata||{};
   // cópia guardada pelo navegador ou gravação a caminho: espera a resposta da conta (o aparelho já tem tudo em 'life')
   if(md.fromCache||md.hasPendingWrites)return;clearTimeout(tm);
-  const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});if(docs.keys){CL.kp=docs.keys;delete docs.keys}CL.docs=docs;recebe(fb)},er=e=>{clearTimeout(tm);if(!eu())return;fail(e);/* o Firestore encerra a escuta depois de um erro: sem isto, nada mais chegaria até reabrir o app */clearTimeout(CL.rw);if(!CL.ro)CL.rw=setTimeout(()=>{if(eu()&&CL.col)cloudWatch(fb)},(e&&e.code)==='resource-exhausted'?6e5:6e4)};
+  chega(poeDocs(snap),fb)},er=e=>{clearTimeout(tm);if(!eu())return;fail(e);/* o Firestore encerra a escuta depois de um erro: sem isto, nada mais chegaria até reabrir o app */clearTimeout(CL.rw);if(!CL.ro)CL.rw=setTimeout(()=>{if(eu()&&CL.col)cloudWatch(fb)},(e&&e.code)==='resource-exhausted'?6e5:6e4)};
  CL.unsub=CL.tx?CL.col.onSnapshot({includeMetadataChanges:true},f,er):CL.col.onSnapshot(f,er)}
 const novas=D=>!CL.b||!!CL.b.m||Object.keys(D).some(k=>{const r=k.startsWith('v4-')&&CL.b.p[k.slice(3)],i=D[k]&&D[k].i;return k.startsWith('v4-')&&!(r&&[r.c,...(r.e||[])].some(x=>x&&x.i===i))});
 function recebe(fb){clearTimeout(CL.rt);if(velha()||!CL.docs||!CL.col)return;
@@ -2558,7 +2562,7 @@ const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marca
 function velha(){const e=lsG('life-ep');if(e===CL.ep)return false;if(!e){lsS('life-ep',CL.ep);return false}
  // outra aba está trocando de pessoa: espera acabar (se ela fechou no meio, a trava já está livre)
  if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(!x||x[0]!=='!')return;if(parou()){CL.ep=x;rele();const m=retoma();if(lsG('life-sai'))limpaFB(1);go({pg:'home',sub:null});if(m)toast(m)}else lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
- CL.ep=e;FBU=null;rele();if(!accFlag())limpaFB();
+ CL.ep=e;FBU=null;if(ABR)abreFim();rele();if(!accFlag())limpaFB();
  setTimeout(()=>{$('toast').style.display='none';go({pg:'home'});const u=FB&&FB.auth.currentUser;if(accFlag()&&u&&!FBU)accState(u)},0);return true}
 const novaEp=()=>{CL.ep=novoId();lsS('life-ep',CL.ep)},dorme=ms=>new Promise(r=>setTimeout(r,ms));
 // uma aba de cada vez. Sem navigator.locks (ou se a trava não vier em 6 s, aba congelada): 'life-trava' = id:hora, conferida depois de um instante; vale por 4 s
@@ -7274,7 +7278,7 @@ const AREAS={saude:['sa','heart','Saúde',[['food','Alimentação'],['gym','Trei
 let WLK=null;const wakeWant=()=>!!V.timer||(V.rid!=null&&V.rst!=null);
 async function wakeSet(on){try{if(on&&!WLK&&navigator.wakeLock&&document.visibilityState==='visible'){WLK=await navigator.wakeLock.request('screen');WLK.addEventListener('release',()=>{WLK=null})}else if(!on&&WLK){const w=WLK;WLK=null;await w.release()}}catch(e){WLK=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWant())wakeSet(true)});
-function render(){PGM=null;EVM=new Map();Promise.resolve().then(()=>{EVM=null});today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
+function render(){PGM=null;EVM=new Map();Promise.resolve().then(()=>{EVM=null});today=iso(new Date());document.body.classList.toggle('abr',!!ABR);if(ABR){for(const k in CHS)delete CHS[k];const a=$('app');a.className=WID?'wmode':'';PGM=undefined;EVM=null;a.innerHTML=abrView();return}if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
  if(WID){app.className='wmode';html=widPage()}
  else if(tutVe()){app.className='tmode';html=tutView()}
  else if(V.su){app.className='';html=setupView()}
@@ -8265,6 +8269,7 @@ setTimeout(ofAuto,2500);document.addEventListener('visibilitychange',()=>{if(doc
 const FBC={apiKey:"AIzaSyAkX9IgauVZZ0qhGRbnHhU8ElPeTFsQhg8",authDomain:"life-plus-6aa3a.firebaseapp.com",projectId:"life-plus-6aa3a",storageBucket:"life-plus-6aa3a.firebasestorage.app",messagingSenderId:"481785135133",appId:"1:481785135133:web:e7f56e217bffca7bf186f4"};
 let FB=null,FBU=null,FBP=null,ACE='',ACB=0;
 const accOn=()=>!!FBC&&!window.claude;
+let REAB=false;
 const accFlag=v=>{try{if(v===undefined)return localStorage.getItem('life-acc')==='1';if(v)localStorage.setItem('life-acc','1');else localStorage.removeItem('life-acc')}catch(e){return false}};
 let LIMPA=null;
 // termina a saída que ficou pela metade: sem isto, tocar em Entrar abriria a sessão de quem saiu
@@ -8288,12 +8293,25 @@ async function accGo(kind){if(!accOn()||ACB||velha())return;const em=String(($('
   // a conta ligou ou está ligando (accState): dali em diante quem confere é troca()
   if(!eu()&&!FBU&&!accFlag()){deNovo();return}if(FBU||F.auth.currentUser)accFlag(1);V.acp=''}catch(e){if(!eu()){if(kind!=='reset'&&!FBU&&!accFlag())deNovo();return}if(kind!=='reset')lsS('life-sep',null);V.acl=null;ACE=accErr(e)}ACB=0;render()}
 // entrou ou saiu (inclusive ao abrir o app já logado)
-function accState(u){if(velha())return;if(u&&!FB){fbLoad().then(()=>{if((FB.auth.currentUser||{}).uid===u.uid)accState(u)},()=>{});return}if(u){if(FBU&&FBU.uid===u.uid)return;FBU=u;accFlag(1);ACE='';accStart(u)}else{if(FBU){accStop();if(semDono())accFlag(0)/* a sessão acabou antes de ligar: os dados daqui continuam sem dono */}else{/* app antigo com a sessão vencida: os dados são de alguém, mas não se sabe de quem */if(accFlag()&&!CL.b&&hadLocal&&!S.demo&&lsG('life-acc-novo')!=='1'){CL.b={uid:'?',p:{},m:'reab'};baseG()}accFlag(0);/* foi ao Google pela página e voltou sem entrar (o navegador bloqueia esse caminho) */if(lsG('life-acc-novo')==='1'){lsS('life-acc-novo',null);lsS('life-sep',null);ACE='O Google não completou a entrada neste navegador. Use e-mail e senha: funciona igual.'}}FBU=null;REAB=false;if(CL.st==='load')setSt('local');softRender()}}
-let REAB=accOn()&&accFlag();
-async function accStart(u){accStop(true);const vale=()=>FBU===u&&!!FB&&(FB.auth.currentUser||{}).uid===u.uid,ok=await troca(u.uid,vale);if(ok===null||!vale())return;if(ok==='?'){deNovo();return}const novo=!REAB||lsG('life-acc-novo')==='1';REAB=false;lsS('life-acc-novo',null);lsS('life-sep',null);V.acl=V.acq=V.acr=null;
+function accState(u){if(velha())return;if(u&&!FB){fbLoad().then(()=>{if((FB.auth.currentUser||{}).uid===u.uid)accState(u)},()=>{});return}if(u){if(FBU&&FBU.uid===u.uid)return;FBU=u;accFlag(1);ACE='';accStart(u)}else{if(FBU){accStop();if(semDono())accFlag(0)/* a sessão acabou antes de ligar: os dados daqui continuam sem dono */}else{/* app antigo com a sessão vencida: os dados são de alguém, mas não se sabe de quem */if(accFlag()&&!CL.b&&hadLocal&&!S.demo&&lsG('life-acc-novo')!=='1'){CL.b={uid:'?',p:{},m:'reab'};baseG()}accFlag(0);/* foi ao Google pela página e voltou sem entrar (o navegador bloqueia esse caminho) */if(lsG('life-acc-novo')==='1'){lsS('life-acc-novo',null);lsS('life-sep',null);ACE='O Google não completou a entrada neste navegador. Use e-mail e senha: funciona igual.'}}FBU=null;REAB=false;if(CL.st==='load')setSt('local');if(ABR)abreFim();softRender()}}
+// entrar em conta que não é a dona do que está aberto: enquanto a conta não responde, nada muda no aparelho e a tela é "Abrindo sua conta…", sem exemplo e sem onde anotar (o que se anotasse iria para a pessoa errada ou sumiria).
+// Só com a resposta na mão os dados trocam de lugar, e a tela já abre com os dela. ABR: 0 = não, 1 = abrindo, 2 = demorou ou falhou. 'life-abr' faz a próxima abertura começar por esta tela
+let ABR=0,ABN=0,ABU=null,ABT=0;
+const abreFim=()=>{ABR=0;ABN++;clearTimeout(ABT);if(ABU){try{ABU()}catch(e){}ABU=null}lsS('life-abr',null)},
+ abreLenta=()=>{if(ABR===1){ABR=2;render()}},
+ abrir1=()=>{ABR=1;clearTimeout(ABT);ABT=setTimeout(abreLenta,8000);lsS('life-abr','1');render()},
+ abrView=()=>`<div class="abrv" role="status"><span aria-hidden="true">${ic('cloud','l')}</span><h1 class="pt">${ABR===2?'Sua conta ainda não abriu':'Abrindo sua conta…'}</h1><p class="mut">${ABR===2?'Confira a internet. Continuo tentando, e nada mudou neste aparelho.':FBU&&FBU.email?esc(FBU.email):'Um instante.'}</p>${ABR===2?`<button class="p w" onclick="abreDeNovo()">Tentar de novo</button><button class="w" onclick="abreVolta()">Voltar sem entrar</button>`:''}</div>`;
+function abreDeNovo(){abrir1();if(FBU)accStart(FBU);else fbLoad().then(()=>{const u=FB&&FB.auth.currentUser;if(u&&!FBU)accState(u)},abreLenta)}
+function abreVolta(){lsS('life-sep','?');lsS('life-acc-novo',null);REAB=false;fechaSes();accStop();ACE='';go({pg:'home',sub:CONV()?'convite':null});toast('Você não entrou. Nada mudou neste aparelho.')}
+const colDe=u=>FB.db.collection('users').doc(u.uid).collection('data'),poeDocs=snap=>{const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});return docs};
+// a primeira resposta da conta, sem mexer em nada daqui. Erro (rede, limite do dia): tenta de novo sozinho
+const leAntes=(u,vale)=>new Promise(ok=>{const pede=()=>{if(!vale())return;const C=colDe(u),f=snap=>{const md=snap.metadata||{};if(!vale()||md.fromCache||md.hasPendingWrites)return;if(ABU){ABU();ABU=null}ok(poeDocs(snap))},er=()=>{if(!vale())return;ABU=null;abreLenta();setTimeout(pede,1e4)};ABU=C.firestore&&C.firestore.runTransaction?C.onSnapshot({includeMetadataChanges:true},f,er):C.onSnapshot(f,er)};pede()});
+async function accStart(u){accStop(true);if(ABU){try{ABU()}catch(e){}ABU=null}const n=++ABN,vale=()=>n===ABN&&FBU===u&&!!FB&&(FB.auth.currentUser||{}).uid===u.uid;let docs=null;
+ if(CL.b&&CL.b.uid?CL.b.uid!==u.uid:!(REAB&&hadLocal&&!S.demo)){abrir1();docs=await leAntes(u,vale);if(!vale())return}
+ const ok=await troca(u.uid,vale);if(ok===null||!vale())return;abreFim();if(ok==='?'){deNovo();return}const novo=!REAB||lsG('life-acc-novo')==='1';REAB=false;lsS('life-acc-novo',null);lsS('life-sep',null);V.acl=V.acq=V.acr=null;
  if(!ok){lsS('life-sep','?');FBU=null;accFlag(0);ACE=temLoc()?'Este aparelho já guarda anotações de alguém que o usava sem conta. Toque em “Abrir essas anotações” e leve-as para uma conta antes.':'Este aparelho guarda dados de outra pessoa que ainda não estão na conta dela, e não há espaço para separá-los. Entre na conta anterior e saia por ela.';setSt('local');fechaSes();render();return}
  if(novo&&CONV()){lsS('life-conv',null);go({pg:'home',sub:null})}
- CL.col=FB.db.collection('users').doc(u.uid).collection('data');liga(u.uid,novo?'novo':'reab');cloudWatch(true);render()}
+ CL.col=colDe(u);liga(u.uid,novo?'novo':'reab');cloudWatch(true);if(docs)chega(docs,true);render()}
 function accStop(keep){if(CL.unsub){try{CL.unsub()}catch(e){}CL.unsub=null}clearTimeout(CL.tmr);clearTimeout(CL.rt);clearTimeout(CL.rw);clearTimeout(CL.rtm);clearTimeout(CL.st2);CL.tmr=0;CL.wr=null;CL.docs=null;CL.kp=null;if(!keep){CL.col=null;CL.ready=false;setSt('local')}}
 // a chave da IA segue a conta (assim o outro aparelho já vem ligado). Só manda se existe aqui; apagou = 'g' quando apagada de propósito
 function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk');if(g||apagou==='g')CL.col.doc('keys').set({g:g||''},{merge:true}).catch(()=>{})}
@@ -8302,7 +8320,7 @@ function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk')
 function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.g);if(k.p){const off=S.ofx||lsG('life-pgx');if(!off&&!lsG('life-pgc')&&lsS('life-pgc',k.p))setTimeout(ofAuto,1500);if((off||lsG('life-pgc'))&&CL.col&&FBU)CL.col.doc('keys').set({p:''},{merge:true}).catch(()=>{})}}catch(e){}}
 // sair apaga tudo deste aparelho: antes, confere se a conta recebeu tudo. f=1: a pessoa já sabe o que vai perder e quer sair assim mesmo
 // encerra a sessão que não chegou a ligar nada neste aparelho. Com a marca 'f', se o app fechar antes, ela é encerrada na próxima abertura
-function fechaSes(){FBU=null;SAIT=0;accFlag(0);lsS('life-sai','f');if(FB)limpaFB(1);else saiFB().catch(()=>{})}
+function fechaSes(){abreFim();FBU=null;SAIT=0;accFlag(0);lsS('life-sai','f');if(FB)limpaFB(1);else saiFB().catch(()=>{})}
 // fecha o Firebase e apaga a cópia que ele guarda no aparelho; o próximo login começa do zero
 // sair desliga a conta antes de deixar a marca 'f'; se o aparelho está ligado a uma conta, ela é de quem entrou depois, e a sessão não se encerra. Com 'c', só falta a cópia
 function limpaFB(sai){const F=FB;if(!F)return;if(accFlag()&&lsG('life-sai')==='f')lsS('life-sai','c');sai=sai&&!accFlag()&&lsG('life-sai')!=='c';FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
@@ -8348,7 +8366,7 @@ const acrMsg=()=>V.acr?`<p role="status" style="margin:0 0 10px"><b>Enviamos um 
 async function accSenha(){if(!FBU||!FBU.email||!FB||ACB)return;const eu=deQuem(),em=FBU.email;ACB=1;ACE='';render();let er='';try{FB.auth.languageCode='pt-BR';await FB.auth.sendPasswordResetEmail(em)}catch(e){er=accErr(e)}if(!eu())return;ACB=0;if(er)ACE=er;else V.acr=em;render()}
 function accDe(x){const k=V.acq;V.acl=x;accGo(k)}
 // ao abrir: quem já entrou antes continua conectado
-if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slow')),50)}
+if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>{setSt('slow');abreLenta()}),50)}
 
 /* ---- ajustes: IA e atualização ---- */
 const APPV='2026.12.31-4';
@@ -8961,10 +8979,10 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);{const m=retoma();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
+if(!hadLocal)lsS('life-ord','1');VZ=JSON.stringify(V);{const m=retoma();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(accOn()&&accFlag()){REAB=true;if(!hadLocal||lsG('life-abr')==='1')ABR=1,ABT=setTimeout(abreLenta,8000)}else lsS('life-abr',null);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
- try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
+ try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){const t0=Date.now(),go1=()=>{if(ABR||accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}q.delete('add');history.replaceState(null,'','?'+q.toString());U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
 else{try{const g=sessionStorage.getItem('life-wgo');if(g){sessionStorage.removeItem('life-wgo');const o=JSON.parse(g);if(o&&o.pg){V.su=0;go(o)}}}catch(e){}}
 if(RUIM)setTimeout(()=>toast('Não consegui ler os dados salvos. Eles foram guardados à parte, em Cópia de segurança.'),300);
 // fora do claude.ai os dados ficam no aparelho: pede ao navegador para não apagá-los sozinho
@@ -9099,4 +9117,5 @@ CONCLUÍDO 189) Widget combinado que não existe no aparelho explica como montar
 230) Alimentação, água, sono e peso (auditoria). Desfazer tira só o que a ação fez: save() guarda como S ficou logo depois dela (UD, EMA) e voltaS() junta com o que mudou depois; mexeram na mesma coisa, vale a de agora: gasto, conta, tarefa ou registro que a ação mudou e que depois mudou de novo ou foi apagado fica como está, com o saldo e a marca de paga, e o app avisa (jaMudou, ficaCom); água desconta só o que a ação pôs. Meta de peso: quem chega ou passa até 2 kg recebe “Passar para manter o peso”; mais que isso, manter ou novo alvo; o objetivo só muda com um toque (alvoFase). Ritmo e previsão só com 21 dias de pesagens e a última com até 14 dias. “Dentro da meta” é 90% a 105% em toda tela (naMeta); menos de 3 dias é “poucos registros”; médias de comida e água usam os 7 dias terminados antes de hoje (dias7), como a IA. Refeição pronta de mesmo nome com outros itens pergunta antes de trocar. Alimento criado de novo com o mesmo nome atualiza os valores, e Meus alimentos permite editar. Apagar do diário um prato do cardápio devolve o “Comi”. Pesagem mais de 10% diferente de outra em 14 dias pede confirmação. Antes das 5h a comida entra como lanche.
 231) Velocidade. leFundo() lê os textos do extrato aos poucos depois de abrir e recomeça a cada troca de pessoa (zeraV). EVM guarda a conta do mês e o catHist só durante um desenho; evm() joga fora se S.ev foi trocado no meio. O Extrato desenha só as linhas de perto, e xrLe()/xrPoe() mantêm a linha no lugar. Nome como “constructor” passa por tem(). Restaurar uma cópia mantém S.ofx.
 232) Troca de pessoa que aguenta fechar o app em qualquer gravação. mv() grava no lugar novo antes de apagar do antigo; localVai() ('life-sepv'), localUsa() ('life-usa' = etapa) e saiFim() ('life-sai' 'v' = falta trazer as anotações sem conta) são retomadas por retoma() ao abrir. O login só liga a conta com a resposta de agora em 'life-sep' ('m' são meus, '1' de outra pessoa, '0' não havia nada, '?' mudou de dono): sem ela, com algo no aparelho, encerra a sessão e pergunta de novo (deNovo). Quem troca os dados sem conta por outros chama outroDono(). Testes: 'corte em cada gravação', 'login em andamento', 'memória cheia'.
+233) Entrar com a conta lenta. Conta que não é a dona do que está aberto: a tela é 'Abrindo sua conta…' (ABR, abrView), sem exemplo e sem onde anotar, e nada muda no aparelho até a primeira resposta (leAntes); só então troca() e liga(), de uma vez. Demorou 8 s ou caiu: tentar de novo, ou voltar sem entrar. 'life-abr' faz a próxima abertura começar por essa tela. Quem já é dono do que está aberto continua anotando sem esperar. 'Apagar tudo' num app antigo: o mês que só tem campos que ele não conhece também sai. Testes que dependem do dia: rode com o relógio em 01/01, 03/01, 28/02 e 31/03.
 -->
