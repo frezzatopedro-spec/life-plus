@@ -17,7 +17,7 @@ const PG={
  'Fluxo':["go({pg:'fin',tab:2,sub:null})",{'para onde foi':['t:^Para onde foi$',['-',400,440],['-',400,440]]}],
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
  'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[530,530,530],[560,560,560]]}],
- 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
+ 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:\\d+ de \\d+( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
  'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'atualizar':['b:^Atualizar o app',[1120,1120,1120],[1165,1165,1165]]}],
  'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[880,880,880],[880,880,880]]}],
  'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}],
