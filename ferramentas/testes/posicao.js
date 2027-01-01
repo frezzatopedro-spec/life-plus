@@ -17,9 +17,9 @@ const PG={
  'Fluxo':["go({pg:'fin',tab:2,sub:null})",{'para onde foi':['t:^Para onde foi$',['-',400,440],['-',400,440]]}],
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
  'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[400,400,400],[400,400,400]]}],
- 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
- 'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'atualizar':['b:^Atualizar o app',[1120,1120,1120],[1165,1165,1165]]}],
- 'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[880,880,880],[880,880,880]]}],
+ 'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:\\d+ de \\d+( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
+ 'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'ajustes':['b:^Ajustes',[640,640,640],[640,640,640]]}],
+ 'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[915,915,915],[960,960,960]]}],// três grupos com título
  'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}],
  // por último: põe um gasto importado sem categoria. O total e as contas atrasadas ficam na primeira tela; a pergunta vem logo depois
  'Dinheiro com pergunta':["if(S.setup&&S.banks.length&&!S.ev.some(e=>e.i&&/ANA EXEMPLO/.test(e.t)))S.ev.push({d:addDays(today,-2),t:'PIX ENVIADO ANA EXEMPLO',v:-350,r:false,c:'outros',i:1});go({pg:'fin',tab:0,sub:null})",{'total':['.dq-n',['-',240,240],['-',240,240]],'contas atrasadas':['t:conta(s)? atrasada',['-',300,300],['-',300,300]],'pergunta':['t:^O que é este gasto\\?$',['-',540,540],['-',540,540]]}]
@@ -37,7 +37,7 @@ const SAIU=[
  ['Projetos',['cheia'],/togTask\(1,8|Tarefa 8 /,'“Para fazer” mostra 5 tarefas, não 6; as outras em “Ver todas as tarefas”'],
  ['Fluxo',['vazia'],/ Ver \w+ de \d{4}$/,'sem lançamento nenhum, os 6 meses vazios não aparecem; as setas de mês continuam']];
 // o que mudou de lugar com o mesmo comando tem de estar na página
-const VIROU=[['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],
+const VIROU=[['Menu',"go({pg:'home',sub:'dados'})"],['Overview','ofAbre()'],['Menu','ofAbre()'],['Alimentação','go({edit:true})'],['Início',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],['Ajustes',"go({pg:'home',sub:'dados',anc:'aj-conta'})"],
  // visual novo: as setas, o mês e as linhas mudaram de rótulo; o comando continua
  ...["fxNav('nutri',-1)", "fxNav('nutri',1)", "folhaAbre('nutri')", "comerJa()", "go({sub:'agua'})", "go({sub:'sono'})", "go({sub:'peso'})", "go({sub:'semana'})", "go({sub:'rec'})", "go({sub:'mp'})", "addWater(1)"].map(j=>['Alimentação',j]),
  // visual novo: as setas, o mês e as linhas mudaram de rótulo; o comando continua
@@ -52,7 +52,7 @@ function acha(a){const v=e=>{const b=e.getBoundingClientRect();return b.width&&b
  if(a==='topo'){const s=Q('.strk')[0]||Q('.aib')[0];return s.nextElementSibling?Math.round(s.nextElementSibling.getBoundingClientRect().top):'-'}
  const r=/^[bt]:/.test(a)&&new RegExp(a.slice(2),'i'),e=!r?[...document.querySelectorAll(a)].find(v):Q(a[0]==='b'?'button':'*').find(x=>v(x)&&!x.closest('.strk,.aib,.bar0')&&r.test(tx(x))&&(a[0]==='b'||![...x.children].some(c=>r.test(tx(c)))));
  return e?Math.round(e.getBoundingClientRect().bottom):'-'}
-function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();document.querySelectorAll('#app details').forEach(d=>d.open=true);document.querySelectorAll('.aib').forEach(d=>d.classList.add('ab'));
+function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();document.querySelectorAll('#app details').forEach(d=>d.open=true);document.querySelectorAll('.aib').forEach(d=>d.classList.add('ab'));/* os botões da tabela aparecem com ela tocada */document.querySelectorAll('.tbl input').forEach(e=>{e.focus();e.blur()});scrollTo(0,0);
  const R=[...document.querySelectorAll('#app button,#app a,#app input,#app select,#app textarea,#app summary')].map(e=>[e.tagName.toLowerCase(),['onclick','onchange','oninput','href','id'].map(k=>e.getAttribute(k)||'').join('|'),(e.getAttribute('aria-label')||h(e)||e.getAttribute('placeholder')||'').slice(0,80),e.checkVisibility&&!e.checkVisibility()?0:1]);
  return R}
 (async()=>{const s=await B.servidor(),nav=await B.playwright().chromium.launch(),erros=[],BASE=(!GRAVAR||SO)&&fs.existsSync(ARQ)?JSON.parse(fs.readFileSync(ARQ,'utf8')):{},NOVA={};let n=0;
@@ -71,7 +71,7 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     const ch=x=>x.slice(0,3).join("§").replace(/Versão [\d.-]+/,"Versão"),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
     for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].split(';').some(y=>y.startsWith(js))),`${k}: ninguém mais chama ${js}`);
-    for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
+    for(const a of O.t)ok(txt.includes(a)||p==='Início'&&/^já ven/.test(a)&&/(está atrasada|estão atrasadas)( e .{3,12} hoje)?\. Já pagou\?|Venceu .{5,40} juros\. Já pagou\?/.test(txt)/* no Início, só no Plano do dia */||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
  if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(Object.assign(BASE,NOVA)).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
  }finally{await nav.close();s.fecha()}
