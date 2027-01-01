@@ -55,7 +55,8 @@ function exame(){const r=[],de=document.documentElement;
  document.querySelectorAll('#app .t,#app .d,#app .f>span,#app button span,#app .rstat span').forEach(e=>{if(!v(e))return;for(const n of e.childNodes){if(n.nodeType!==3||/\S{20}/.test(n.data))continue;for(const m of n.data.matchAll(/(?<![A-Za-zÀ-ú])[A-Za-zÀ-ú]{3,14}(?![A-Za-zÀ-ú])/g)){const g=document.createRange();g.setStart(n,m.index);g.setEnd(n,m.index+m[0].length);const R=[...g.getClientRects()].filter(b=>b.width);if(R.length>1&&R[R.length-1].top>R[0].top+4)r.push('palavra partida: '+m[0])}}});
  return[...new Set(r)]}
 
-(async()=>{const sv=await servidor(),nav=await playwright().chromium.launch();let n=0,mal=0;if(fotos)fs.mkdirSync(fotos,{recursive:true});
+module.exports={TELAS,WIDS};// contraste.js usa a mesma lista
+if(require.main===module)(async()=>{const sv=await servidor(),nav=await playwright().chromium.launch();let n=0,mal=0;if(fotos)fs.mkdirSync(fotos,{recursive:true});
  const CEN=rapido?[['demo',390,'light']]:[['demo',320,'light'],['demo',390,'dark'],['vazio',360,'light'],['pesado',320,'light'],['pesado',430,'dark']];
  for(const [dados,largura,tema] of CEN){const a=await abrir(nav,sv.url,{dados:dados==='pesado'?'demo':dados,largura,tema});if(dados==='pesado')await a.page.evaluate(pesado);
   for(const [nome,rota,faz] of TELAS){if(so&&!nome.includes(so))continue;n++;a.erros.length=0;let R;
