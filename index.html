@@ -2729,7 +2729,7 @@ const mv=(k,o,d)=>{const v0=lsG(k+o),w=lsG(k+d);if(v0===null)return true;
 function emenda(v,w){try{const a=desfia(v),b=desfia(w);if(a.j===b.j||a.v.includes(b.v[0]))return v;if(b.v.includes(a.v[0]))return w;const x=JSON.parse(a.j),y=JSON.parse(b.j);if(!ehO(y))return v;if(!ehO(x))return w;const X=normal(semExemplo(x)),Y=normal(semExemplo(y));return vazio(Y)?v:vazio(X)?w:JSON.stringify(completa(...(x.demo?[Y,X]:[X,Y])))}catch(e){return v}}
 // 'life' é a última a sair e a primeira a voltar: sem ela, o app abre como novo. 'life-sepv': a mudança começou; se o app fechar, retoma() termina (versão antiga do app não a conhece, mas vê 'life-sep'='1' e as chaves '@local', e não deixa entrar)
 const SAEM=DONO.slice().reverse(),sepFim=()=>{lsS('life-sep',null);lsS('life-sepv',null)};
-function localVai(){if(lsG('life-sepv')===null&&(DONO.some(k=>lsG(k+'@local')!==null)||!lsS('life-sepv','1')))return false;
+function localVai(){if(lsG('life-sepv')===null&&(DONO.some(k=>k!=='life-cara'/* só um aviso já lido: sobra dele não é dado de ninguém */&&lsG(k+'@local')!==null)||!lsS('life-sepv','1')))return false;
  if(SAEM.every(k=>mv(k,'','@local')))return true;DONO.forEach(k=>mv(k,'@local',''));lsS('life-sepv',null);return false}
 function localVolta(){let n=0;DONO.forEach(k=>{if(lsG(k+'@local')!==null&&mv(k,'@local',''))n=1});return n}
 // anotações guardadas de quem usava sem conta: abrir sem entrar em nenhuma. O que está aberto agora sai do lugar antes, e nunca se junta: se é de uma conta, vai para '@uid'; se não é de ninguém, troca de lugar com elas
