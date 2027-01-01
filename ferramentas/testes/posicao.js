@@ -67,7 +67,7 @@ function acoes(){const h=e=>(e.innerText||e.textContent||'').replace(/\s+/g,' ')
     const ch=x=>x.slice(0,3).join("§").replace(/Versão [\d.-]+/,"Versão"),T=new Map(X.map(x=>[ch(x),x[3]]));
     for(const a of O.a){const y=T.get(ch(a));ok(y!==undefined||SAIU.some(([q,cs,r])=>p===q&&cs.includes(c)&&r.test(a[1]+' '+a[2])),`${k}: sumiu ${a[0]} “${a[2]}” (${a[1].slice(0,70)})`);if(y===0&&a[3])ok(false,`${k}: “${a[2]}” está na página, mas não dá para ver nem abrindo o que está recolhido`)}
     for(const[q,js]of VIROU)if(q===p)ok(X.some(x=>x[1].startsWith(js)),`${k}: ninguém mais chama ${js}`);
-    for(const a of O.t)ok(txt.includes(a)||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
+    for(const a of O.t)ok(txt.includes(a)||p==='Início'&&/^já ven/.test(a)&&/(está atrasada|estão atrasadas)( e .{3,12} hoje)?\. Já pagou\?|Venceu .{5,40} juros\. Já pagou\?/.test(txt)/* no Início, só no Plano do dia */||p==='Planejar'&&a==='contas atrasadas'&&/venceram|atrasadas somam/.test(txt)/* em Planejar, uma vez só */,`${k}: o aviso “${a}” não está à vista`)}
    if(E.length)erros.push(...E.slice(0,3));await ctx.close()}
  if(GRAVAR){fs.writeFileSync(ARQ,'{\n'+Object.entries(Object.assign(BASE,NOVA)).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');console.log('Base gravada: '+ARQ)}
  }finally{await nav.close();s.fecha()}
