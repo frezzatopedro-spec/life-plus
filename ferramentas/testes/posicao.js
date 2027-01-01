@@ -13,16 +13,16 @@ const PG={
  'Alimentação':["go({pg:'saude',tab:0,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'busca':['#fq',[560,560,560],[560,560,560]]}],
  'Treino':["go({pg:'saude',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'começar':['b:^Começar treino$',['-',490,490],['-',490,490]],'montar':['b:^Montar meu treino$',[430,'-','-'],[430,'-','-']]}],
  'Dia de treino':["go({pg:'saude',tab:1,sub:null,day:'Qua'})",{'primeira série':['.sets button',['-',590,590],['-',600,600]]}],
- 'Overview':["go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'contas atrasadas':['t:conta(s)? atrasada',['-',530,530],['-',530,530]],'anotar gasto':['b:^Anotar gasto$',['-',780,780],['-',780,780]],'contas':['t:^Contas bancárias$',['-',850,1000],['-',850,1000]]}],
+ 'Overview':["go({pg:'fin',tab:0,sub:null})",{'total':['.dq-n',['-',240,240],['-',240,240]],'contas atrasadas':['t:conta(s)? atrasada',['-',300,300],['-',300,300]],'anotar gasto':['b:^Anotar gasto$',['-',380,380],['-',380,380]],'contas':['t:^Contas bancárias$',['-',540,540],['-',540,540]]}],
  'Fluxo':["go({pg:'fin',tab:2,sub:null})",{'para onde foi':['t:^Para onde foi$',['-',400,440],['-',400,440]]}],
  'Ativos':["go({pg:'fin',tab:3,sub:null})",{'patrimônio':['t:^Patrimônio líquido$',[250,250,250],[250,250,250]]}],
- 'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[530,530,530],[560,560,560]]}],
+ 'Planejar':["go({pg:'fin',tab:1,sub:null})",{'começo':['topo',[250,250,250],[250,250,250]],'anotar':['b:^Anotar entrada ou conta$',[400,400,400],[400,400,400]]}],
  'Projetos':["go({pg:'proj',sub:null,pj:null})",{'começo':['topo',[250,250,250],[250,250,250]],'novo projeto':['b:^Novo projeto$',[480,480,480],[480,480,480]],'primeiro projeto':['b:tarefas feitas( ·|$)|Sem tarefas',['-',660,700],['-',660,715]]}],
  'Menu':["go({pg:'home',sub:null,menu:true})",{'busca':['#mq',[180,180,180],[180,180,180]],'última área':['t:^Projetos$',[480,480,480],[480,480,480]],'atualizar':['b:^Atualizar o app',[1120,1120,1120],[1165,1165,1165]]}],
  'Ajustes':["go({pg:'home',sub:'dados',menu:false})",{'conta':['t:^Conta e login$|^Conta$',[250,250,250],[250,250,250]],'apagar tudo, por último':['b:^Apagar tudo',[880,880,880],[880,880,880]]}],
  'Projeto aberto':["go({pg:'proj',sub:null,pj:S.proj.length?0:null})",{'primeiro bloco':['#blk0',['-',550,550],['-',570,570]]}],
  // por último: põe um gasto importado sem categoria. O total e as contas atrasadas ficam na primeira tela; a pergunta vem logo depois
- 'Dinheiro com pergunta':["if(S.setup&&S.banks.length&&!S.ev.some(e=>e.i&&/ANA EXEMPLO/.test(e.t)))S.ev.push({d:addDays(today,-2),t:'PIX ENVIADO ANA EXEMPLO',v:-350,r:false,c:'outros',i:1});go({pg:'fin',tab:0,sub:null})",{'total':['.hj .big',['-',565,565],['-',565,565]],'contas atrasadas':['t:conta(s)? atrasada',['-',530,530],['-',530,530]],'pergunta':['t:^O que é este gasto\\?$',['-',900,900],['-',900,900]]}]
+ 'Dinheiro com pergunta':["if(S.setup&&S.banks.length&&!S.ev.some(e=>e.i&&/ANA EXEMPLO/.test(e.t)))S.ev.push({d:addDays(today,-2),t:'PIX ENVIADO ANA EXEMPLO',v:-350,r:false,c:'outros',i:1});go({pg:'fin',tab:0,sub:null})",{'total':['.dq-n',['-',240,240],['-',240,240]],'contas atrasadas':['t:conta(s)? atrasada',['-',300,300],['-',300,300]],'pergunta':['t:^O que é este gasto\\?$',['-',540,540],['-',540,540]]}]
 };
 // ações que mudaram de propósito: [página, casos, como reconhecer, por quê]
 const SAIU=[

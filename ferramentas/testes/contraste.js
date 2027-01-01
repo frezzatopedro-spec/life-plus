@@ -70,7 +70,7 @@ function coleta([ESTILO,ESCONDE]){let CS=document.getElementById('cx-h');if(!CS)
 
 // ===== mede uma tela já aberta =====
 async function mede(pg,cdp,w){
- const foto=async h=>png(Buffer.from((await cdp.send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true,clip:{x:0,y:0,width:w,height:h,scale:1}})).data,'base64'));
+ const foto=async h=>png(Buffer.from((await cdp.send('Page.captureScreenshot',{format:'png',optimizeForSpeed:true,clip:{x:0,y:0,width:w,height:h,scale:1},captureBeyondViewport:true})).data,'base64'));
  const D=await pg.evaluate(coleta,[ESTILO,ESCONDE]),T=await foto(D.alt);let H=null;if(D.opa){await pg.evaluate(t=>{document.getElementById('cx-h').textContent+=t},SEM);H=await foto(D.alt)}
  const mal=[],des=[],pt=(I,p)=>I.at(Math.min(I.w-1,Math.max(0,Math.round(p[0]))),Math.min(I.h-1,Math.max(0,Math.round(p[1]))));
  for(const o of D.O){let v;
