@@ -8206,14 +8206,16 @@ const ocupado=()=>document.hidden||!!document.querySelector('dialog[open]')||!!(
 // fica 20 s à vista (contados com o app na tela); depois continua em Ajustes
 function updPronta(){UPR=true;toast('Versão nova pronta');$('updb').style.display='';clearTimeout(tm);const conta=()=>{if(document.hidden)return;document.removeEventListener('visibilitychange',conta);if($('updb').style.display==='none')return;clearTimeout(tm);tm=setTimeout(()=>{$('toast').style.display='none'},20000)};document.addEventListener('visibilitychange',conta);conta()}
 const noPrazo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(no,ms))]);
-async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');clearTimeout(tm);if(UPD)return;UPD=true;const eu=deQuem(),onde=()=>JSON.stringify({...snap(),y:0}),de=onde();let m;try{m=await updVe()}catch(e){m=`Sem resposta da rede. O app continua na versão ${APPV}`}UPD=false;if(!eu())return;if(m)toast(m);else if(onde()!==de||ocupado())updPronta();else location.reload()}
+// a instalação falhou: foi falta de espaço? Tenta guardar 4 MB (o app tem perto de 3) e apaga em seguida
+async function cheio(){let r=false;try{const c=await caches.open('lp-prova');await c.put('prova',new Response(new Uint8Array(4e6)))}catch(e){r=e.name==='QuotaExceededError'}try{await caches.delete('lp-prova')}catch(e){}return r}
+async function updNow(){if(navigator.onLine===false){toast('Sem internet agora. Tente quando conectar.');return}toast('Atualizando…');clearTimeout(tm);if(UPD)return;UPD=true;const eu=deQuem(),onde=()=>JSON.stringify({...snap(),y:0}),de=onde();let m;try{m=await updVe()}catch(e){m=`${e===1&&await cheio()?'Falta espaço no aparelho para a versão nova. Libere espaço e tente de novo':'Sem resposta da rede'}. O app continua na versão ${APPV}`}UPD=false;if(!eu())return;if(m)toast(m);else if(onde()!==de||ocupado())updPronta();else location.reload()}
 // devolve o que dizer à pessoa, ou nada quando é só recarregar
 async function updVe(){const t=await noPrazo(fetch('sw.js?v='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.text():''),10000),k=(t.match(/const V='(lifeplus-\w+)'/)||[])[1];if(!k)throw 0;
  const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(),ver=async x=>x&&x.ok?((await x.text()).match(/const APPV='([^']+)'/)||[])[1]:'',tem=()=>caches.match('./index.html',{cacheName:k}).then(ver),diz=v=>v===APPV?`Você já está na versão mais nova (${APPV})`:'';
  // sem sw.js não há cópia: só recarrega depois de a página nova chegar inteira
  if(!r){const v=await noPrazo(fetch('./?v='+Date.now(),{cache:'no-store'}).then(ver),20000);if(!v)throw 0;return diz(v)}
  let v=await tem();
- if(!v||r.installing||r.waiting){await noPrazo(r.update(),10000);const w=r.installing||r.waiting;if(w)await new Promise((ok,no)=>{setTimeout(ok,90000);/* rede lenta: o sw.js continua sozinho */const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no();w.addEventListener('statechange',f);f()});v=await tem();
+ if(!v||r.installing||r.waiting){await noPrazo(r.update(),10000);const w=r.installing||r.waiting;if(w)await new Promise((ok,no)=>{setTimeout(ok,90000);/* rede lenta: o sw.js continua sozinho */const f=()=>w.state==='activated'?ok():w.state==='redundant'&&no(1)/* não conseguiu guardar */;w.addEventListener('statechange',f);f()});v=await tem();
   // sem cópia: ou o sistema apagou a desta mesma versão (volta na próxima abertura), ou a nova ainda não chegou a todo lugar. A página da rede diz qual
   if(!v){v=await noPrazo(fetch('./?v='+Date.now(),{cache:'no-store'}).then(ver),20000);if(!v)throw 0;if(v!==APPV)return`A versão nova ainda está chegando. Tente de novo em alguns minutos`}}
  return diz(v)}
