@@ -124,6 +124,8 @@ nav button.on .i{stroke-width:2.4}
 #toast{position:fixed;left:16px;right:16px;bottom:78px;max-width:488px;margin:auto;background:var(--ink);color:var(--bg);padding:8px 8px 8px 14px;border-radius:14px;display:none;align-items:center;gap:8px;z-index:9;font-size:15px}
 #toast span{flex:1}
 #toast button{background:var(--bg);color:var(--ink);border:0;min-height:38px}
+.abrv{min-height:88vh;min-height:88dvh;display:flex;flex-direction:column;justify-content:center}.abrv>.cd{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:400px;margin:0 auto;padding:32px 20px 24px;border-radius:24px;text-align:center}.abrv .ab-i{display:grid;place-items:center;width:72px;height:72px;border-radius:24px;background:linear-gradient(135deg,var(--ac-g1),var(--ac-g2));color:var(--ac-gt)}.abrv .ab-i .i{width:34px;height:34px}.abrv h1.pt{margin:8px 0 0;font-size:26px;text-wrap:balance}.abrv p{margin:0;overflow-wrap:anywhere}.abrv .ab-b{width:120px;height:6px;margin-top:8px;border-radius:99px;overflow:hidden;background:var(--ac-t)}.abrv .ab-b i{display:block;width:40%;height:100%;border-radius:99px;background:var(--ac-ink);animation:abrb 1.3s ease-in-out infinite alternate}@keyframes abrb{to{transform:translateX(150%)}}@media(prefers-reduced-motion:reduce){.abrv .ab-b i{animation:none;transform:translateX(75%)}}.abrv .bts{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:8px}.abrv .bts button{min-height:48px}
+body.abr #timer,body.abr #toast{display:none!important}
 #timer{position:fixed;left:16px;right:16px;bottom:78px;max-width:488px;margin:auto;background:var(--bg);border:2px solid var(--sa);border-radius:16px;padding:10px 12px;z-index:8;display:none}
 /* Nesta letra, algarismos de largura igual (tabular-nums) também alargam o ponto, a vírgula e os dois-pontos: “R$ 1 . 400 , 00”. Só no cronômetro, que muda a cada segundo, e nele os dois-pontos ficam de fora (.dp) */
 #timer b{font-size:18px;font-variant-numeric:tabular-nums}#timer .dp{font-variant-numeric:normal}
@@ -2104,7 +2106,7 @@ function normalize(){const D=blank();
  S.goal=Object.assign({},D.goal,S.goal);['peso','alt','idade','ativ','aj','prot','gord'].forEach(k=>{const v=S.goal[k],n=typeof v==='number'||typeof v==='string'&&v.trim()?+v:NaN;S.goal[k]=isFinite(n)?n:D.goal[k]});if(S.goal.sexo!=='F')S.goal.sexo='M';if(!(+S.goal.prot>=1&&+S.goal.prot<=2.5))S.goal.prot=1.8;if(!(+S.goal.alvo>=30&&+S.goal.alvo<=300))delete S.goal.alvo;else S.goal.alvo=Math.round(+S.goal.alvo*10)/10;
  {const g=S.goal,lim=(k,a,b)=>{if(g[k]===undefined)return;const v=typeof g[k]==='boolean'||g[k]===null?NaN:Math.round(+g[k]);if(v>=a&&v<=b)g[k]=v;else delete g[k]};lim('mk',800,8000);['mp','mc','mf'].forEach(k=>g.mk?lim(k,0,1500):delete g[k]);lim('ag',500,6000);lim('tr',0,7);if(g.an!==undefined&&+g.an!==g.alvo)delete g.an;if(g.mnr!==1||S.setup)delete g.mnr}
  WK.forEach(d=>{S.week[d]=Array.isArray(S.week[d])?S.week[d].map(String):[]});
- S.banks=S.banks.filter(b=>b&&typeof b==='object').map(b=>{const a=Array.isArray(b.a)?b.a.map(x=>Array.isArray(x)?{n:String(x[0]),v:+x[1]||0,i:Math.round((+x[1]||0)/(1+(+x[2]||0)/100))}:Object.assign({n:String(x.n||''),v:+x.v||0,i:+x.i||0},typeof x.ty==='string'&&x.ty?{ty:x.ty.slice(0,20)}:{},typeof x.st==='string'&&x.st?{st:x.st.slice(0,20)}:{},typeof x.in==='string'&&x.in?{in:x.in.slice(0,30)}:{})):undefined,t=b.t||(a?'i':'c');const o={n:String(b.n||'Conta'),t,v:+b.v||0,u:typeof b.u==='string'?b.u:'',a:a||(t==='i'?[]:undefined)};if(t!=='i'&&diaOk(b.sd)&&b.sd<=addDays(today,1)&&new Date(b.sd+'T12:00:00Z').toISOString().slice(0,10)===b.sd)o.sd=b.sd;if(t==='d'&&+b.lim>0)o.lim=Math.round(+b.lim*100)/100;return normOf(b,o)});
+ S.banks=S.banks.filter(b=>b&&typeof b==='object').map(b=>{const a=Array.isArray(b.a)?b.a.map(x=>Array.isArray(x)?{n:String(x[0]),v:+x[1]||0,i:Math.round((+x[1]||0)/(1+(+x[2]||0)/100))}:Object.assign({n:String(x.n||''),v:+x.v||0,i:+x.i||0},typeof x.ty==='string'&&x.ty?{ty:x.ty.slice(0,20)}:{},typeof x.st==='string'&&x.st?{st:x.st.slice(0,20)}:{},typeof x.in==='string'&&x.in?{in:x.in.slice(0,30)}:{})):undefined,t=b.t||(a?'i':'c');const o={n:String(b.n||'Conta'),t,v:+b.v||0,u:typeof b.u==='string'?b.u:'',a:a||(t==='i'?[]:undefined)};if(b.sx>0&&b.sx<1e6)o.sx=Math.round(b.sx);if(t!=='i'&&diaOk(b.sd)&&b.sd<=addDays(today,1)&&new Date(b.sd+'T12:00:00Z').toISOString().slice(0,10)===b.sd)o.sd=b.sd;if(t==='d'&&+b.lim>0)o.lim=Math.round(+b.lim*100)/100;return normOf(b,o)});
  S.ev=S.ev.filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)).map(e=>{const o={d:e.d,t:String(e.t||''),v:+e.v||0,r:!!e.r,c:CATN[e.c]?e.c:guessCat(e.t,+e.v||0)};if(o.r&&+e.n>=2&&+e.n<=120)o.n=Math.round(+e.n);if(o.r&&!o.n&&/^\d{4}-\d{2}$/.test(e.end)&&e.end>=o.d.slice(0,7))o.end=e.end;if(e.i){o.i=1;if(typeof e.k==='string'&&/^\w{4,24}$/.test(e.k))o.k=e.k;if(o.k&&e.kd)o.kd=1;if(/^[prd]$/.test(e.co))o.co=e.co;if(e.nr===1)o.nr=1;if(typeof e.or==='string'&&e.or.length<600&&orDe(e)!==e)o.or=e.or;if(o.k&&e.ig)o.ig=e.ig===2?2:1;if(o.ig&&Array.isArray(e.nj)){const L=e.nj.filter(x=>typeof x==='string'&&/^\w{1,14}$/.test(x)).slice(-24);if(L.length)o.nj=L}if(o.k&&typeof e.kp==='string'&&/^\w{1,12}$/.test(e.kp))o.kp=e.kp}if(e.due&&!o.r&&o.v<0)o.due=1;if(!o.r&&typeof e.sk==='string'&&e.sk)o.sk=e.sk;if(!o.i&&o.v>0&&/^\d{4}-\d{2}-\d{2}$/.test(e.nr))o.nr=e.nr;if(Array.isArray(e.ik)){const L=e.ik.filter(x=>typeof x==='string'&&/^\d{4}-\d{2}#/.test(x)).slice(-24);if(L.length)o.ik=L}if(!o.i&&Array.isArray(e.kb)){const h=x=>x.slice(x.indexOf('|')),L=e.kb.filter(x=>typeof x==='string'&&/^\w{4,24}\|\w{1,14}$/.test(x)).filter((x,i,A)=>A.findIndex(y=>h(y)===h(x))===i).slice(-24);if(L.length)o.kb=L}if(typeof e.ac==='string'&&e.ac)o.ac=e.ac.slice(0,40);if(XN[e.x])o.x=e.x;if(typeof e.fc==='string'&&e.fc)o.fc=e.fc.slice(0,40);if(e.cc&&o.ac)o.cc=1;if(!o.r&&diaOk(e.ad))o.ad=e.ad;if(+e.ab>0&&!o.r)o.ab=Math.round(+e.ab*100)/100;if(o.r&&Number.isInteger(e.dd)&&e.dd<=31&&e.dd>+o.d.slice(8,10))o.dd=e.dd;if(Number.isInteger(e.q)&&e.q>1&&e.q<1000)o.q=e.q;return o});
  evNum();
  if(S.demo||!/^(x|\d{4}-\d{2}-\d{2})$/.test(S.exm))S.exm=''; // x: a pessoa quis ficar com os exemplos
@@ -2216,16 +2218,15 @@ const JK={banks:{n:'n',id:'of',d:{a:{n:'n'}}},goals:{n:'n'},proj:{n:'n'},combo:{
 // lançamentos: junta mês a mês; mês que a conta não mudou fica como está aqui, na mesma ordem
 // kd = a pessoa mudou algo nele. o lançamento do banco com o mesmo id (e.k) nos dois lados é um só, mesmo que a pessoa tenha mudado nome, categoria ou data num deles
 // o anotado à mão não tem id: é o mesmo se está igual em dia, nome e valor, ou se tem a mesma marca do banco (e.ik), e os dois lados partiram do mesmo. Assim o app guardar o id do banco num aparelho não repete o que a pessoa editou no outro
-function casaEv(b,m,t,J=junta3){const R=new Map(),ps=(ch,so)=>{const I=L=>{const M=new Map();(L||[]).forEach(e=>{const k=e&&!R.has(e)&&ch(e);if(k)M.set(k,M.has(k)?null:e)});return M},A=I(m),C=I(t);if(!A.size||!C.size)return;const B=I(b);
-  A.forEach((e,k)=>{const f=C.get(k);if(!e||!f||igual(e,f))return;const p=B.get(k);if(!p&&!so(e,f))return;const r=J(p||undefined,e,f),v=!p&&!!e.kd!==!!f.kd?Object.assign({},e.kd?e:f):r;
+function casaEv(b,m,t){const R=new Map(),ps=(ch,so)=>{const I=L=>{const M=new Map();(L||[]).forEach(e=>{const k=e&&!R.has(e)&&ch(e);if(k)M.set(k,M.has(k)?null:e)});return M},A=I(m),C=I(t);if(!A.size||!C.size)return;const B=I(b);
+  A.forEach((e,k)=>{const f=C.get(k);if(!e||!f||igual(e,f))return;const p=B.get(k);if(!p&&!so(e,f))return;const r=junta3(p||undefined,e,f),v=!p&&!!e.kd!==!!f.kd?Object.assign({},e.kd?e:f):r;
    // a resposta “São dois gastos” dada no outro lado vem junto
    if(!p&&(e.ig||f.ig)){v.ig=e.ig===1||f.ig===1?1:2;const N=[...new Set([...(e.nj||[]),...(f.nj||[])])].sort().slice(-24);if(N.length)v.nj=N}[p,e,f].forEach(x=>x&&R.set(x,v))})},ik0=e=>!e.i&&Array.isArray(e.ik)&&e.ik[0]||'';
  ps(e=>e.k,()=>true);ps(e=>!e.i&&pk(e),(e,f)=>!!ik0(e)&&ik0(e)===ik0(f));ps(ik0,()=>false);
  const tr=L=>(L||[]).map(e=>R.get(e)||e);return R.size?[tr(b),tr(m),tr(t)]:[b,m,t]}
 // e.co que falta num dos lados (versão do app que não o conhece): se dia, texto, valor e categoria são os mesmos, é o mesmo lançamento, e a marca volta
 function casaCo(...A){const N=new Map(),k=e=>pk(e)+'|'+e.c+'|'+(e.k||'');let f=0;A.forEach(L=>(L||[]).forEach(e=>{if(!e||!e.i)return;if(!e.co)f=1;else if(N.get(k(e))!=='p')N.set(k(e),e.co)}));return f&&N.size?A.map(L=>(L||[]).map(e=>{const c=e&&e.i&&!e.co&&N.get(k(e));return c?Object.assign({},e,{co:c}):e})):A}
-// J: volta3 quando é o Desfazer, com os três lados daqui: a marca que falta foi a ação que pôs, e não volta
-function juntaEv(b,m,t,J=junta3){if(J===junta3)[b,m,t]=casaCo(b,m,t);[b,m,t]=casaEv(b,m,t,J);const G=L=>{const M=new Map();(L||[]).forEach(e=>{const k=String(e.d).slice(0,7);M.has(k)?M.get(k).push(e):M.set(k,[e])});return M},B=G(b),A=G(m),C=G(t),o=[];
+function juntaEv(b,m,t){[b,m,t]=casaEv(...casaCo(b,m,t));const G=L=>{const M=new Map();(L||[]).forEach(e=>{const k=String(e.d).slice(0,7);M.has(k)?M.get(k).push(e):M.set(k,[e])});return M},B=G(b),A=G(m),C=G(t),o=[];
  for(const k of new Set([...A.keys(),...[...C.keys()].sort()]))o.push([k,A.has(k)&&igual(A.get(k),C.get(k))?A.get(k):junta3(B.get(k)||[],A.get(k)||[],C.get(k)||[])]);
  const fica=new Map(o.filter(([k,L])=>L===A.get(k))),R=[],ja=new Set();(m||[]).forEach(e=>{const k=String(e.d).slice(0,7);if(fica.has(k))R.push(e);else if(!ja.has(k)){ja.add(k);R.push(...o.find(x=>x[0]===k)[1])}});
  o.forEach(([k,L])=>{if(!A.has(k))R.push(...L)});return R}
@@ -2236,7 +2237,7 @@ function juntaOf(b,m,t,o){const X=L=>(Array.isArray(L&&L.banks)?L.banks:[]).filt
  const D=new Set();for(const d in o.od||{})(Array.isArray(o.od[d])?o.od[d]:[]).forEach(z=>{const k=String(z).split('|')[0];if(k)D.add(k)});
  if(D.size&&o.ev){(b.ev||[]).forEach(e=>{if(e&&e.k)D.delete(e.k)});o.ev=o.ev.filter(e=>!(e&&e.k&&D.has(e.k)&&!e.nj))}return o}
 // b, m e t são S inteiros
-function juntaS(b,m,t,J=junta3){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev,J):J(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
+function juntaS(b,m,t,J=junta3){const o={};for(const k of new Set([...Object.keys(m),...Object.keys(t)])){const v=k==='ev'?juntaEv(b.ev,m.ev,t.ev):J(b[k],m[k],t[k],JK[k]);if(v!==undefined)o[k]=v}
  // conta paga num aparelho e dita como "falta pagar" no outro: vale a paga
  for(const x in o.paid||{})if(!o.paid[x]){const q=[m,t].find(z=>tem(z.paid,x)&&z.paid[x]!==tem(b.paid,x));if(q)o.paid[x]=q.paid[x]}
  return juntaOf(b,m,t,o)}
@@ -2315,7 +2316,7 @@ function traz(){if(velha())return true;baseZ();const raw=lsG('life');if(!raw||ra
  else S=juntaS(normal(B),S,o);normalize();
  const n=baseL(o,v[0],t);if(n&&CL.b&&n.uid===CL.b.uid){if(!n.m)delete CL.b.m;for(const k in n.p){const r=CL.b.p[k],v=VC(r),w=VC(n.p[k]);if(!r)CL.b.p[k]=n.p[k];else if(w&&(!v||w.n>v.n))CL.b.p[k]={c:w,e:(r.e||[]).filter(x=>!x.ok)}}}else if(n&&!CL.b)CL.b=n;acerta();return true}
 function histG(){if(S.banks.length){const T=Math.round(total()*100)/100;if(S.hist[today]!==T)S.hist[today]=T}}
-function save(){if(velha())return;if(!CL.b&&CL.lt&&lsG('life-base'))try{CL.b=baseL(normal(JSON.parse(CL.lt)),CL.va.split(' ')[0],CL.lt)}catch(e){}
+function save(){if(lsG('life-ep')!==CL.ep&&CL.lt&&CL.lt!==JSON.stringify(S)&&velha()){/* outra aba trocou de pessoa neste instante */setTimeout(()=>toast('Este aparelho mudou de pessoa. O que você fez agora não foi anotado.'),700);return}if(velha())return;if(!CL.b&&CL.lt&&lsG('life-base'))try{CL.b=baseL(normal(JSON.parse(CL.lt)),CL.va.split(' ')[0],CL.lt)}catch(e){}
  traz();planoGuarda();histG();pgGuarda();const j=JSON.stringify(S),mu=j!==CL.lt;
  /* fim da ação que tem Desfazer: o que vier depois não é dela */if(!EMA)marcaU(j);
  if(mu)baseG(j); // antes de 'life': se o app fechar no meio, a base continua valendo
@@ -2374,7 +2375,7 @@ function forma(P,T,X){const quais=(O,g)=>Object.keys(O).filter(k=>k.startsWith(g
  for(const k in P){const v=VC(P[k]);if(v&&T[k]!==undefined&&(v.j===T[k]||k==='core'&&deVelha(k,v.j)===T[k])/* campo de carona não é motivo para regravar */&&!(/^(proj|rec)/.test(k)&&quais(X,k.slice(0,3))!==quais(T,k.slice(0,3))))v.j=X[k]||VAZIO(k)}}
 // parte gravada por uma versão do app que não conhece o plano do dia (sem p): o que ela não sabe guardar não foi apagado nem mudado pela pessoa. b: o texto da base
 // alguém tocou em "Apagar tudo" depois da minha base (v)? Aí o que falta na parte do mês foi apagado, mesmo que um app antigo a tenha regravado. S.apg fica em core, que o app antigo guarda como veio; se foi ele que apagou, a configuração (setup) deixou de estar feita
-function apagouTudo(v,t){if(!v||!t||t.i===v.i||(' '+v.h+' ').includes(' '+t.i+' '))return false;const g=(j,r)=>(j.match(r)||[])[1]||'',A=/"apg":"([a-z0-9]*)"/i,U=/"setup":(true)/;return g(v.j,A)!==g(t.j,A)||!!g(v.j,U)&&!g(t.j,U)}
+function apagouTudo(v,t){if(!v||!t||t.i===v.i||(' '+v.h+' ').includes(' '+t.i+' '))return false;const g=(j,r)=>(j.match(r)||[])[1]||'',A=/"apg":"([a-z0-9]*)"/i,U=/"setup":(true)/;return g(v.j,U)&&!g(t.j,U)?2:g(v.j,A)!==g(t.j,A)?1/* pode ser o Desfazer */:0}
 const PVE={pln:1,pgd:2,pl:3,wx:4,esf:4};// campo de cada dia → a versão (p) que passou a conhecê-lo
 function deVelha(k,j,b,p){p=p||0;if(k.startsWith('ev-'))return p<4?deVelhaEv(j,b):j;const X=Object.keys(PVE).filter(f=>p<PVE[f]);if(k==='core'&&X.some(f=>j.includes(`"${f}":`))){/* o app antigo guarda aqui o que recebeu na parte do mês e não conhece: vale o de lá */const o=JSON.parse(j);X.forEach(f=>{delete o[f]});return JSON.stringify(o)}if(!b||!/^(reg-|proj)/.test(k)||p&&k[0]==='p'||!/"(pln|pgd|pl|wx|esf|sd|dd|ad)":/.test(b))return j;const o=JSON.parse(j),B=JSON.parse(b);if(k[0]==='r'){for(const f of X)if(B[f]){const N=o[f]||(o[f]={});for(const d in B[f])if(N[d]===undefined)N[d]=B[f][d];else if(ehO(N[d])&&ehO(B[f][d]))N[d]={...B[f][d],...N[d]}}return JSON.stringify(o)}
  const nu=x=>{const y=Object.assign({},x);delete y.sd;delete y.dd;delete y.ad;return canon(y)};(o.proj||[]).forEach(p=>{const q=(B.proj||[]).find(q=>q.n===p.n),M=new Map();if(!q)return;q.b.forEach(x=>{if(x.sd||x.dd||x.ad)M.set(nu(x),(M.get(nu(x))||[]).concat(x))});if(M.size)p.b=p.b.map(x=>(M.get(nu(x))||[]).shift()||x)});return JSON.stringify(o)}
@@ -2424,7 +2425,8 @@ function apply(docs){const N={},A={};let fut=0;
  else{const B={},T={};let mu=false,bv=null,vl=false;const nv={},apg=apagouTudo(VC(P.core),N.core);
   for(const k of new Set([...Object.keys(P),...Object.keys(N)])){const r=P[k],t=N[k],v=VC(r);
    if(!t){if(v)B[k]=T[k]=v.j;continue}
-   if(v&&t.i===v.i){B[k]=T[k]=v.j;/* este aparelho acabou de se atualizar: lê de novo o que foi gravado por um app mais novo que o anterior daqui (va), para não tomar por apagado o que o anterior não conhecia */if(CL.b.va&&/^(reg-|ev-|core$)/.test(k)&&t.p>=CL.b.va&&t.j!==v.j){T[k]=t.j;mu=true;nv[k]={c:{...v,j:t.j,...(t.q?{q:t.q}:{})},e:((r&&r.e)||[]).filter(x=>x!==v)}}continue}
+   if(v&&t.i===v.i){B[k]=T[k]=v.j;/* este aparelho acabou de se atualizar: lê de novo o que foi gravado por um app mais novo que o anterior daqui (va), para não tomar por apagado o que o anterior não conhecia */if(CL.b.va&&/^(reg-|ev-|core$)/.test(k)&&t.p>=CL.b.va&&t.j!==v.j){T[k]=t.j;mu=true;nv[k]={c:{...v,j:t.j,...(t.q?{q:t.q}:{})},e:((r&&r.e)||[]).filter(x=>x!==v)}}
+    /* apagaram tudo num app antigo, e este mês só tinha o que ele não conhece: para ele já estava vazio, e por isso não o regravou */if(apg===2&&/^reg-/.test(k)){const o=JSON.parse(T[k]);let n=0;for(const f in PVE)if(f in o){n+=Object.keys(o[f]||{}).length;delete o[f]}if(n&&Object.values(o).every(x=>!x||typeof x==='object'&&!Object.keys(x).length)){T[k]=JSON.stringify(o);mu=true}}continue}
    const E=(r&&r.e)||[],H=' '+t.h+' ',viu=i=>t.i===i||H.includes(' '+i+' '),q=E.map(x=>viu(x.i)).lastIndexOf(true);
    if(q<0&&v&&(' '+v.h+' ').includes(' '+t.i+' ')&&!(r.c&&t.i===r.c.i&&v!==r.c&&!CL.tx)){B[k]=T[k]=v.j;continue}/* chegou atrasada: já passei por ela */
    const b=q>=0?E[q]:r&&r.c&&(CL.tx&&t.n>r.c.n||viu(r.c.i))?r.c:null;if(q>=0&&t.i===E[q].i){/* é o que eu mesmo mandei */if(CL.tx){r.c=E[q];r.e=E.slice(q+1)}else{E[q].ok=1;r.e=E.slice(q)}B[k]=T[k]=E[q].j;continue}
@@ -2449,11 +2451,12 @@ async function initCloud(){if(CL.st==='local')return;let db=null,uid=null;
 function liga(uid,m){CL.tx=!!(CL.col.firestore&&CL.col.firestore.runTransaction);CL.ro=false;CL.ready=false;CL.docs=null;CL.wr=null;CL.gr=[];CL.nt=CL.ct=0;CL.hd=0;CL.off=false;CL.su={};CL.vA=null;
  if(!CL.b||CL.b.uid!==uid){if(m==='reab'&&!CL.b&&lsG('life-antes-conta')!==null)lsS('life-rec-dono','c');/* cópia feita pelo app antigo, que não dizia de quem era */CL.b={uid,p:{},m};baseG()}setSt('load')}
 // acompanha a conta (Claude ou Firebase): o que muda em outro aparelho chega aqui; conta vazia recebe os dados deste aparelho
+const chega=(docs,fb)=>{if(docs.keys){CL.kp=docs.keys;delete docs.keys}CL.docs=docs;recebe(fb)};
 function cloudWatch(fb){const eu=deQuem(),tm=setTimeout(()=>{if(!CL.ready)setSt('slow')},10000);
  const f=snap=>{if(!eu())return;const md=snap.metadata||{};
   // cópia guardada pelo navegador ou gravação a caminho: espera a resposta da conta (o aparelho já tem tudo em 'life')
   if(md.fromCache||md.hasPendingWrites)return;clearTimeout(tm);
-  const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});if(docs.keys){CL.kp=docs.keys;delete docs.keys}CL.docs=docs;recebe(fb)},er=e=>{clearTimeout(tm);if(!eu())return;fail(e);/* o Firestore encerra a escuta depois de um erro: sem isto, nada mais chegaria até reabrir o app */clearTimeout(CL.rw);if(!CL.ro)CL.rw=setTimeout(()=>{if(eu()&&CL.col)cloudWatch(fb)},(e&&e.code)==='resource-exhausted'?6e5:6e4)};
+  chega(poeDocs(snap),fb)},er=e=>{clearTimeout(tm);if(!eu())return;fail(e);/* o Firestore encerra a escuta depois de um erro: sem isto, nada mais chegaria até reabrir o app */clearTimeout(CL.rw);if(!CL.ro)CL.rw=setTimeout(()=>{if(eu()&&CL.col)cloudWatch(fb)},(e&&e.code)==='resource-exhausted'?6e5:6e4)};
  CL.unsub=CL.tx?CL.col.onSnapshot({includeMetadataChanges:true},f,er):CL.col.onSnapshot(f,er)}
 const novas=D=>!CL.b||!!CL.b.m||Object.keys(D).some(k=>{const r=k.startsWith('v4-')&&CL.b.p[k.slice(3)],i=D[k]&&D[k].i;return k.startsWith('v4-')&&!(r&&[r.c,...(r.e||[])].some(x=>x&&x.i===i))});
 function recebe(fb){clearTimeout(CL.rt);if(velha()||!CL.docs||!CL.col)return;
@@ -2474,31 +2477,91 @@ function act(fn,msg){U=JSON.stringify(S);UX=UD=null;EMA++;try{fn()}finally{EMA--
 // desfaz de b (depois da ação) para a (antes dela) sem perder o que mudou até s (agora). Mexeram na mesma coisa depois: vale a de agora. Lista do mesmo tamanho e na mesma ordem é comparada item a item, para um item mudado duas vezes não virar dois
 const nomeI=x=>Array.isArray(x)?x[0]:ehO(x)?x.n||x.t||'':x,mesmaL=(b,a,s)=>[b,a,s].every(Array.isArray)&&a.length===b.length&&s.length===b.length&&b.every((x,i)=>{const p=igual(x,a[i]),q=igual(x,s[i]);return p&&q||(p||!b.some(y=>igual(y,a[i])))&&(q||!b.some(y=>igual(y,s[i])))&&(p||q||x!==null&&typeof x==='object'&&(nomeI(x)===nomeI(a[i])||nomeI(x)===nomeI(s[i])))});
 // o que a ação editou e já não está como ela deixou (mudado de novo ou apagado depois): em a, o antigo dá lugar ao que a ação deixou, e a junção fica com o de agora. O que a ação apagou não tem par e volta. Itens iguais contam um a um
-// par: o mesmo id; ou o mesmo lugar e o nome ou quase tudo igual (num gasto, o nome ou dois entre dia, valor e categoria); ou, num gasto que trocou de lugar, dois entre dia, nome e valor. Na dúvida, não é par. P recebe os pares trocados
-function jaMudou(b,a,s,K={},P=[]){if(igual(a,b)||igual(b,s))return a;const cs=L=>{const M=new Map();L.forEach(x=>{const k=canon(x);M.set(k,(M.get(k)||0)+1)});return M},gasta=(M,x)=>{const k=canon(x),n=M.get(k)||0;if(n)M.set(k,n-1);return!!n},
-  so=(L,X)=>{const M=cs(X);return L.map((x,i)=>i).filter(i=>!gasta(M,L[i]))},A=so(a,b),B=so(b,a);if(!A.length||!B.length)return a;
- const F=cs(so(b,s).map(i=>b[i])),id=x=>ehO(x)&&K.id&&x[K.id]||'',ch=x=>id(x)?'#'+id(x):ehO(x)&&K.n&&x[K.n]||'',R=a.slice(),V=new Map(),W=new Set(),
+// par: o mesmo id; ou o mesmo lugar e o nome ou quase tudo igual (num gasto, o nome ou dois entre dia, valor e categoria); ou, num gasto que trocou de lugar, dois entre dia, nome e valor. Na dúvida, não é par
+// devolve V (índice em a -> índice em b, só os mudados), A e B (o que só há de um lado, pares inclusive)
+// cn: canon lembrado por objeto, só enquanto um Desfazer calcula (CN)
+let CN=null;const cn=x=>{if(!CN||!ehO(x))return canon(x);let t=CN.get(x);if(t===undefined)CN.set(x,t=canon(x));return t};
+function pares(a,b,K={}){const cs=L=>{const M=new Map();L.forEach(x=>{const k=cn(x);M.set(k,(M.get(k)||0)+1)});return M},so=(L,X)=>{const M=cs(X);return L.map((x,i)=>i).filter(i=>{const k=cn(L[i]),n=M.get(k)||0;if(n)M.set(k,n-1);return!n})},
+  A=so(a,b),B=so(b,a),V=new Map(),W=new Set();if(!A.length||!B.length)return{A,B,V};
+ const id=x=>ehO(x)&&K.id&&x[K.id]||'',
   dif=(x,y)=>[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!igual(x[k],y[k])).length,nm=(x,y)=>!!nomeI(x)&&nomeI(x)===nomeI(y),dois=(x,y)=>id(x)&&id(y),poe=(i,j)=>{V.set(i,j);W.add(j)},
   // ks: por quais nomes o item é procurado; só vale se há um único candidato dos dois lados
   por=(ks,f=()=>1)=>{const I=(L,X)=>{const M=new Map();L.forEach(i=>ks(X[i]).forEach(k=>M.has(k)?M.get(k).push(i):M.set(k,[i])));return M},Ma=I(A,a),Mb=I(B,b),um=(M,x,Y,u)=>{let r=-1;for(const k of ks(x))for(const j of M.get(k)||[])if(j!==r&&!u.has(j)&&f(x,Y[j])){if(r>=0)return-1;r=j}return r};
    for(const i of A)if(!V.has(i)){const j=um(Mb,a[i],b,W);if(j>=0&&um(Ma,b[j],a,V)===i)poe(i,j)}};
  por(x=>id(x)?[id(x)]:[]);if(K.ev)por(x=>[canon(Object.assign({},x,{q:0}))]);
  if(a.length===b.length){const BS=new Set(B);for(const i of A){const x=a[i],y=b[i];if(!V.has(i)&&BS.has(i)&&!W.has(i)&&!dois(x,y)&&(nm(x,y)||(ehO(x)&&ehO(y)?K.ev?(x.d===y.d)+(x.v===y.v)+(x.c===y.c)>1:dif(x,y)<2:typeof x==='string'&&A.length+B.length===2)))poe(i,i)}}
- por(K.ev?x=>[x.d+'|'+x.t,x.d+'||'+x.v,x.t+'|||'+x.v]:x=>nomeI(x)?[nomeI(x)]:[],(x,y)=>!dois(x,y));
- // “deste mês em diante” parte a conta em duas: se a nova mudou, a antiga continua terminando antes dela
- const nova=(x,y)=>K.ev&&y.r&&y.end&&y.end!==x.end&&B.some(j=>!W.has(j)&&b[j].r&&b[j].t===y.t&&F.get(canon(b[j])));
- V.forEach((j,i)=>{const x=a[i],y=b[j],k=ch(x);if(k&&k===ch(y)&&s.some(z=>ch(z)===k))return;if(nova(x,y)||gasta(F,y)){R[i]=y;P.push([x,y])}});return R}
-// gasto que fica com o valor da ação: o saldo que ela mexeu e a marca de paga ficam com ele
-function ficaCom(b,a,ev,P){const o=Object.assign({},a,{ev}),t=L=>(L||[]).reduce((n,e)=>n+cts(e.v),0),T=t(b.ev)-t(a.ev),k=t(P.map(p=>p[1]))-t(P.map(p=>p[0]));
- if(T&&k)o.banks=(a.banks||[]).map(x=>{const y=(b.banks||[]).find(z=>z.n===x.n),d=y?cts(y.v)-cts(x.v):0;return Math.abs(d)===Math.abs(T)?Object.assign({},x,{v:(cts(x.v)+k*d/T)/100}):x});
- o.paid=Object.assign({},a.paid);for(const[x,y]of P){const u=pk(x)+'|',w=pk(y)+'|';if(u===w)continue;for(const q in o.paid)if(q.startsWith(u))delete o.paid[q];for(const q in b.paid)if(q.startsWith(w))o.paid[q]=b.paid[q];o.ev=o.ev.map(e=>e.sk&&e.sk.startsWith(u)?Object.assign({},e,{sk:w+e.sk.slice(u.length)}):e)}return o}
+ por(K.ev?x=>[x.d+'|'+x.t,x.d+'||'+x.v,x.t+'|||'+x.v]:x=>nomeI(x)?[nomeI(x)]:[],(x,y)=>!dois(x,y));return{A,B,V}}
+function jaMudou(b,a,s,K={}){if(igual(a,b)||igual(b,s))return a;const{V}=pares(a,b,K);if(!V.size)return a;const F=new Map(),R=a.slice(),ch=x=>ehO(x)&&K.id&&x[K.id]?'#'+x[K.id]:ehO(x)&&K.n&&x[K.n]||'';pares(b,s,K).A.forEach(i=>{const k=cn(b[i]);F.set(k,(F.get(k)||0)+1)});
+ V.forEach((j,i)=>{const y=b[j],k=ch(a[i]),q=cn(y),n=F.get(q)||0;if(k&&k===ch(y)&&s.some(z=>ch(z)===k)||!n)return;F.set(q,n-1);R[i]=y});return R}
+/* ---- Desfazer: lançamentos, marcas de paga e saldos ----
+   Cada lançamento é seguido nos três momentos: x (antes da ação), y (logo depois dela), z (agora).
+   Ninguém mexeu depois: volta x. Mexeram: fica z inteiro, com a marca e o valor no saldo. Só a marca veio da ação: a marca sai, com o nome e o valor de agora.
+   Saldo = agora − o que a ação mudou + o que ficou dela. Saldo digitado ou do banco depois da ação (b.sx, b.sd, b.ou): fica o de agora. */
+// lista inteira de a casada com b: M (item -> item), N (o que só b tem)
+function casal(a,b){const{A,B,V}=pares(a,b,{id:'k',ev:1}),nA=new Set(A),nB=new Set(B),Q=new Map(),M=new Map();b.forEach((y,j)=>{if(nB.has(j))return;const k=cn(y);Q.has(k)?Q.get(k).push(y):Q.set(k,[y])});a.forEach((x,i)=>{if(!nA.has(i))M.set(x,Q.get(cn(x)).shift())});V.forEach((j,i)=>M.set(a[i],b[j]));const W=new Set(V.values());return{M,N:B.filter(j=>!W.has(j)).map(j=>b[j])}}
+// “deste mês em diante” parte a conta em duas: n é a parte nova de y
+const parteN=(x,y,N)=>x&&y&&y.r&&y.end&&y.end!==x.end?N.find(n=>n.r&&!n.n&&n.t===y.t&&n.d.slice(0,7)===mAdd(y.end,1)):undefined;
+// as chaves (e.sk) que falam de contas de a passam a falar das mesmas contas em b
+function lingua(a,b){const{M,N}=casal(a,b),T=new Map();M.forEach((y,x)=>{if(!x.r)return;const n=parteN(x,y,N);if(n||pk(x)!==pk(y))T.set(pk(x),[y,n])});
+ return L=>!T.size?L:L.map(e=>{if(!e.sk)return e;const i=e.sk.lastIndexOf('|'),t=T.get(e.sk.slice(0,i)),m=e.sk.slice(i+1);return t?Object.assign({},e,{sk:pk(t[1]&&m>t[0].end?t[1]:t[0])+'|'+m}):e})}
+// marcas de paga por lançamento: {mês: marca}. No que não repete, '*' é o mês dele (mudar a data não muda a marca)
+function marcasDe(o){const M=new Map();for(const k in o.paid){const i=k.lastIndexOf('|'),p=k.slice(0,i);if(!M.has(p))M.set(p,{});M.get(p)[k.slice(i+1)]=o.paid[k]}
+ return(...E)=>{const r={};E.forEach(e=>{const m=e&&M.get(pk(e));for(const k in m)r[!e.r&&k===e.d.slice(0,7)?'*':k]=m[k]});return r}}
+// contas com outro nome em b: {nome em a: nome em b}
+function nomesDe(a,b){const nm={};let n=0;if(a.banks.length===b.banks.length)a.banks.forEach((x,i)=>{const y=b.banks[i];if(x.t===y.t&&!b.banks.some(q=>q.n===x.n)&&!a.banks.some(q=>q.n===y.n)){nm[x.n]=y.n;n++}});return n?nm:null}
+const comNomes=(o,nm)=>{if(!nm)return o;const r=Object.assign({},o,{banks:o.banks.map(b=>tem(nm,b.n)?Object.assign({},b,{n:nm[b.n]}):b)});nomeia(r,nm);return r};
+// quanto cada lançamento pesa nos saldos de o, em centavos: [[conta, valor]]. O de antes do saldo digitado não pesa (igual a comSaldo)
+function pesos(o,L){const s=S;S=o;try{const B=new Map(o.banks.map(b=>[b.n,b])),N=cartN(),M=new Map();L.forEach(e=>{if(!e||e.r||e.i)return;const p=isPaid(e,e.d),c=isCart(e),r=[],poe=(n,v)=>{const b=B.get(n);if(b&&!(b.sd>(e.ad||e.d)))r.push([n,v])};if(e.ac&&(c||p))poe(e.ac,c?-cts(e.v):cts(e.v));if((p||!e.due&&e.d<today)&&fatPg(e)){const n=cardDe(e,null,N);if(n)poe(n,cts(e.v))}if(r.length)M.set(e,r)});return M}finally{S=s}}
+/* põe em o os lançamentos, as marcas de paga e os saldos depois de desfazer. G: um por lançamento seguido:
+   F = como ele fica (duas partes, se a conta foi dividida), m = marcas, k = 1 se fica como está agora, com a marca e o dinheiro */
+function voltaDin(b,a,s,o){// saldo digitado depois da ação: o que era de antes dele já está nele, também no que a ação tinha mudado
+ const ach=(q,n)=>q.banks.find(x=>x.n===n),mexeu=(y,z)=>z.sx!==y.sx||z.sd!==y.sd||z.ou!==y.ou,dig=new Map(s.banks.filter(z=>z.sd&&ach(b,z.n)&&mexeu(ach(b,z.n),z)).map(z=>[z.n,z.sd]));
+ if(dig.size)[a,b]=[a,b].map(q=>{const M=pesos(q,q.ev);return Object.assign({},q,{ev:q.ev.map(e=>{const d=(M.get(e)||[]).map(x=>dig.get(x[0])).filter(d=>d&&(e.ad||e.d)>=d)[0];return d?Object.assign({},e,{ad:addDays(d,-1)}):e})})});
+ const lb=lingua(b.ev,s.ev),eb=lb(b.ev),ea=lb(lingua(a.ev,b.ev)(a.ev)),C1=casal(ea,eb),C2=casal(eb,s.ev),X=new Map(),[mA,mB,mS]=[a,b,s].map(marcasDe),G=[],nova=new Map(),sai=new Set(),fica=new Set(),no=new Map(),usa=new Set(),junto=(...L)=>L.filter(Boolean);C1.M.forEach((y,x)=>X.set(y,x));
+ const dep=(x,y,z,zn)=>!z||!igual(y,z)||(!x||x.v!==y.v)&&!igual(mB(y),mS(z,zn)),poe=(x,y,z,zn,w,F,m,k)=>{const g={x,y,z,F,m,k,P:junto(z,zn,w)};[z,zn].forEach((e,i)=>{if(e){usa.add(e);no.set(e,F[i])}});G.push(g);return g};
+ C1.M.forEach((y,x)=>{const n=parteN(x,y,C1.N);if(n&&C2.M.get(y)&&!dep(null,n,C2.M.get(n))){nova.set(y,n);sai.add(n)}else if(n)fica.add(y)});
+ for(const y of eb){if(sai.has(y))continue;const x=X.get(y)||null,z=C2.M.get(y)||null,zn=parteN(y,z,C2.N),n=nova.get(y),mm=(...w)=>volta3(mB(y,n),mA(x),mS(z,zn,...w))||{};
+  if(n){/* a parte nova sai: a antiga vale até quando valia antes, com o que mudou nela depois e as marcas das duas */const w=C2.M.get(n),fim=e=>{if(!e||e.end!==y.end)return e;const r=Object.assign({},e);if(x.end)r.end=x.end;else delete r.end;return r};poe(x,y,z,zn,w,junto(igual(y,z)?x:fim(z),fim(zn)),mm(w),0);usa.add(w)}
+  else if(x&&igual(x,y))poe(x,y,z,zn,0,junto(z,zn),mm(),0);
+  else if(x&&z&&x.k&&x.k===y.k&&z.k===y.k)poe(x,y,z,0,0,[volta3(y,x,z)],mm(),0);
+  else if(fica.has(y)||dep(x,y,z,zn))poe(x,y,z,zn,0,junto(z,zn),mS(z,zn),1);
+  else poe(x,y,z,0,0,junto(x),x?mm():{},0)}
+ for(const x of ea)if(!C1.M.has(x))poe(x,null,null,0,0,[x],mA(x),0);
+ for(const z of C2.N)if(!usa.has(z))poe(null,null,z,0,0,[z],mS(z),0);
+ // ordem de agora; o que volta entra depois do vizinho que tinha
+ const gx=new Map(G.map(g=>[g.x,g])),V=new Map();let u=null;for(const x of ea){const g=gx.get(x);if(g.z)u=g.z;else if(g.F[0])V.has(u)?V.get(u).push(g.F[0]):V.set(u,[g.F[0]])}
+ const L=[...(V.get(null)||[]),...s.ev.flatMap(z=>junto(no.get(z),...(V.get(z)||[])))],K=new Set(),nv=new Map();
+ // chave repetida: cada um fica com a sua antes de receber as marcas
+ L.forEach((e,i)=>{if(!e.i&&K.has(pk(e))){const f=Object.assign({},e);delete f.q;let q=2;while(K.has(pk(f)+'#'+q))q++;f.q=q;nv.set(e,f);L[i]=f}K.add(pk(L[i]))});G.forEach(g=>{g.F=g.F.map(e=>nv.get(e)||e)});
+ const de=(F,m)=>F[1]&&F[0].end&&m>F[0].end?F[1]:F[0],T=new Map(),E=new Set([a,b,s].flatMap(q=>q.ev.map(pk)));for(const k in o.paid)if(E.has(k.slice(0,k.lastIndexOf('|'))))delete o.paid[k];
+ G.forEach(g=>{if(!g.F.length)return;g.P.forEach(e=>{if(e.r)T.set(pk(e),g.F)});for(const m in g.m){const f=de(g.F,m);o.paid[pk(f)+'|'+(m==='*'?f.d.slice(0,7):m)]=g.m[m]}});
+ o.ev=L.map(e=>{if(!e.sk)return e;const i=e.sk.lastIndexOf('|'),F=T.get(e.sk.slice(0,i)),m=e.sk.slice(i+1),k=F?pk(de(F,m))+'|'+m:e.sk;return k===e.sk?e:Object.assign({},e,{sk:k})});
+ // o pagamento avulso que fica continua valendo pela conta do mês
+ const fk=new Map(L.map((e,i)=>[e,o.ev[i]]));G.forEach(g=>{g.F=g.F.map(e=>fk.get(e)||e);if(g.k&&g.z&&g.z.sk&&s.paid[g.z.sk]!==undefined)o.paid[g.F[0].sk]=s.paid[g.z.sk]});
+ G.forEach(g=>{if(!g.F.length&&g.y&&o.pgs)delete o.pgs[pgE(g.y)]});const fed=new Set(Object.values(s.imap));o.banks=o.banks.map(r=>Object.assign({},r));
+ const[pA,pB,pS,pF]=[[a,ea],[b,eb],[s,s.ev],[o,o.ev]].map(([q,l])=>pesos(q,l));
+ const VV=new Map(),viv=(q,n)=>{if(!VV.has(q)){const s0=S;S=q;try{VV.set(q,fatDeve())}finally{S=s0}}return(VV.get(q)[n]||FAT0).viv};
+ o.banks.forEach(r=>{const n=r.n,[x,y,z]=[a,b,s].map(q=>ach(q,n));if(!x||!y||!z)return;if(mexeu(y,z)){r.v=z.v;return}const D=cts(x.v)-cts(y.v),li=fed.has(n);if(li&&!D){r.v=z.v;return}
+  const q=(M,e)=>{let t=0;for(const[k,v]of M.get(e)||[])if(k===n)t+=v;return t};let t=0,todos=1,n0=0;
+  G.forEach(g=>{const ax=q(pA,g.x),by=q(pB,g.y);if(ax!==by){n0++;if(!g.k)todos=0}if(li){if(g.k)t+=by-ax;return}t+=by-ax+g.F.reduce((m,e)=>m+q(pF,e),0)-g.P.reduce((m,e)=>m+q(pS,e),0);
+   // pago com o dinheiro parado da corretora: o lançamento não guarda de onde saiu
+   if(r.t==='i'&&g.k&&g.y&&!g.y.r&&!g.y.ac&&mB(g.y)['*']&&!(g.x&&mA(g.x)['*'])&&-D===cts(g.y.v))t-=D});
+  // dívida: pagamento abate só parte do valor, e compra coberta por ele não soma. Ficou tudo o que mexeu nela, fica ela; senão, a diferença refeita com o que cada momento deixa em aberto
+  const v=r.t!=='d'||li?cts(z.v)+D+t:n0&&todos?cts(z.v):cts(z.v)+D+(viv(o,n)-viv(a,n))-(viv(s,n)-viv(b,n));r.v=(r.t==='d'?Math.max(0,v):v)/100})}
 function volta3(b,a,s,K){if(igual(b,s)||igual(a,s))return a;if(igual(a,b))return s;
- if(ehO(a)&&ehO(s)){const o={};for(const k of new Set([...Object.keys(s),...Object.keys(a)])){const v=volta3(tem(b,k),tem(a,k),tem(s,k),K&&K.d&&K.d[k]);if(v!==undefined)o[k]=v}return o}
+ // K.m: um dia de anotações. O dia que nasceu com a ação perde só o que ela pôs
+ if(K&&K.m&&a===undefined&&ehO(b)&&ehO(s))return(o=>Object.keys(o).length?o:undefined)(volta3(b,{},s));
+ if(ehO(a)&&ehO(s)){const o={};for(const k of new Set([...Object.keys(s),...Object.keys(a)])){const v=volta3(tem(b,k),tem(a,k),tem(s,k),K&&(K.d&&K.d[k]||K.t));if(v!==undefined)o[k]=v}return o}
  if(mesmaL(b,a,s))return b.map((x,i)=>Array.isArray(x)?igual(x,s[i])?a[i]:s[i]:volta3(x,a[i],s[i],K&&{d:K.d}));
  const L=x=>x===undefined||Array.isArray(x);if(!L(a)||!L(s)||a===s)return s;const B=Array.isArray(b)?b:[],r=juntaL(B,jaMudou(B,a||[],s||[],K),s||[],K,volta3);return r.length||a&&s?r:undefined}
-function voltaS(b,a,s){const P=[],E=jaMudou(b.ev||[],a.ev||[],s.ev||[],{id:'k',ev:1},P);if(P.length)a=ficaCom(b,a,E,P);const o=juntaS(b,a,s,volta3);// água é soma: tira só o que a ação pôs
+const DIA3=Object.fromEntries(['esf','hd','rps','dsm','foc','lh','med','pln'].map(k=>[k,{t:{m:1}}]));
+function voltaS(b,a,s){const n1=nomesDe(a,b),n2=nomesDe(b,s);a=comNomes(comNomes(a,n1),n2);b=comNomes(b,n2);const E=o=>Object.assign({},o,{ev:[]}),o=juntaS(E(b),E(a),E(s),(b,a,s,K)=>volta3(b,a,s,K));for(const k in DIA3){const v=volta3(b[k],a[k],s[k],DIA3[k]);if(v===undefined)delete o[k];else o[k]=v}
+ o.paid=Object.assign({},o.paid);voltaDin(b,a,s,o);// guardado na meta também é soma
+ o.goals=(o.goals||[]).map(g=>{const[x,y,z]=[a,b,s].map(q=>(q.goals||[]).find(x=>x.n===g.n));return x&&y&&z&&x.s!==y.s&&!g.acc?Object.assign({},g,{s:Math.max(0,cts(z.s)+cts(x.s)-cts(y.s))/100}):g});
+ if(n1&&!n2){const v={};for(const k in n1)if(s.banks.some(x=>x.n===n1[k])&&!o.banks.some(x=>x.n===k))v[n1[k]]=k;Object.assign(o,comNomes(o,v))}
+ // água é soma: tira só o que a ação pôs
  for(const d of new Set([b,a,s].flatMap(x=>Object.keys(x.water||{})))){const[x,y,z]=[b,a,s].map(q=>+(q.water||{})[d]||0);if(x===y||x===z)continue;const v=Math.max(0,z-x+y);if(v)o.water[d]=v;else delete o.water[d]}return o}
-function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);let nada=false;if(UD&&UD.u===U&&UD.s!==JSON.stringify(S)){S=normal(S);const z=canon(S);S=voltaS(normal(JSON.parse(UD.s)),normal(a),S);nada=canon(S)===z}else S=a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;if(ACB)outroDono();render();$('toast').style.display='none';if(nada)toast('Isso já tinha mudado depois. Ficou como está.')}
+function undo(){if(!U)return;aiUndone();if(UX){UX();UX=null}const a=JSON.parse(U);let nada=false;if(UD&&UD.u===U&&UD.s!==JSON.stringify(S)){S=normal(S);const z=canon(S);CN=new WeakMap();try{S=voltaS(normal(JSON.parse(UD.s)),normal(a),S)}finally{CN=null}nada=canon(S)===z}else S=a;U=UD=null;V.su=0;normalize();PLU=1;save();PLU=0;if(ACB)outroDono();render();$('toast').style.display='none';if(nada)toast('Isso já tinha mudado depois. Ficou como está.')}
 
 /* ---- aparelho que vem do app antigo, exemplo e recuperação ---- */
 const lsJ=k=>{try{const o=JSON.parse(lsG(k)||'null');if(o){delete o._v;delete o._ant}return o}catch(e){return null}},copia=o=>JSON.parse(JSON.stringify(o));
@@ -2703,7 +2766,7 @@ const leVersao=raw=>{const ha=!!raw,d=desfia(raw);if(raw&&!d.v.length)d.v=[marca
 function velha(){const e=lsG('life-ep');if(e===CL.ep)return false;if(!e){lsS('life-ep',CL.ep);return false}
  // outra aba está trocando de pessoa: espera acabar (se ela fechou no meio, a trava já está livre)
  if(e[0]==='!'){if(!CL.et){CL.et=true;trava(()=>{const x=lsG('life-ep');if(!x||x[0]!=='!')return;if(parou()){CL.ep=x;rele();const m=retoma();if(lsG('life-sai'))limpaFB(1);go({pg:'home',sub:null});if(m)toast(m)}else lsS('life-ep',novoId())}).then(()=>{CL.et=false;velha()})}return true}
- CL.ep=e;FBU=null;rele();if(!accFlag())limpaFB();
+ CL.ep=e;FBU=null;if(ABR)abreFim();rele();if(!accFlag())limpaFB();
  setTimeout(()=>{$('toast').style.display='none';go({pg:'home'});const u=FB&&FB.auth.currentUser;if(accFlag()&&u&&!FBU)accState(u)},0);return true}
 const novaEp=()=>{CL.ep=novoId();lsS('life-ep',CL.ep)},dorme=ms=>new Promise(r=>setTimeout(r,ms));
 // uma aba de cada vez. Sem navigator.locks (ou se a trava não vier em 6 s, aba congelada): 'life-trava' = id:hora, conferida depois de um instante; vale por 4 s
@@ -6383,7 +6446,9 @@ const grTxt=p=>`<span class="${p<0?'dn':'up'} nw" style="font-weight:600">${ic(p
 // transferir entre contas: sai de uma, entra na outra (numa dívida, diminui o que se deve)
 // b.sd = dia em que a pessoa digitou o saldo (ou quitou a dívida por transferência): o que é de antes já está nesse valor
 // (o que já estava anotado com data de hoje ou depois também: e.ad vai para a véspera)
-const saldoDia=b=>{if(b.t==='i')return;b.sd=today;if(b.t==='c')pgSaldo(b);S.ev.forEach(e=>{if(!e.r&&!e.i&&(e.ad||e.d)>=today&&(e.ac===b.n?isCart(e)||isPaid(e,e.d):b.t==='d'&&fatPg(e)&&isPaid(e,e.d)&&cardDe(e)===b.n))e.ad=addDays(today,-1)})},saldoSet=(b,v)=>{b.v=v;saldoDia(b)};
+// b.sx: quantas vezes o saldo foi digitado ou trazido por extrato ou banco. Mudou depois da ação: o Desfazer não mexe nele
+const saldoSx=b=>{b.sx=(b.sx||0)%99999+1};
+const saldoDia=b=>{if(b.t==='i')return;b.sd=today;if(b.t==='c')pgSaldo(b);S.ev.forEach(e=>{if(!e.r&&!e.i&&(e.ad||e.d)>=today&&(e.ac===b.n?isCart(e)||isPaid(e,e.d):b.t==='d'&&fatPg(e)&&isPaid(e,e.d)&&cardDe(e)===b.n))e.ad=addDays(today,-1)})},saldoSet=(b,v)=>{b.v=v;saldoSx(b);saldoDia(b)};
 const trfMove=(b,x)=>{b.v=Math.round(((+b.v||0)+(b.t==='d'?-x:x))*100)/100};
 function trfGo(){const a=+$('tfa').value,b=+$('tfb').value,v=Math.abs(+$('tfv').value),A=S.banks[a],B=S.banks[b];if(!A||!B||a===b){toast('Escolha duas contas diferentes.');return}if(!v){toast('Digite o valor.');return}if(A.t==='d'){toast('A origem precisa ser uma conta com dinheiro.');return}
  V.tf=0;act(()=>{trfMove(A,-v);trfMove(B,v);if(B.t==='d'&&B.v<=0)saldoDia(B)},`${brl(v)} de ${A.n} para ${B.n}${B.t==='d'?' (dívida abatida)':''}`)}
@@ -6749,7 +6814,7 @@ function impCommit(F0,P,pre,bg){const F=F0.filter(x=>x.res&&!x.res.same),nb=Obje
   // juntar: fica o que a pessoa escreveu, com a marca do extrato (não volta na próxima importação) e a conta
   JT.forEach(({m,e,k})=>{m.ik=(m.ik||[]).concat(m.d.slice(0,7)+'#'+k).slice(-24);if(!m.ac&&e.ac)m.ac=e.ac});
   // b.sd: o que é de antes desse dia já está no saldo. O do extrato vale até o fim do dia dele
-  for(const n in P.bal){const b=S.banks.find(x=>x.n===n),z=P.bal[n];if(!b)continue;if(!P.newA.some(a=>a.n===n))b.v=z.v;if(z.ar){if(z.d>=today)saldoDia(b);else b.sd=addDays(z.d,1)}}
+  for(const n in P.bal){const b=S.banks.find(x=>x.n===n),z=P.bal[n];if(!b)continue;if(!P.newA.some(a=>a.n===n)){if(b.v!==z.v)saldoSx(b);b.v=z.v}if(z.ar){if(z.d>=today)saldoDia(b);else b.sd=addDays(z.d,1)}}
   // fatura paga no extrato abate da dívida anotada à mão as compras que ela cobrou
   if(D.length){const U1=fatDeve();D.forEach(b=>abate(b,U0,U1,0))}
   F.forEach(st=>{if(st.ac&&(st.aid||st.kind!=='Open Finance'))S.imap[st.aid||'arq|'+hsh(st.ac)]=st.ac;if(st.sig&&st.kind!=='Open Finance'&&!S.imh.some(x=>x.s===st.sig))S.imh.push({s:st.sig,d:today,n:st.lab})});S.imh=S.imh.slice(-80)};
@@ -6947,7 +7012,7 @@ function suGoal(){const g=readGoal();if(!g)return;const w=!Object.keys(S.wt).len
 function suTrain(){const W=makeWeek($('wd')?+$('wd').value:Math.min(5,S.goal.tr||3),+$('wl').value,$('wo')?$('wo').value:woDe()),g=V.suw||{};V.suw={};WK.forEach(d=>{const a=JSON.stringify(S.week[d]);if(!S.week[d].length||a===g[d]){S.week[d]=W[d];V.suw[d]=JSON.stringify(W[d])}});save();suNext()}
 // campo mudado atualiza o que existe; campo esvaziado tira só o que este passo criou
 function suMoney(){const A=suAch(),C=V.suc=Object.assign({},V.suc),a=$('sm0').value;
- if(a!==''){if(!A.b){S.banks.push({n:'Conta principal',t:'c',v:+a||0,u:'',sd:today});C.b=1}else if(+a!==+A.b.v){A.b.v=+a||0;A.b.sd=today}}else if(A.b&&C.b){S.banks=S.banks.filter(x=>x!==A.b);delete C.b}
+ if(a!==''){if(!A.b){S.banks.push({n:'Conta principal',t:'c',v:+a||0,u:'',sd:today});C.b=1}else if(+a!==+A.b.v){A.b.v=+a||0;saldoSx(A.b);A.b.sd=today}}else if(A.b&&C.b){S.banks=S.banks.filter(x=>x!==A.b);delete C.b}
  const um=(x,t,v,dia,def,c,sg)=>{if(v>0){if(!x){S.ev.push({d:dayStr(dia,def),t,v:sg*v,r:true,c});C[c]=1}else{if(Math.abs(x.v)!==v)x.v=sg*v;const d=dayStr(dia,def).slice(8);if(dia!==''&&+x.d.slice(8)!==+d)x.d=x.d.slice(0,8)+d}}else if(x&&C[c]){S.ev=S.ev.filter(y=>y!==x);delete C[c]}};
  um(A.s,'Salário',+$('sm1').value,$('sm2').value,5,'salario',1);FIX.forEach((f,i)=>um(A.f[i],f[0].replace(/ \(.*\)$/,''),+$('fxv'+i).value,$('fxd'+i).value,f[2],f[1],-1));save();suNext()}
 
@@ -7461,7 +7526,7 @@ const AREAS={saude:['sa','heart','Saúde',[['food','Alimentação'],['gym','Trei
 let WLK=null;const wakeWant=()=>!!V.timer||(V.rid!=null&&V.rst!=null);
 async function wakeSet(on){try{if(on&&!WLK&&navigator.wakeLock&&document.visibilityState==='visible'){WLK=await navigator.wakeLock.request('screen');WLK.addEventListener('release',()=>{WLK=null})}else if(!on&&WLK){const w=WLK;WLK=null;await w.release()}}catch(e){WLK=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWant())wakeSet(true)});
-function render(){PGM=null;EVM=new Map();Promise.resolve().then(()=>{EVM=null});today=iso(new Date());if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
+function render(){PGM=null;EVM=new Map();Promise.resolve().then(()=>{EVM=null});today=iso(new Date());document.body.classList.toggle('abr',!!ABR);if(ABR){folhaFecha(true);/* aberta, ela taparia esta tela e deixaria os botões sem toque */for(const k in CHS)delete CHS[k];const a=$('app');a.className=WID?'wmode':'hm';PGM=undefined;EVM=null;a.innerHTML=abrView();return}if(V.sub==='chat')V.sub=null;if(V.pg==='home'&&V.sub==='ia')V.sub='dados';wakeSet(wakeWant());for(const k in CHS)delete CHS[k];const app=$('app'),p=V.pg;let html;suSave();
  if(WID){app.className='wmode';html=widPage()}
  else if(tutVe()){app.className='tmode';html=tutView()}
  else if(V.su){app.className='';html=setupView()}
@@ -8525,6 +8590,7 @@ setTimeout(ofAuto,2500);document.addEventListener('visibilitychange',()=>{if(doc
 const FBC={apiKey:"AIzaSyAkX9IgauVZZ0qhGRbnHhU8ElPeTFsQhg8",authDomain:"life-plus-6aa3a.firebaseapp.com",projectId:"life-plus-6aa3a",storageBucket:"life-plus-6aa3a.firebasestorage.app",messagingSenderId:"481785135133",appId:"1:481785135133:web:e7f56e217bffca7bf186f4"};
 let FB=null,FBU=null,FBP=null,ACE='',ACB=0;
 const accOn=()=>!!FBC&&!window.claude;
+let REAB=false;
 const accFlag=v=>{try{if(v===undefined)return localStorage.getItem('life-acc')==='1';if(v)localStorage.setItem('life-acc','1');else localStorage.removeItem('life-acc')}catch(e){return false}};
 let LIMPA=null;
 // termina a saída que ficou pela metade: sem isto, tocar em Entrar abriria a sessão de quem saiu
@@ -8548,12 +8614,25 @@ async function accGo(kind){if(!accOn()||ACB||velha())return;const em=String(($('
   // a conta ligou ou está ligando (accState): dali em diante quem confere é troca()
   if(!eu()&&!FBU&&!accFlag()){deNovo();return}if(FBU||F.auth.currentUser)accFlag(1);V.acp=''}catch(e){if(!eu()){if(kind!=='reset'&&!FBU&&!accFlag())deNovo();return}if(kind!=='reset')lsS('life-sep',null);V.acl=null;ACE=accErr(e)}ACB=0;render()}
 // entrou ou saiu (inclusive ao abrir o app já logado)
-function accState(u){if(velha())return;if(u&&!FB){fbLoad().then(()=>{if((FB.auth.currentUser||{}).uid===u.uid)accState(u)},()=>{});return}if(u){if(FBU&&FBU.uid===u.uid)return;FBU=u;accFlag(1);ACE='';accStart(u)}else{if(FBU){accStop();if(semDono())accFlag(0)/* a sessão acabou antes de ligar: os dados daqui continuam sem dono */}else{/* app antigo com a sessão vencida: os dados são de alguém, mas não se sabe de quem */if(accFlag()&&!CL.b&&hadLocal&&!S.demo&&lsG('life-acc-novo')!=='1'){CL.b={uid:'?',p:{},m:'reab'};baseG()}accFlag(0);/* foi ao Google pela página e voltou sem entrar (o navegador bloqueia esse caminho) */if(lsG('life-acc-novo')==='1'){lsS('life-acc-novo',null);lsS('life-sep',null);ACE='O Google não completou a entrada neste navegador. Use e-mail e senha: funciona igual.'}}FBU=null;REAB=false;if(CL.st==='load')setSt('local');softRender()}}
-let REAB=accOn()&&accFlag();
-async function accStart(u){accStop(true);const vale=()=>FBU===u&&!!FB&&(FB.auth.currentUser||{}).uid===u.uid,ok=await troca(u.uid,vale);if(ok===null||!vale())return;if(ok==='?'){deNovo();return}const novo=!REAB||lsG('life-acc-novo')==='1';REAB=false;lsS('life-acc-novo',null);lsS('life-sep',null);V.acl=V.acq=V.acr=null;
+function accState(u){if(velha())return;if(u&&!FB){fbLoad().then(()=>{if((FB.auth.currentUser||{}).uid===u.uid)accState(u)},()=>{});return}if(u){if(FBU&&FBU.uid===u.uid)return;FBU=u;accFlag(1);ACE='';accStart(u)}else{if(FBU){accStop();if(semDono())accFlag(0)/* a sessão acabou antes de ligar: os dados daqui continuam sem dono */}else{/* app antigo com a sessão vencida: os dados são de alguém, mas não se sabe de quem */if(accFlag()&&!CL.b&&hadLocal&&!S.demo&&lsG('life-acc-novo')!=='1'){CL.b={uid:'?',p:{},m:'reab'};baseG()}accFlag(0);/* foi ao Google pela página e voltou sem entrar (o navegador bloqueia esse caminho) */if(lsG('life-acc-novo')==='1'){lsS('life-acc-novo',null);lsS('life-sep',null);ACE='O Google não completou a entrada neste navegador. Use e-mail e senha: funciona igual.'}}FBU=null;REAB=false;if(CL.st==='load')setSt('local');if(ABR)abreFim();softRender()}}
+// entrar em conta que não é a dona do que está aberto: enquanto a conta não responde, nada muda no aparelho e a tela é "Abrindo sua conta…", sem exemplo e sem onde anotar (o que se anotasse iria para a pessoa errada ou sumiria).
+// Só com a resposta na mão os dados trocam de lugar, e a tela já abre com os dela. ABR: 0 = não, 1 = abrindo, 2 = demorou ou falhou. 'life-abr' faz a próxima abertura começar por esta tela
+let ABR=0,ABN=0,ABU=null,ABT=0;
+const abreFim=()=>{ABR=0;ABN++;clearTimeout(ABT);if(ABU){try{ABU()}catch(e){}ABU=null}lsS('life-abr',null)},
+ abreLenta=()=>{if(ABR===1){ABR=2;render()}},
+ abrir1=()=>{ABR=1;clearTimeout(ABT);ABT=setTimeout(abreLenta,8000);lsS('life-abr','1');render()},
+ abrView=()=>`<div class="abrv" role="status"><div class="cd"><span class="ab-i" aria-hidden="true">${ic('cloud','l')}</span><h1 class="pt">${ABR===2?'Sua conta ainda não abriu':'Abrindo sua conta…'}</h1><p class="mut">${ABR===2?'Confira a internet. Continuo tentando, e nada mudou neste aparelho.':FBU&&FBU.email?esc(FBU.email):'Um instante.'}</p>${ABR===2?`<div class="bts"><button class="p w" onclick="abreDeNovo()">Tentar de novo</button><button class="w" onclick="abreVolta()">Voltar sem entrar</button></div>`:'<div class="ab-b" aria-hidden="true"><i></i></div>'}</div></div>`;
+function abreDeNovo(){abrir1();if(FBU)accStart(FBU);else fbLoad().then(()=>{const u=FB&&FB.auth.currentUser;if(u&&!FBU)accState(u)},abreLenta)}
+function abreVolta(){lsS('life-sep','?');lsS('life-acc-novo',null);REAB=false;fechaSes();accStop();ACE='';go({pg:'home',sub:CONV()?'convite':null});toast('Você não entrou. Nada mudou neste aparelho.')}
+const colDe=u=>FB.db.collection('users').doc(u.uid).collection('data'),poeDocs=snap=>{const docs={};snap.docs.forEach(d=>{if(d.exists)docs[d.id]=d.data()});return docs};
+// a primeira resposta da conta, sem mexer em nada daqui. Erro (rede, limite do dia): tenta de novo sozinho
+const leAntes=(u,vale)=>new Promise(ok=>{const pede=()=>{if(!vale())return;const C=colDe(u),f=snap=>{const md=snap.metadata||{};if(!vale()||md.fromCache||md.hasPendingWrites)return;if(ABU){ABU();ABU=null}ok(poeDocs(snap))},er=()=>{if(!vale())return;ABU=null;abreLenta();setTimeout(pede,1e4)};ABU=C.firestore&&C.firestore.runTransaction?C.onSnapshot({includeMetadataChanges:true},f,er):C.onSnapshot(f,er)};pede()});
+async function accStart(u){accStop(true);if(ABU){try{ABU()}catch(e){}ABU=null}const n=++ABN,vale=()=>n===ABN&&FBU===u&&!!FB&&(FB.auth.currentUser||{}).uid===u.uid;let docs=null;
+ if(CL.b&&CL.b.uid?CL.b.uid!==u.uid:!(REAB&&hadLocal&&!S.demo)){abrir1();docs=await leAntes(u,vale);if(!vale())return}
+ const ok=await troca(u.uid,vale);if(ok===null||!vale())return;abreFim();if(ok==='?'){deNovo();return}const novo=!REAB||lsG('life-acc-novo')==='1';REAB=false;lsS('life-acc-novo',null);lsS('life-sep',null);V.acl=V.acq=V.acr=null;
  if(!ok){lsS('life-sep','?');FBU=null;accFlag(0);ACE=temLoc()?'Este aparelho já guarda anotações de alguém que o usava sem conta. Toque em “Abrir essas anotações” e leve-as para uma conta antes.':'Este aparelho guarda dados de outra pessoa que ainda não estão na conta dela, e não há espaço para separá-los. Entre na conta anterior e saia por ela.';setSt('local');fechaSes();render();return}
  if(novo&&CONV()){lsS('life-conv',null);go({pg:'home',sub:null})}
- CL.col=FB.db.collection('users').doc(u.uid).collection('data');liga(u.uid,novo?'novo':'reab');cloudWatch(true);render()}
+ CL.col=colDe(u);liga(u.uid,novo?'novo':'reab');cloudWatch(true);if(docs)chega(docs,true);render()}
 function accStop(keep){if(CL.unsub){try{CL.unsub()}catch(e){}CL.unsub=null}clearTimeout(CL.tmr);clearTimeout(CL.rt);clearTimeout(CL.rw);clearTimeout(CL.rtm);clearTimeout(CL.st2);CL.tmr=0;CL.wr=null;CL.docs=null;CL.kp=null;if(!keep){CL.col=null;CL.ready=false;setSt('local')}}
 // a chave da IA segue a conta (assim o outro aparelho já vem ligado). Só manda se existe aqui; apagou = 'g' quando apagada de propósito
 function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk');if(g||apagou==='g')CL.col.doc('keys').set({g:g||''},{merge:true}).catch(()=>{})}
@@ -8562,7 +8641,7 @@ function keysPush(apagou){if(!CL.col||!FBU||CL.ro)return;const g=lsG('life-gmk')
 function keysPull(k){if(!k)return;try{if(k.g&&!lsG('life-gmk'))lsS('life-gmk',k.g);if(k.p){const off=S.ofx||lsG('life-pgx');if(!off&&!lsG('life-pgc')&&lsS('life-pgc',k.p))setTimeout(ofAuto,1500);if((off||lsG('life-pgc'))&&CL.col&&FBU)CL.col.doc('keys').set({p:''},{merge:true}).catch(()=>{})}}catch(e){}}
 // sair apaga tudo deste aparelho: antes, confere se a conta recebeu tudo. f=1: a pessoa já sabe o que vai perder e quer sair assim mesmo
 // encerra a sessão que não chegou a ligar nada neste aparelho. Com a marca 'f', se o app fechar antes, ela é encerrada na próxima abertura
-function fechaSes(){FBU=null;SAIT=0;accFlag(0);lsS('life-sai','f');if(FB)limpaFB(1);else saiFB().catch(()=>{})}
+function fechaSes(){abreFim();FBU=null;SAIT=0;accFlag(0);lsS('life-sai','f');if(FB)limpaFB(1);else saiFB().catch(()=>{})}
 // fecha o Firebase e apaga a cópia que ele guarda no aparelho; o próximo login começa do zero
 // sair desliga a conta antes de deixar a marca 'f'; se o aparelho está ligado a uma conta, ela é de quem entrou depois, e a sessão não se encerra. Com 'c', só falta a cópia
 function limpaFB(sai){const F=FB;if(!F)return;if(accFlag()&&lsG('life-sai')==='f')lsS('life-sai','c');sai=sai&&!accFlag()&&lsG('life-sai')!=='c';FB=null;FBP=null;const p=LIMPA=(async()=>{const t=f=>Promise.race([(async()=>{try{await f();return true}catch(e){return false}})(),new Promise(r=>setTimeout(r,4000))]),s=sai&&await t(()=>F.auth.signOut());if(s&&lsG('life-sai')==='f')lsS('life-sai','c');await t(()=>F.db.terminate());if(await t(()=>F.db.clearPersistence())&&lsG('life-sai')==='c')lsS('life-sai',null);await t(()=>firebase.app().delete());if(LIMPA===p)LIMPA=null})()}
@@ -8608,10 +8687,10 @@ const acrMsg=()=>V.acr?`<p role="status" style="margin:0 0 10px"><b>Enviamos um 
 async function accSenha(){if(!FBU||!FBU.email||!FB||ACB)return;const eu=deQuem(),em=FBU.email;ACB=1;ACE='';render();let er='';try{FB.auth.languageCode='pt-BR';await FB.auth.sendPasswordResetEmail(em)}catch(e){er=accErr(e)}if(!eu())return;ACB=0;if(er)ACE=er;else V.acr=em;render()}
 function accDe(x){const k=V.acq;V.acl=x;accGo(k)}
 // ao abrir: quem já entrou antes continua conectado
-if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>setSt('slow')),50)}
+if(accOn()&&accFlag()){CL.st='load';setTimeout(()=>fbLoad().catch(()=>{setSt('slow');abreLenta()}),50)}
 
 /* ---- ajustes: IA e atualização ---- */
-const APPV='2026.12.31-4';
+const APPV='2027.01.01-1';
 function aiCfg(){return aiKey()&&!V.aitr?`<div class="pn"><p class="stq" style="margin:0 0 6px;flex-wrap:wrap">${aiFalta()?`${ic('alert','s')} <b>Chave guardada, falta testar.</b>`:`${ic('check','s')} <b>IA ligada</b> (Gemini, plano grátis).`}${porq('iac','IA ligada')}</p>${balao('iac',['Os especialistas ficam no topo de Alimentação, Treino, Dinheiro e Projetos. Dá para escrever, falar ou mandar foto, vídeo, áudio, PDF e texto.'])}<p class="mut" style="margin:0 0 4px">Junto da pergunta vão para o Google os dados daquela página: saldos, renda e gastos em Dinheiro; idade, altura, peso, comida e treino em Alimentação e Treino; nomes e prazos em Projetos. O que você escrever ou anexar vai como está.</p>${aiNvBox()}${AKE?`<p class="dn" role="alert" style="margin:0 0 10px">${esc(AKE)}</p>`:''}<button class="w" style="margin-bottom:8px" onclick="aiKeyTest()"${AKB?' disabled':''}>${ic('check')}${AKB?'Testando…':'Testar a chave'}</button><div class="row"><button onclick="V.aitr=1;aiPasso(0)">${ic('repeat')}Trocar a chave</button><button onclick="if(V.cf!=='key'){V.cf='key';render();return}V.cf=null;aiKeySet('')">${ic('x')}${V.cf==='key'?'Toque de novo para apagar':'Apagar a chave'}</button><button onclick="chLoad();for(const k in CH)CH[k]=[];chSave();toast('Conversas apagadas.')">${ic('trash')}Apagar conversas</button></div></div>`:aiKeyPanel()}
 const updCard=()=>UPR?`<div class="pn"><p style="margin:0 0 10px"><b>Versão nova pronta.</b> A tela ainda mostra a ${APPV}.</p><button class="p w" onclick="location.reload()">${ic('repeat')}Abrir</button></div>`:`<div class="pn"><p style="margin:0 0 6px">Versão <b>${APPV}</b></p><p class="mut" style="margin:0 0 10px">Com internet, o Life+ se atualiza sozinho: basta fechar o app (tirar da lista de apps abertos) e abrir de novo. Se algo parecer antigo, toque abaixo. Seus dados não são apagados.</p><button class="w" onclick="updNow()">${ic('repeat')}Atualizar agora</button></div>`;
 // "Atualizar agora": nunca apaga a cópia guardada. Pergunta à rede qual é a versão (o "?" passa por qualquer sw.js, novo ou antigo), espera o sw.js novo guardar tudo e assumir, e só então recarrega
@@ -9235,10 +9314,10 @@ if(hadLocal)CL.b=baseL(S,CL.va.split(' ')[0],CL.lt);else{CL.lt=null;lsS('life-ba
 if(CL.b&&['cheio','velha'].includes(CL.b.m))CL.s0=JSON.stringify(S);
 // app antigo com a sessão vencida: a cópia de antes do login mostra que houve uma conta
 if(hadLocal&&!CL.b&&!S.demo&&accOn()&&!accFlag()&&lsG('life-antes-conta'))CL.b={uid:'?',p:{},m:'reab'};
-if(!hadLocal||S.demo||vazio(S))lsS('life-cara','1');VZ=JSON.stringify(V);{const m=retoma();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
+if(!hadLocal||S.demo||vazio(S))lsS('life-cara','1');VZ=JSON.stringify(V);{const m=retoma();if(m)setTimeout(()=>toast(m),300);if(accOn()&&lsG('life-sai'))setTimeout(()=>saiFB().catch(()=>{SAIT=0}),50)}if(accOn()&&accFlag()){REAB=true;if(!hadLocal||lsG('life-abr')==='1')ABR=1,ABT=setTimeout(abreLenta,8000)}else lsS('life-abr',null);if(convAbre())V.sub='convite';if(CL.ep==='')velha();/* abri no meio de uma troca de pessoa em outra aba */suRestore();ligAbre();tutInicio();render();HL=hLp();navSync();GN=guiaN();setTimeout(initCloud,0);setTimeout(initDL,0);setTimeout(tmrRestore,0);if(!WID)leFundo();
 // widget: ao voltar para a tela, relê o que o app gravou; atalho '+100 ml de água' (&add=1) soma uma vez, depois de a conta carregar
 if(WID){document.addEventListener('visibilitychange',()=>{if(document.hidden)return;traz();softRender()});
- try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){q.delete('add');history.replaceState(null,'','?'+q.toString());const t0=Date.now(),go1=()=>{if(accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
+ try{const q=new URLSearchParams(location.search);if(WID==='agua'&&q.get('add')==='1'){const t0=Date.now(),go1=()=>{if(ABR||accFlag()&&!CL.ready&&Date.now()-t0<10000){setTimeout(go1,300);return}q.delete('add');history.replaceState(null,'','?'+q.toString());U=JSON.stringify(S);UX=UD=null;addWater(1);toast('+100 ml de água anotados.',true)};go1()}}catch(e){}}
 else{try{const g=sessionStorage.getItem('life-wgo');if(g){sessionStorage.removeItem('life-wgo');const o=JSON.parse(g);if(o&&o.pg){V.su=0;go(o)}}}catch(e){}}
 if(RUIM)setTimeout(()=>toast('Não consegui ler os dados salvos. Eles foram guardados à parte, em Cópia de segurança.'),300);
 // fora do claude.ai os dados ficam no aparelho: pede ao navegador para não apagá-los sozinho
@@ -9373,6 +9452,8 @@ CONCLUÍDO 189) Widget combinado que não existe no aparelho explica como montar
 230) Alimentação, água, sono e peso (auditoria). Desfazer tira só o que a ação fez: save() guarda como S ficou logo depois dela (UD, EMA) e voltaS() junta com o que mudou depois; mexeram na mesma coisa, vale a de agora: gasto, conta, tarefa ou registro que a ação mudou e que depois mudou de novo ou foi apagado fica como está, com o saldo e a marca de paga, e o app avisa (jaMudou, ficaCom); água desconta só o que a ação pôs. Meta de peso: quem chega ou passa até 2 kg recebe “Passar para manter o peso”; mais que isso, manter ou novo alvo; o objetivo só muda com um toque (alvoFase). Ritmo e previsão só com 21 dias de pesagens e a última com até 14 dias. “Dentro da meta” é 90% a 105% em toda tela (naMeta); menos de 3 dias é “poucos registros”; médias de comida e água usam os 7 dias terminados antes de hoje (dias7), como a IA. Refeição pronta de mesmo nome com outros itens pergunta antes de trocar. Alimento criado de novo com o mesmo nome atualiza os valores, e Meus alimentos permite editar. Apagar do diário um prato do cardápio devolve o “Comi”. Pesagem mais de 10% diferente de outra em 14 dias pede confirmação. Antes das 5h a comida entra como lanche.
 231) Velocidade. leFundo() lê os textos do extrato aos poucos depois de abrir e recomeça a cada troca de pessoa (zeraV). EVM guarda a conta do mês e o catHist só durante um desenho; evm() joga fora se S.ev foi trocado no meio. O Extrato desenha só as linhas de perto, e xrLe()/xrPoe() mantêm a linha no lugar. Nome como “constructor” passa por tem(). Restaurar uma cópia mantém S.ofx.
 232) Troca de pessoa que aguenta fechar o app em qualquer gravação. mv() grava no lugar novo antes de apagar do antigo; localVai() ('life-sepv'), localUsa() ('life-usa' = etapa) e saiFim() ('life-sai' 'v' = falta trazer as anotações sem conta) são retomadas por retoma() ao abrir. O login só liga a conta com a resposta de agora em 'life-sep' ('m' são meus, '1' de outra pessoa, '0' não havia nada, '?' mudou de dono): sem ela, com algo no aparelho, encerra a sessão e pergunta de novo (deNovo). Quem troca os dados sem conta por outros chama outroDono(). Testes: 'corte em cada gravação', 'login em andamento', 'memória cheia'.
-233) Visual novo em todas as páginas (pedido do dono; docs/equipe/pesquisa/2026-12-31-visual.md). Peças comuns: blDest (Destaque com gradiente da área, um por página), blLista, blMed, blGraf, porq()+balao() (explicação no "?"; em Ajustes, Explicações deixa todas abertas), faixaSem() (semana no lugar do calendário; o título abre o mês em #folha) e fxDe() (os dados da faixa vêm do calendário antigo). Fundo --page e tudo em cartão: #app.sa, #app.fi, #app.hm (Início, Menu, Ajustes e folhas) e #app.pr. maisD() é o "⋯" do que se usa pouco; subQ() é o título de folha com "?". Planejar mostra 7 dias a partir de hoje (prox). Contas vencidas aparecem uma vez só. Projetos: Calendário e Prazos viraram a aba Agenda (pjAg, pjDue; V.pv 'z' ainda funciona). Filtro das tarefas é V.tfi (era V.tf, o mesmo da transferência). Projeto aberto: botões da tabela só com ela tocada (tbToca). Menu: páginas em grade e um item só para Ajustes, em três grupos (ajG). contraste.js mede o contraste em todas as telas; posicao.js guarda onde está cada ação. Acertos do avaliador: Treino mostra o plano da semana, uma linha por dia com treino; no Menu, Ligar a IA e Entrar na conta ficam acima de Ajustes até serem ligadas; o aviso “O app está de cara nova” (caraCard, 'life-cara', em DONO) sai uma vez no Início e substitui o de ordem nova; o balão fecha com toque fora.
-234) "Atualizar agora" não interrompe: com texto não salvo, folha aberta, cronômetro, treino em andamento, IA respondendo ou a pessoa em outra tela (ocupado(), mexido()), mostra "Versão nova pronta" com Abrir (updPronta, UPR), que também fica em Ajustes. Diz a verdade quando o sistema apagou a cópia e quando falta espaço (cheio()). sw.js: ao assumir, apaga só as versões mais antigas que ele; resto de instalação que falhou sai depois. versao.js recusa index.html que não termine no fim deste comentário ou da página. Voltar em celular lento: resposta atrasada do navegador não sobe uma página a mais.
+233) Entrar com a conta lenta. Conta que não é a dona do que está aberto: a tela é 'Abrindo sua conta…' (ABR, abrView), sem exemplo e sem onde anotar, e nada muda no aparelho até a primeira resposta (leAntes); só então troca() e liga(), de uma vez. Demorou 8 s ou caiu: tentar de novo, ou voltar sem entrar. 'life-abr' faz a próxima abertura começar por essa tela. Quem já é dono do que está aberto continua anotando sem esperar. 'Apagar tudo' num app antigo: o mês que só tem campos que ele não conhece também sai. Testes que dependem do dia: rode com o relógio em 01/01, 03/01, 28/02 e 31/03.
+234) Desfazer com dinheiro e um segundo aparelho no meio (voltaDin). Cada lançamento é seguido nos três momentos (antes da ação, logo depois, agora). Saldo é conta de diferença: agora, menos o que a ação mudou, mais o que ficou dela (pesos usa a mesma regra de comSaldo). Saldo digitado, de extrato ou do banco depois da ação não muda (b.sx conta quantas vezes). Gasto criado pela ação e mudado depois fica inteiro: gasto, marca e dinheiro. Conta que repete paga, e depois com outro nome ou valor: a marca sai junto com a devolução. Valor novo "em diante" desfeito: a parte nova sai e a antiga volta a valer até quando valia. Dia de anotações que nasceu com a ação perde só o que ela pôs (DIA3).
+235) Visual novo em todas as páginas (pedido do dono; docs/equipe/pesquisa/2026-12-31-visual.md). Peças comuns: blDest (Destaque com gradiente da área, um por página), blLista, blMed, blGraf, porq()+balao() (explicação no "?"; em Ajustes, Explicações deixa todas abertas), faixaSem() (semana no lugar do calendário; o título abre o mês em #folha) e fxDe() (os dados da faixa vêm do calendário antigo). Fundo --page e tudo em cartão: #app.sa, #app.fi, #app.hm (Início, Menu, Ajustes e folhas) e #app.pr. maisD() é o "⋯" do que se usa pouco; subQ() é o título de folha com "?". Planejar mostra 7 dias a partir de hoje (prox). Contas vencidas aparecem uma vez só. Projetos: Calendário e Prazos viraram a aba Agenda (pjAg, pjDue; V.pv 'z' ainda funciona). Filtro das tarefas é V.tfi (era V.tf, o mesmo da transferência). Projeto aberto: botões da tabela só com ela tocada (tbToca). Menu: páginas em grade e um item só para Ajustes, em três grupos (ajG). contraste.js mede o contraste em todas as telas; posicao.js guarda onde está cada ação. Acertos do avaliador: Treino mostra o plano da semana, uma linha por dia com treino; no Menu, Ligar a IA e Entrar na conta ficam acima de Ajustes até serem ligadas; o aviso “O app está de cara nova” (caraCard, 'life-cara', em DONO) sai uma vez no Início e substitui o de ordem nova; o balão fecha com toque fora.
+236) "Atualizar agora" não interrompe: com texto não salvo, folha aberta, cronômetro, treino em andamento, IA respondendo ou a pessoa em outra tela (ocupado(), mexido()), mostra "Versão nova pronta" com Abrir (updPronta, UPR), que também fica em Ajustes. Diz a verdade quando o sistema apagou a cópia e quando falta espaço (cheio()). sw.js: ao assumir, apaga só as versões mais antigas que ele; resto de instalação que falhou sai depois. versao.js recusa index.html que não termine no fim deste comentário ou da página. Voltar em celular lento: resposta atrasada do navegador não sobe uma página a mais.
 -->
