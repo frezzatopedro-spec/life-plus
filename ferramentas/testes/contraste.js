@@ -28,7 +28,8 @@ function pior(T,H,{f,op,R}){const L=[],vis=new Map();for(const[x,y,w,h]of R){con
 
 // ===== na página =====
 const ESTILO=`*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;pointer-events:auto!important;caret-color:transparent!important}`;
-const ESCONDE=`*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}svg text,svg tspan{fill:transparent!important;stroke:none!important}[data-cx-i]{visibility:hidden!important}`;
+// .v (valor no gráfico) tem contorno da cor do cartão, desenhado atrás da letra: ele faz parte do fundo
+const ESCONDE=`*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}svg text,svg tspan{fill:transparent!important}svg text:not(.v),svg tspan{stroke:none!important}[data-cx-i]{visibility:hidden!important}`;
 const SEM=`[data-cx-o],[data-cx-o] *{visibility:hidden!important}`;
 function coleta([ESTILO,ESCONDE]){let CS=document.getElementById('cx-h');if(!CS){CS=document.createElement('style');CS.id='cx-h';document.head.append(CS)}CS.textContent=ESTILO;const O=[],cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),CO={};cv.canvas.width=cv.canvas.height=1;
  const cor=s=>CO[s]||(CO[s]=(()=>{const m=/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/.exec(s);if(m)return[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]];cv.clearRect(0,0,1,1);cv.fillStyle='#000';cv.fillStyle=s;cv.fillRect(0,0,1,1);const d=cv.getImageData(0,0,1,1).data;return[d[0],d[1],d[2],d[3]/255]})());
